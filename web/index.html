@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerencia Informática — Guía Interactiva de Estudio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brand-home" title="Volver al inicio">
+        <span class="brand-icon">GI</span>
+        <div>
+          <div class="brand-title">Gerencia Informática</div>
+          <div class="brand-sub">PPTs · Preguntas · Casos Paso a Paso</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-btn active" data-view="inicio">Inicio &amp; Fórmulas</button>
+        <button class="nav-btn" data-view="practica">✍️ Práctica Guiada</button>
+        <button class="nav-btn" data-view="examen">🎯 Examen en Cámara</button>
+        <button class="nav-btn" data-view="calculadora">🧮 Calculadora</button>
+        <button class="nav-btn" data-view="ppts">PPTs <span class="nav-count" id="count-ppts">0</span></button>
+        <button class="nav-btn" data-view="preguntas">Preguntas <span class="nav-count" id="count-preguntas">0</span></button>
+        <button class="nav-btn" data-view="casos">Casos Resueltos <span class="nav-count" id="count-casos">0</span></button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn secondary" id="theory-toggle" title="Abrir/ocultar guía teórica rápida" style="padding:0.42rem 0.75rem; font-size:0.84rem;">📖 Teoría</button>
+        <div class="search-box">
+          <input type="search" id="global-search" placeholder="Buscar slide, fórmula, caso..." autocomplete="off" />
+          <div class="search-results hidden" id="search-results"></div>
+        </div>
+        <button class="icon-btn" id="theme-toggle" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VISTA 1: INICIO & FÓRMULAS ==================== -->
+    <section id="view-inicio" class="view active">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="pill-tag">Plataforma de Estudio Completa · 2026</span>
+          <h1>Gerencia Informática: Todo el Curso en Un Solo Lugar</h1>
+          <p>
+            Resúmenes <strong>slide por slide</strong> de los 4 PPTs del curso, <strong>preguntas resueltas</strong> con modo autoevaluación y
+            <strong>todos los casos prácticos resueltos paso a paso sin resumir</strong>, verificados matemáticamente en Python, con su significado gerencial y partes clave para examen.
+          </p>
+          <div class="hero-cta">
+            <button class="btn primary" data-goto="examen">🎯 Modo Examen en Cámara</button>
+            <button class="btn secondary" data-goto="calculadora">🧮 Calculadora Paso a Paso</button>
+            <button class="btn secondary" data-goto="casos">Casos Resueltos</button>
+            <button class="btn secondary" data-goto="ppts">PPTs Slide × Slide</button>
+          </div>
+        </div>
+        <div class="progress-card">
+          <div class="progress-header">
+            <span>Tu progreso de estudio</span>
+            <strong id="progress-pct">0%</strong>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-stats" id="progress-stats">0 elementos completados</div>
+          <button class="btn-link" id="reset-progress">Reiniciar progreso</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card" data-goto="ppts">
+          <div class="stat-num" id="stat-slides">—</div>
+          <div class="stat-label">Slides resumidos (4 PPTs)</div>
+          <div class="stat-desc">Tema 8, Tema 9, Tema 12 (2026 y 2026-II)</div>
+        </div>
+        <div class="stat-card" data-goto="preguntas">
+          <div class="stat-num" id="stat-preguntas">—</div>
+          <div class="stat-label">Preguntas resueltas</div>
+          <div class="stat-desc">Grupo 9 oficial + banco de repaso con modo examen</div>
+        </div>
+        <div class="stat-card" data-goto="casos">
+          <div class="stat-num" id="stat-casos">—</div>
+          <div class="stat-label">Casos paso a paso (sin resumir)</div>
+          <div class="stat-desc">Casos 1–8, Avanzados TI, RPA, Ejemplos y PC 6</div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h2>Chuleta Maestra de Fórmulas y Criterios de Decisión</h2>
+        <div class="formula-grid">
+          <article class="formula-card">
+            <div class="formula-badge">TCO</div>
+            <h3>Costo Total de Propiedad</h3>
+            <div class="formula-code">TCO bruto = Inversión Inicial (Año 0) + Σ Costos Operativos + Costos Extraordinarios</div>
+            <div class="formula-code">TCO neto = TCO bruto − Beneficios Acumulados</div>
+            <p><strong>¿Qué significa?</strong> Cuánto cuesta realmente la tecnología en todo su ciclo de vida. Un TCO neto negativo indica que los beneficios superaron todos los costos.</p>
+            <p class="imp-note"><strong>Clave:</strong> Nunca elijas solo por el costo inicial; incluye licencias, soporte, energía, renovaciones y consumo cloud.</p>
+          </article>
+
+          <article class="formula-card">
+            <div class="formula-badge">ROI</div>
+            <h3>Retorno sobre la Inversión</h3>
+            <div class="formula-code">ROI = [(Beneficios Acumulados − TCO bruto) / TCO bruto] × 100</div>
+            <p><strong>¿Qué significa?</strong> Porcentaje de ganancia neta por cada sol o dólar invertido en el horizonte. Ej.: ROI 45% = por cada $1 invertido, recuperas $1 y ganas $0.45.</p>
+            <p class="imp-note"><strong>Clave:</strong> ROI &gt; 0% NO basta para aprobar porque ignora el valor del dinero en el tiempo (puede tener VAN negativo).</p>
+          </article>
+
+          <article class="formula-card">
+            <div class="formula-badge">VAN</div>
+            <h3>Valor Actual Neto (NPV)</h3>
+            <div class="formula-code">VAN = −I₀ + Σ [ FCₜ / (1 + k)ᵗ ]</div>
+            <p><strong>¿Qué significa?</strong> Riqueza real que crea (VAN &gt; 0) o destruye (VAN &lt; 0) el proyecto hoy, descontando los flujos futuros a la tasa mínima exigida (k).</p>
+            <p class="imp-note"><strong>Clave:</strong> Criterio financiero principal. Si VAN &gt; 0 → Aceptar; VAN = 0 → Indiferente; VAN &lt; 0 → Rechazar.</p>
+          </article>
+
+          <article class="formula-card">
+            <div class="formula-badge">PRI</div>
+            <h3>Periodo de Recuperación (Payback)</h3>
+            <div class="formula-code">PRI = Año anterior + (Saldo pendiente / Flujo del año de recuperación)</div>
+            <p><strong>¿Qué significa?</strong> Tiempo exacto (en años) que tarda el proyecto en devolver la inversión inicial. Mide liquidez y exposición al riesgo.</p>
+            <p class="imp-note"><strong>Clave:</strong> El PRI descontado usa flujos en valor presente (es más exigente). Un PRI corto NO salva un VAN negativo.</p>
+          </article>
+
+          <article class="formula-card">
+            <div class="formula-badge">TIR</div>
+            <h3>Tasa Interna de Retorno (IRR)</h3>
+            <div class="formula-code">0 = −I₀ + Σ [ FCₜ / (1 + TIR)ᵗ ]</div>
+            <p><strong>¿Qué significa?</strong> Rentabilidad anual efectiva del proyecto. Es la tasa máxima de costo de capital que el proyecto puede soportar sin perder dinero.</p>
+            <p class="imp-note"><strong>Clave:</strong> Si TIR &gt; k → VAN &gt; 0 (Aprobar). Si TIR &lt; k → VAN &lt; 0 (Rechazar).</p>
+          </article>
+
+          <article class="formula-card">
+            <div class="formula-badge">DECISIÓN</div>
+            <h3>Orden Jerárquico de Decisión</h3>
+            <div class="formula-code">1° VAN (&gt;0) → 2° PRI (≤ política) → 3° TIR / ROI → 4° TCO → 5° Riesgos TI</div>
+            <p><strong>¿Qué significa?</strong> Si los indicadores entran en conflicto, el VAN manda en creación de valor y el PRI como filtro de liquidez, validados con riesgos de seguridad y privacidad.</p>
+            <p class="imp-note"><strong>Clave:</strong> En proyectos con valor residual, súmalo como ingreso positivo en el último año (Año N).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 2: PPTS SLIDE POR SLIDE ==================== -->
+    <section id="view-ppts" class="view">
+      <div class="view-header">
+        <div>
+          <h2>PPTs del Curso — Resumen Slide por Slide</h2>
+          <p class="muted">Cada diapositiva con su resumen fiel, explicación de qué significa y puntos clave para el examen.</p>
+        </div>
+        <div class="ppt-tabs" id="ppt-tabs"></div>
+      </div>
+
+      <div id="ppt-meta-banner" class="meta-banner"></div>
+
+      <div class="split-layout">
+        <aside class="sidebar">
+          <div class="sidebar-head">
+            <span>Índice de Slides</span>
+            <input type="search" id="slide-filter" placeholder="Filtrar slides..." />
+          </div>
+          <div class="sidebar-list" id="slide-index"></div>
+        </aside>
+        <div class="content-pane" id="slides-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 3: PREGUNTAS ==================== -->
+    <section id="view-preguntas" class="view">
+      <div class="view-header">
+        <div>
+          <h2>Banco de Preguntas Resueltas</h2>
+          <p class="muted">Preguntas oficiales del Grupo 9 y banco de repaso para examen con respuesta sustentada, significado y trampas comunes.</p>
+        </div>
+        <div class="controls-row">
+          <button class="btn secondary" id="toggle-quiz-mode">🙈 Modo Estudio: Ocultar respuestas</button>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="preguntas-filters"></div>
+      <div class="questions-list" id="preguntas-container"></div>
+    </section>
+
+    <!-- ==================== VISTA 4: CASOS RESUELTOS ==================== -->
+    <section id="view-casos" class="view">
+      <div class="view-header">
+        <div>
+          <h2>Casos Prácticos Resueltos Paso a Paso (Sin Resumir)</h2>
+          <p class="muted">Todos los casos de las carpetas resueltos al 100%, con fórmulas, tablas año por año, verificación en Python, interpretación y partes clave.</p>
+        </div>
+        <div class="filter-bar compact" id="casos-indicator-filters"></div>
+      </div>
+
+      <div class="split-layout cases-layout">
+        <aside class="sidebar">
+          <div class="sidebar-head">
+            <span>Todos los Casos</span>
+            <input type="search" id="caso-filter" placeholder="Filtrar caso o empresa..." />
+          </div>
+          <div class="sidebar-list" id="casos-index"></div>
+        </aside>
+        <div class="content-pane" id="caso-detail"></div>
+      </div>
+    </section>
+    <!-- ==================== VISTA 7: PRÁCTICA GUIADA INTERACTIVA ==================== -->
+    <section id="view-practica" class="view">
+      <div class="view-header">
+        <div>
+          <h2>✍️ Prácticas Interactivas (Con Cuadros, Fórmulas y Corrector)</h2>
+          <p class="muted">La Práctica 1 te guía con operaciones; las Prácticas 2 y 3 son modo examen (tú haces los cálculos solo y verificas).</p>
+        </div>
+        <div class="verdict-pill compare" id="prac-score">Nota Práctica 1: 0.0 / 20 (0/22 celdas)</div>
+      </div>
+
+      <div class="ppt-tabs" style="margin-bottom:1rem" id="prac-tabs">
+        <button class="chip-btn active" data-prac-tab="1">Práctica 1 (Guiada)</button>
+        <button class="chip-btn" data-prac-tab="2">Práctica 2 (A vs B)</button>
+        <button class="chip-btn" data-prac-tab="3">Práctica 3 (VAN/PRI)</button>
+        <button class="chip-btn" data-prac-tab="4">Práctica 4 (Tipo 1)</button>
+        <button class="chip-btn" data-prac-tab="5">Práctica 5 (Tipo 2)</button>
+        <button class="chip-btn" data-prac-tab="6">Práctica 6 (Tipo 3)</button>
+      </div>
+
+      <div id="prac-panel-1">
+
+      <!-- Enunciado y Datos del Caso -->
+      <div class="case-card" style="margin-bottom:1.1rem">
+        <div class="case-meta-row">
+          <span class="slide-badge">Caso de Simulacro · Nivel Examen Alto</span>
+          <span class="verdict-pill warning">Sin resolver — Tu turno</span>
+        </div>
+        <h3 class="case-title">MediLogística Andina S.A.C. — Plataforma de Trazabilidad IoT y Analítica Predictiva</h3>
+        <div class="case-enunciado">MediLogística Andina S.A.C. distribuye insumos médicos y equipos hospitalarios a nivel nacional. Actualmente sufre quiebres de stock en productos críticos, pérdidas por vencimiento de lotes y altos costos de reproceso manual.
+
+La gerencia evalúa implementar una plataforma integrada de sensores IoT, analítica predictiva y conexión con su ERP/WMS durante un horizonte de 5 años. En el Año 3 será obligatoria una actualización extraordinaria de ciberseguridad y reentrenamiento de modelos (USD 24,000). Al final del Año 5, parte del equipamiento IoT podrá liquidarse con un valor residual de USD 18,000.
+
+POLÍTICA FINANCIERA OBLIGATORIA:
+• Horizonte: 5 años | Tasa de descuento (k): 13% anual
+• Criterios para aprobación directa: VAN &gt; 0, PRI simple ≤ 3.5 años y ROI acumulado ≥ 40%.</div>
+
+        <div class="exam-grid">
+          <div class="table-wrap">
+            <div class="table-caption">Inversión Inicial (Año 0)</div>
+            <table>
+              <thead><tr><th>Concepto</th><th>Importe (USD)</th></tr></thead>
+              <tbody>
+                <tr><td>Sensores IoT y equipamiento de red</td><td>USD 82,000</td></tr>
+                <tr><td>Licencias y configuración de plataforma analítica</td><td>USD 58,000</td></tr>
+                <tr><td>Integración con ERP y WMS</td><td>USD 32,000</td></tr>
+                <tr><td>Capacitación y gestión del cambio</td><td>USD 18,000</td></tr>
+                <tr><td>Contingencia técnica</td><td>USD 10,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <div class="table-caption">Costos y Beneficios Proyectados (USD)</div>
+            <table>
+              <thead><tr><th>Año</th><th>Costo Op.</th><th>Beneficio</th><th>Extraord.</th><th>Valor Res.</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>36,000</td><td>94,000</td><td>0</td><td>0</td></tr>
+                <tr><td>2</td><td>38,000</td><td>108,000</td><td>0</td><td>0</td></tr>
+                <tr><td>3</td><td>41,000</td><td>122,000</td><td>24,000</td><td>0</td></tr>
+                <tr><td>4</td><td>44,000</td><td>136,000</td><td>0</td><td>0</td></tr>
+                <tr><td>5</td><td>46,000</td><td>148,000</td><td>0</td><td>18,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASO 1 -->
+      <div class="step-box">
+        <h3 class="step-title">Paso 1: Inversión Inicial (Año 0) y Flujos Netos de Caja (Años 1 al 5)</h3>
+        <div class="formula-code">I₀ = Σ Rubros Año 0  |  Flujo Netoₜ = Beneficioₜ + Valor Residualₜ − Costo Operativoₜ − Costo Extraordinarioₜ</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Periodo</th><th>Fórmula aplicada</th><th>Tu resultado (USD)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Año 0 (Inversión Inicial I₀)</strong></td><td>Suma los 5 conceptos de inversión inicial (ingresa en positivo)</td><td><input type="number" id="p1-inv" class="calc-inp prac-check" placeholder="Ej. 200000" /></td></tr>
+              <tr><td><strong>Año 1 — Flujo Neto</strong></td><td>94,000 + 0 − 36,000 − 0</td><td><input type="number" id="p1-fc-1" class="calc-inp prac-check" placeholder="USD" /></td></tr>
+              <tr><td><strong>Año 2 — Flujo Neto</strong></td><td>108,000 + 0 − 38,000 − 0</td><td><input type="number" id="p1-fc-2" class="calc-inp prac-check" placeholder="USD" /></td></tr>
+              <tr><td><strong>Año 3 — Flujo Neto (¡OJO!)</strong></td><td>122,000 + 0 − 41,000 − 24,000</td><td><input type="number" id="p1-fc-3" class="calc-inp prac-check" placeholder="USD" /></td></tr>
+              <tr><td><strong>Año 4 — Flujo Neto</strong></td><td>136,000 + 0 − 44,000 − 0</td><td><input type="number" id="p1-fc-4" class="calc-inp prac-check" placeholder="USD" /></td></tr>
+              <tr><td><strong>Año 5 — Flujo Neto (¡OJO!)</strong></td><td>148,000 + 18,000 − 46,000 − 0</td><td><input type="number" id="p1-fc-5" class="calc-inp prac-check" placeholder="USD" /></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hero-cta">
+          <button class="btn primary" id="btn-check-p1">✅ Verificar Paso 1</button>
+          <button class="btn secondary" data-hint="hint-p1">💡 Ver pista</button>
+        </div>
+        <div id="hint-p1" class="callout meaning" style="display:none">El costo extraordinario del Año 3 RESTA al flujo del Año 3; el valor residual del Año 5 SUMA al flujo del Año 5.</div>
+        <div id="fb-p1" style="display:none"></div>
+      </div>
+
+      <!-- PASO 2 -->
+      <div class="step-box">
+        <h3 class="step-title">Paso 2: TCO a 5 años, Beneficios Totales (con Valor Residual) y ROI Acumulado</h3>
+        <div class="formula-code">TCO = I₀ + Σ Costos Op. + Σ Extraordinarios  |  ROI = [(Beneficios Totales − TCO) / TCO] × 100</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Indicador</th><th>Qué debes sumar/calcular</th><th>Tu resultado</th></tr></thead>
+            <tbody>
+              <tr><td><strong>TCO Total (USD)</strong></td><td>I₀ + (36k + 38k + 41k + 44k + 46k) + 24,000</td><td><input type="number" id="p2-tco" class="calc-inp prac-check" placeholder="USD" /></td></tr>
+              <tr><td><strong>Beneficios Totales con VR (USD)</strong></td><td>(94k + 108k + 122k + 136k + 148k) + 18,000</td><td><input type="number" id="p2-ben" class="calc-inp prac-check" placeholder="USD" /></td></tr>
+              <tr><td><strong>ROI Acumulado (%)</strong></td><td>[(Beneficios Totales − TCO) / TCO] × 100 (con 2 decimales)</td><td><input type="number" step="0.01" id="p2-roi" class="calc-inp prac-check" placeholder="Ej. 45.92" /></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hero-cta">
+          <button class="btn primary" id="btn-check-p2">✅ Verificar Paso 2</button>
+          <button class="btn secondary" data-hint="hint-p2">💡 Ver pista</button>
+        </div>
+        <div id="hint-p2" class="callout meaning" style="display:none">La suma de costos operativos de los 5 años es 205,000. No olvides sumar el extraordinario de 24,000 al TCO y el valor residual de 18,000 a los beneficios totales.</div>
+        <div id="fb-p2" style="display:none"></div>
+      </div>
+
+      <!-- PASO 3 -->
+      <div class="step-box">
+        <h3 class="step-title">Paso 3: Tabla Acumulada y PRI Simple (Período de Recuperación)</h3>
+        <div class="formula-code">PRI = Año anterior + (Saldo pendiente por recuperar / Flujo Neto del año de recuperación)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Año</th><th>Flujo Neto (del Paso 1)</th><th>Flujo Acumulado (USD)</th></tr></thead>
+            <tbody>
+              <tr><td>Año 1</td><td>FC₁</td><td><input type="number" id="p3-cum-1" class="calc-inp prac-check" placeholder="Acum. Año 1" /></td></tr>
+              <tr><td>Año 2</td><td>FC₂</td><td><input type="number" id="p3-cum-2" class="calc-inp prac-check" placeholder="Acum. Año 2" /></td></tr>
+              <tr><td>Año 3</td><td>FC₃</td><td><input type="number" id="p3-cum-3" class="calc-inp prac-check" placeholder="Acum. Año 3" /></td></tr>
+              <tr><td>Año 4</td><td>FC₄</td><td><input type="number" id="p3-cum-4" class="calc-inp prac-check" placeholder="Acum. Año 4" /></td></tr>
+              <tr><td>Año 5</td><td>FC₅</td><td><input type="number" id="p3-cum-5" class="calc-inp prac-check" placeholder="Acum. Año 5" /></td></tr>
+              <tr><td colspan="2"><strong>PRI Simple exacto (en años, 2 decimales)</strong></td><td><input type="number" step="0.01" id="p3-pri" class="calc-inp prac-check" placeholder="Ej. 3.16" /></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hero-cta">
+          <button class="btn primary" id="btn-check-p3">✅ Verificar Paso 3</button>
+          <button class="btn secondary" data-hint="hint-p3">💡 Ver pista</button>
+        </div>
+        <div id="hint-p3" class="callout meaning" style="display:none">Mira en qué año el acumulado supera I₀ = 200,000. El saldo pendiente es (200,000 − Acumulado del año anterior), dividido entre el Flujo Neto del año en que lo supera.</div>
+        <div id="fb-p3" style="display:none"></div>
+      </div>
+
+      <!-- PASO 4 -->
+      <div class="step-box">
+        <h3 class="step-title">Paso 4: Valores Presentes y VAN al 13% anual</h3>
+        <div class="formula-code">VPₜ = FCₜ / (1 + 0.13)ᵗ  |  VAN = −I₀ + Σ VPₜ</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Año</th><th>Factor (1.13)ᵗ</th><th>Tu Valor Presente VPₜ (USD)</th></tr></thead>
+            <tbody>
+              <tr><td>Año 1</td><td>1.1300</td><td><input type="number" step="0.01" id="p4-pv-1" class="calc-inp prac-check" placeholder="VP Año 1" /></td></tr>
+              <tr><td>Año 2</td><td>1.2769</td><td><input type="number" step="0.01" id="p4-pv-2" class="calc-inp prac-check" placeholder="VP Año 2" /></td></tr>
+              <tr><td>Año 3</td><td>1.4429</td><td><input type="number" step="0.01" id="p4-pv-3" class="calc-inp prac-check" placeholder="VP Año 3" /></td></tr>
+              <tr><td>Año 4</td><td>1.6305</td><td><input type="number" step="0.01" id="p4-pv-4" class="calc-inp prac-check" placeholder="VP Año 4" /></td></tr>
+              <tr><td>Año 5</td><td>1.8424</td><td><input type="number" step="0.01" id="p4-pv-5" class="calc-inp prac-check" placeholder="VP Año 5" /></td></tr>
+              <tr><td colspan="2"><strong>Suma de Valores Presentes (Σ VP)</strong></td><td><input type="number" step="0.01" id="p4-sumpv" class="calc-inp prac-check" placeholder="Σ VP" /></td></tr>
+              <tr><td colspan="2"><strong>VAN al 13% (= Σ VP − 200,000)</strong></td><td><input type="number" step="0.01" id="p4-van" class="calc-inp prac-check" placeholder="VAN USD" /></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hero-cta">
+          <button class="btn primary" id="btn-check-p4">✅ Verificar Paso 4</button>
+          <button class="btn secondary" data-hint="hint-p4">💡 Ver pista</button>
+        </div>
+        <div id="hint-p4" class="callout meaning" style="display:none">Divide cada Flujo Neto del Paso 1 entre su factor (1.13)^t. Si tu Σ VP supera 200,000, el VAN es positivo (crea valor).</div>
+        <div id="fb-p4" style="display:none"></div>
+      </div>
+
+      <!-- PASO 5 -->
+      <div class="step-box">
+        <h3 class="step-title">Paso 5 (Nivel Examen Difícil): Análisis de Sensibilidad (−15% en Beneficios Operativos)</h3>
+        <div class="formula-code">Beneficio nuevoₜ = Beneficioₜ × 0.85  (Costos operativos, Extraordinario Año 3 y Valor Residual Año 5 NO cambian)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concepto en escenario pesimista (−15%)</th><th>Cálculo guía</th><th>Tu resultado</th></tr></thead>
+            <tbody>
+              <tr><td>Nuevo Flujo Neto Año 1</td><td>(94,000 × 0.85) − 36,000</td><td><input type="number" id="p5-fc-1" class="calc-inp prac-check" placeholder="USD" /></td></tr>
+              <tr><td>Nuevo Flujo Neto Año 2</td><td>(108,000 × 0.85) − 38,000</td><td><input type="number" id="p5-fc-2" class="calc-inp prac-check" placeholder="USD" /></td></tr>
+              <tr><td>Nuevo Flujo Neto Año 3</td><td>(122,000 × 0.85) − 41,000 − 24,000</td><td><input type="number" id="p5-fc-3" class="calc-inp prac-check" placeholder="USD" /></td></tr>
+              <tr><td>Nuevo Flujo Neto Año 4</td><td>(136,000 × 0.85) − 44,000</td><td><input type="number" id="p5-fc-4" class="calc-inp prac-check" placeholder="USD" /></td></tr>
+              <tr><td>Nuevo Flujo Neto Año 5</td><td>(148,000 × 0.85) + 18,000 − 46,000</td><td><input type="number" id="p5-fc-5" class="calc-inp prac-check" placeholder="USD" /></td></tr>
+              <tr><td><strong>Nuevo VAN al 13% (USD)</strong></td><td>Descuenta los 5 nuevos flujos al 13% y resta 200,000</td><td><input type="number" step="0.01" id="p5-van" class="calc-inp prac-check" placeholder="Nuevo VAN" /></td></tr>
+              <tr><td><strong>Nuevo PRI Simple (años)</strong></td><td>¿En cuántos años se recupera ahora I₀ = 200,000?</td><td><input type="number" step="0.01" id="p5-pri" class="calc-inp prac-check" placeholder="Ej. 3.89" /></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hero-cta">
+          <button class="btn primary" id="btn-check-p5">✅ Verificar Paso 5</button>
+          <button class="btn secondary" data-hint="hint-p5">💡 Ver pista</button>
+        </div>
+        <div id="hint-p5" class="callout meaning" style="display:none">En el escenario −15%, al Año 3 llevas 136,400 acumulados (faltan 63,600) y en el Año 4 entran 71,600 → PRI = 3 + 63,600 / 71,600.</div>
+        <div id="fb-p5" style="display:none"></div>
+      </div>
+
+      <!-- PASO 6 -->
+      <div class="step-box">
+        <h3 class="step-title">Paso 6: Sustentación Oral en Cámara (Lo que dirías al profesor)</h3>
+        <p class="muted" style="margin-bottom:0.75rem">Piensa en voz alta tu respuesta antes de revelar la respuesta modelo: <strong>¿Aprobarías el proyecto? ¿Qué alerta gerencial muestra el escenario −15%?</strong></p>
+        <div class="hero-cta">
+          <button class="btn secondary" id="btn-reveal-p6">🎤 Ver Sustentación Modelo 20/20</button>
+          <button class="btn secondary" id="btn-fill-p1">🪄 Llenar todas las celdas (Práctica 1)</button>
+        </div>
+        <div id="fb-p6" class="callout ok" style="display:none; margin-top:0.8rem">
+          <div class="callout-title">🎤 Sustentación Modelo para Decir en Cámara</div>
+          <div>
+            <strong>1) Escenario base:</strong> Recomiendo <strong>APROBAR</strong> el proyecto porque cumple los 3 criterios obligatorios de la política financiera: crea valor con un <strong>VAN de +USD 67,208.08</strong> al 13%, alcanza un <strong>ROI acumulado de 45.92%</strong> (supera el mínimo de 40%) y recupera la inversión en <strong>3.16 años</strong> (cumple el límite de 3.5 años), absorbiendo sin problema la actualización extraordinaria de USD 24,000 del Año 3.<br><br>
+            <strong>2) Alerta de sensibilidad (−15%):</strong> Si los beneficios cayeran 15%, el proyecto seguiría creando un pequeño valor económico (<strong>VAN +USD 4,799.43</strong>), pero <strong>incumpliría la política de liquidez (PRI sube a 3.89 años &gt; 3.5)</strong> y el ROI bajaría a <strong>24.66% (&lt; 40%)</strong>. Por ello, condicionaría la ejecución a un piloto/validación temprana de beneficios, gestión estricta del cambio y controles de ciberseguridad y privacidad de datos hospitalarios.
+          </div>
+        </div>
+      </div>
+      </div><!-- /prac-panel-1 -->
+
+      <!-- ==================== PRÁCTICA 2: COMPARAR A vs B (MODO EXAMEN) ==================== -->
+      <div id="prac-panel-2" style="display:none">
+        <div class="case-card" style="margin-bottom:1.1rem">
+          <div class="case-meta-row">
+            <span class="slide-badge">Práctica 2 · Modo Examen (Sin ayuda de cálculos)</span>
+            <span class="verdict-pill warning">Alternativa A vs Alternativa B</span>
+          </div>
+          <h3 class="case-title">FinanCloud Perú S.A.C. — Renovación On-Premise vs. Migración a Cloud Híbrido</h3>
+          <div class="case-enunciado">FinanCloud Perú S.A.C. evalúa dos alternativas tecnológicas para los próximos 5 años:
+• Alternativa A: Renovar su infraestructura local (On-Premise).
+• Alternativa B: Migrar sus plataformas críticas a un esquema Cloud Híbrido.
+
+SUPUESTOS OBLIGATORIOS:
+Horizonte: 5 años | Año 0: inversión inicial | Costos y beneficios anuales constantes.
+La Alternativa A requiere una renovación extraordinaria de licencias por única vez en el Año 3.
+No se consideran inflación, impuestos, depreciación, valor residual ni tasa de descuento.
+Criterio obligatorio del curso: para el ROI utiliza el TCO bruto como denominador.</div>
+
+          <div class="exam-grid">
+            <div class="table-wrap">
+              <div class="table-caption">Alternativa A: On-Premise (S/)</div>
+              <table>
+                <thead><tr><th>Rubro</th><th>Frecuencia</th><th>Importe (S/)</th></tr></thead>
+                <tbody>
+                  <tr><td>Servidores y almacenamiento</td><td>Año 0</td><td>S/ 150,000</td></tr>
+                  <tr><td>Equipos de red y seguridad</td><td>Año 0</td><td>S/ 40,000</td></tr>
+                  <tr><td>Licencias perpetuas iniciales</td><td>Año 0</td><td>S/ 25,000</td></tr>
+                  <tr><td>Instalación y migración local</td><td>Año 0</td><td>S/ 15,000</td></tr>
+                  <tr><td>Mantenimiento de hardware</td><td>Anual</td><td>S/ 20,000</td></tr>
+                  <tr><td>Energía y climatización</td><td>Anual</td><td>S/ 24,000</td></tr>
+                  <tr><td>Soporte técnico especializado</td><td>Anual</td><td>S/ 26,000</td></tr>
+                  <tr><td>Renovación extraordinaria de licencias</td><td>Única vez, Año 3</td><td>S/ 30,000</td></tr>
+                  <tr><td>Ahorro por reducción de caídas</td><td>Anual</td><td>S/ 45,000</td></tr>
+                  <tr><td>Ingresos por mejor tiempo de respuesta</td><td>Anual</td><td>S/ 30,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap">
+              <div class="table-caption">Alternativa B: Cloud Híbrido (S/)</div>
+              <table>
+                <thead><tr><th>Rubro</th><th>Frecuencia</th><th>Importe (S/)</th></tr></thead>
+                <tbody>
+                  <tr><td>Migración de datos y aplicaciones</td><td>Año 0</td><td>S/ 45,000</td></tr>
+                  <tr><td>Capacitación y pruebas</td><td>Año 0</td><td>S/ 15,000</td></tr>
+                  <tr><td>Suscripción cloud y seguridad</td><td>Anual</td><td>S/ 88,000</td></tr>
+                  <tr><td>Capacidad elástica en picos</td><td>Anual</td><td>S/ 18,000</td></tr>
+                  <tr><td>Monitoreo y gobierno cloud</td><td>Anual</td><td>S/ 14,000</td></tr>
+                  <tr><td>Ahorro por eliminación de caídas</td><td>Anual</td><td>S/ 55,000</td></tr>
+                  <tr><td>Crecimiento comercial por escalabilidad</td><td>Anual</td><td>S/ 70,000</td></tr>
+                  <tr><td>Ahorro en energía de servidores</td><td>Anual</td><td>S/ 25,000</td></tr>
+                  <tr><td>Ahorro en soporte interno</td><td>Anual</td><td>S/ 20,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-box">
+          <h3 class="step-title">1. Tabla de Costos Año 0 a Año 5 (tú calculas cada fila)</h3>
+          <div class="formula-code">Año 0 = Σ Inversión Inicial  |  Años 1–5 = Σ Costos Anuales (+ Extraordinario en Año 3 si aplica)</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Periodo</th><th>Costo Alt. A (On-Premise)</th><th>Costo Alt. B (Cloud)</th></tr></thead>
+              <tbody>
+                <tr><td>Año 0 (Inversión Inicial)</td><td><input type="number" id="p2c-a-0" class="calc-inp prac2-check" placeholder="S/" /></td><td><input type="number" id="p2c-b-0" class="calc-inp prac2-check" placeholder="S/" /></td></tr>
+                <tr><td>Año 1</td><td><input type="number" id="p2c-a-1" class="calc-inp prac2-check" placeholder="S/" /></td><td><input type="number" id="p2c-b-1" class="calc-inp prac2-check" placeholder="S/" /></td></tr>
+                <tr><td>Año 2</td><td><input type="number" id="p2c-a-2" class="calc-inp prac2-check" placeholder="S/" /></td><td><input type="number" id="p2c-b-2" class="calc-inp prac2-check" placeholder="S/" /></td></tr>
+                <tr><td>Año 3</td><td><input type="number" id="p2c-a-3" class="calc-inp prac2-check" placeholder="S/" /></td><td><input type="number" id="p2c-b-3" class="calc-inp prac2-check" placeholder="S/" /></td></tr>
+                <tr><td>Año 4</td><td><input type="number" id="p2c-a-4" class="calc-inp prac2-check" placeholder="S/" /></td><td><input type="number" id="p2c-b-4" class="calc-inp prac2-check" placeholder="S/" /></td></tr>
+                <tr><td>Año 5</td><td><input type="number" id="p2c-a-5" class="calc-inp prac2-check" placeholder="S/" /></td><td><input type="number" id="p2c-b-5" class="calc-inp prac2-check" placeholder="S/" /></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hero-cta">
+            <button class="btn primary" id="btn-check-p2-1">✅ Verificar Tabla de Costos</button>
+            <button class="btn secondary" data-hint="hint-p2-1">💡 Guía rápida</button>
+          </div>
+          <div id="hint-p2-1" class="callout meaning" style="display:none">Suma primero los rubros de Año 0 por separado y luego los costos anuales por separado. No olvides el costo único del Año 3 en la Alternativa A.</div>
+          <div id="fb-p2-1" style="display:none"></div>
+        </div>
+
+        <div class="step-box">
+          <h3 class="step-title">2. TCO Bruto, Beneficios Acumulados, TCO Neto y ROI</h3>
+          <div class="formula-code">TCO neto = TCO bruto − Beneficios acumulados  |  ROI = [(Beneficios − TCO bruto) / TCO bruto] × 100</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Indicador (Horizonte 5 años)</th><th>Alt. A (On-Premise)</th><th>Alt. B (Cloud)</th></tr></thead>
+              <tbody>
+                <tr><td>TCO Bruto (S/)</td><td><input type="number" id="p2c-a-tco" class="calc-inp prac2-check" placeholder="S/" /></td><td><input type="number" id="p2c-b-tco" class="calc-inp prac2-check" placeholder="S/" /></td></tr>
+                <tr><td>Beneficios Acumulados 5 años (S/)</td><td><input type="number" id="p2c-a-ben" class="calc-inp prac2-check" placeholder="S/" /></td><td><input type="number" id="p2c-b-ben" class="calc-inp prac2-check" placeholder="S/" /></td></tr>
+                <tr><td>TCO Neto (S/, puede ser negativo)</td><td><input type="number" id="p2c-a-neto" class="calc-inp prac2-check" placeholder="S/" /></td><td><input type="number" id="p2c-b-neto" class="calc-inp prac2-check" placeholder="S/" /></td></tr>
+                <tr><td>ROI (%) (2 decimales, puede ser negativo)</td><td><input type="number" step="0.01" id="p2c-a-roi" class="calc-inp prac2-check" placeholder="%" /></td><td><input type="number" step="0.01" id="p2c-b-roi" class="calc-inp prac2-check" placeholder="%" /></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hero-cta">
+            <button class="btn primary" id="btn-check-p2-2">✅ Verificar Indicadores y Decisión</button>
+            <button class="btn secondary" data-hint="hint-p2-2">💡 Guía rápida</button>
+            <button class="btn secondary" data-hint="sol-p2">📖 Ver solución paso a paso</button>
+            <button class="btn secondary" id="btn-fill-p2">🪄 Llenar celdas con solución</button>
+          </div>
+          <div id="hint-p2-2" class="callout meaning" style="display:none">Ojo: si TCO neto es negativo significa que los beneficios superaron al TCO bruto. Y recuerda la trampa clásica: ¿conviene siempre el menor TCO bruto?</div>
+          <div id="sol-p2" class="callout ok" style="display:none; margin-top:0.75rem">
+            <div class="callout-title">📖 Solución Completa — Práctica 2 (FinanCloud Perú S.A.C.)</div>
+            <div class="step-calc">• Alt. A (On-Premise):
+  Año 0 = 150,000 + 40,000 + 25,000 + 15,000 = S/ 230,000
+  Costo anual (Años 1,2,4,5) = 20,000 + 24,000 + 26,000 = S/ 70,000 | Año 3 = 70,000 + 30,000 = S/ 100,000
+  TCO Bruto = 230,000 + (70,000 × 5) + 30,000 = S/ 610,000
+  Beneficios 5 años = (45,000 + 30,000) × 5 = S/ 375,000
+  TCO Neto = 610,000 − 375,000 = +S/ 235,000
+  ROI = [(375,000 − 610,000) / 610,000] × 100 = −38.52%
+
+• Alt. B (Cloud Híbrido):
+  Año 0 = 45,000 + 15,000 = S/ 60,000
+  Costo anual (Años 1–5) = 88,000 + 18,000 + 14,000 = S/ 120,000
+  TCO Bruto = 60,000 + (120,000 × 5) = S/ 660,000
+  Beneficios 5 años = (55,000 + 70,000 + 25,000 + 20,000) × 5 = S/ 850,000
+  TCO Neto = 660,000 − 850,000 = −S/ 190,000
+  ROI = [(850,000 − 660,000) / 660,000] × 100 = +28.79%
+
+🏆 Decisión: Recomendar Alt. B (Cloud Híbrido) por mejor TCO neto (−190,000) y ROI (+28.79%).</div>
+          </div>
+          <div id="fb-p2-2" style="display:none"></div>
+        </div>
+      </div><!-- /prac-panel-2 -->
+
+      <!-- ==================== PRÁCTICA 3: VAN, PRI Y SENSIBILIDAD (MODO EXAMEN) ==================== -->
+      <div id="prac-panel-3" style="display:none">
+        <div class="case-card" style="margin-bottom:1.1rem">
+          <div class="case-meta-row">
+            <span class="slide-badge">Práctica 3 · Modo Examen (Sin ayuda de cálculos)</span>
+            <span class="verdict-pill warning">Flujos Netos · VAN · PRI · Sensibilidad</span>
+          </div>
+          <h3 class="case-title">AgroExporta Norte S.A.C. — IA para Trazabilidad y Demanda</h3>
+          <div class="case-enunciado">AgroExporta Norte S.A.C. evalúa implementar una plataforma de inteligencia artificial para pronóstico de demanda y trazabilidad de exportaciones. El área financiera ya estimó los flujos netos de caja anuales (no debes calcular ingresos, costos, depreciación ni impuestos).
+
+DATOS Y POLÍTICA FINANCIERA:
+• Inversión inicial (Año 0): US$ 320,000
+• Horizonte: 5 años | Tasa de descuento (k): 11% anual
+• Política obligatoria: VAN &gt; 0 y PRI simple máximo de 3.5 años.</div>
+
+          <div class="table-wrap">
+            <div class="table-caption">Flujos Netos de Caja Proyectados</div>
+            <table>
+              <thead><tr><th>Año</th><th>Flujo Neto de Caja (US$)</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>US$ 75,000</td></tr>
+                <tr><td>2</td><td>US$ 95,000</td></tr>
+                <tr><td>3</td><td>US$ 115,000</td></tr>
+                <tr><td>4</td><td>US$ 130,000</td></tr>
+                <tr><td>5</td><td>US$ 145,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="step-box">
+          <h3 class="step-title">1. Calcula Valores Presentes, VAN al 11% y PRI Simple</h3>
+          <div class="formula-code">VAN = −I₀ + Σ [FCₜ / (1 + k)ᵗ]  |  PRI = Año anterior + (Saldo pendiente / FC año recuperación)</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Año</th><th>Valor Presente VPₜ (US$)</th><th>Flujo Acumulado Simple (US$)</th></tr></thead>
+              <tbody>
+                <tr><td>Año 1</td><td><input type="number" step="0.01" id="p3c-pv-1" class="calc-inp prac3-check" placeholder="VP 1" /></td><td><input type="number" id="p3c-cum-1" class="calc-inp prac3-check" placeholder="Acum 1" /></td></tr>
+                <tr><td>Año 2</td><td><input type="number" step="0.01" id="p3c-pv-2" class="calc-inp prac3-check" placeholder="VP 2" /></td><td><input type="number" id="p3c-cum-2" class="calc-inp prac3-check" placeholder="Acum 2" /></td></tr>
+                <tr><td>Año 3</td><td><input type="number" step="0.01" id="p3c-pv-3" class="calc-inp prac3-check" placeholder="VP 3" /></td><td><input type="number" id="p3c-cum-3" class="calc-inp prac3-check" placeholder="Acum 3" /></td></tr>
+                <tr><td>Año 4</td><td><input type="number" step="0.01" id="p3c-pv-4" class="calc-inp prac3-check" placeholder="VP 4" /></td><td><input type="number" id="p3c-cum-4" class="calc-inp prac3-check" placeholder="Acum 4" /></td></tr>
+                <tr><td>Año 5</td><td><input type="number" step="0.01" id="p3c-pv-5" class="calc-inp prac3-check" placeholder="VP 5" /></td><td><input type="number" id="p3c-cum-5" class="calc-inp prac3-check" placeholder="Acum 5" /></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="calc-grid" style="margin-bottom:0.8rem">
+            <label>Suma de Valores Presentes (Σ VP) <input type="number" step="0.01" id="p3c-sumpv" class="calc-inp prac3-check" placeholder="US$" /></label>
+            <label>VAN al 11% (US$) <input type="number" step="0.01" id="p3c-van" class="calc-inp prac3-check" placeholder="US$" /></label>
+            <label>PRI Simple (años, 2 decimales) <input type="number" step="0.01" id="p3c-pri" class="calc-inp prac3-check" placeholder="Ej. 3.27" /></label>
+          </div>
+          <div class="hero-cta">
+            <button class="btn primary" id="btn-check-p3-1">✅ Verificar VAN y PRI</button>
+            <button class="btn secondary" data-hint="hint-p3-1">💡 Guía rápida</button>
+          </div>
+          <div id="hint-p3-1" class="callout meaning" style="display:none">Descuenta cada flujo dividiendo entre (1.11)^t. Para el PRI acumula los flujos nominales hasta superar US$ 320,000.</div>
+          <div id="fb-p3-1" style="display:none"></div>
+        </div>
+
+        <div class="step-box">
+          <h3 class="step-title">2. Reto de Sensibilidad (−10% en todos los flujos netos)</h3>
+          <div class="formula-code">FC nuevoₜ = FCₜ × 0.90  |  Σ VP nuevo = 0.90 × Σ VP  |  VAN nuevo = Σ VP nuevo − I₀</div>
+          <p class="muted" style="margin-bottom:0.6rem">Si los flujos netos proyectados cayeran 10% por menor adopción, recalcula el nuevo VAN y el nuevo PRI simple. ¿Seguiría cumpliendo la política?</p>
+          <div class="calc-grid" style="margin-bottom:0.8rem">
+            <label>Nuevo VAN al 11% (−10% flujos) <input type="number" step="0.01" id="p3c-sens-van" class="calc-inp prac3-check" placeholder="US$" /></label>
+            <label>Nuevo PRI Simple (−10% flujos) <input type="number" step="0.01" id="p3c-sens-pri" class="calc-inp prac3-check" placeholder="años" /></label>
+          </div>
+          <div class="hero-cta">
+            <button class="btn primary" id="btn-check-p3-2">✅ Verificar Sensibilidad</button>
+            <button class="btn secondary" data-hint="hint-p3-2">💡 Guía rápida</button>
+            <button class="btn secondary" data-hint="sol-p3">📖 Ver solución paso a paso</button>
+            <button class="btn secondary" id="btn-fill-p3">🪄 Llenar celdas con solución</button>
+          </div>
+          <div id="hint-p3-2" class="callout meaning" style="display:none">Multiplica cada flujo neto por 0.90 (o recuerda: Σ VP nuevo = 0.90 × Σ VP original) y vuelve a acumular para ver si el PRI pasa de 3.5 años.</div>
+          <div id="sol-p3" class="callout ok" style="display:none; margin-top:0.75rem">
+            <div class="callout-title">📖 Solución Completa — Práctica 3 (AgroExporta Norte S.A.C.)</div>
+            <div class="step-calc">• Escenario Base (k = 11%, I₀ = 320,000):
+  VP₁ = 75,000 / 1.11¹ = 67,567.57   | Acum₁ = 75,000
+  VP₂ = 95,000 / 1.11² = 77,104.13   | Acum₂ = 170,000
+  VP₃ = 115,000 / 1.11³ = 84,087.01  | Acum₃ = 285,000
+  VP₄ = 130,000 / 1.11⁴ = 85,635.03  | Acum₄ = 415,000
+  VP₅ = 145,000 / 1.11⁵ = 86,050.44  | Acum₅ = 560,000
+  Σ VP = US$ 400,444.18 → VAN = 400,444.18 − 320,000 = +US$ 80,444.18 (> 0)
+  PRI Simple = 3 + (320,000 − 285,000) / 130,000 = 3 + 35,000/130,000 = 3.27 años (≤ 3.5)
+
+• Sensibilidad (−10% en flujos):
+  Flujos nuevos = [67,500; 85,500; 103,500; 117,000; 130,500]
+  Σ VP nuevo = 400,444.18 × 0.90 = 360,399.76 → VAN nuevo = +US$ 40,399.76
+  Acum₃ nuevo = 256,500 (faltan 63,500) → PRI nuevo = 3 + 63,500/117,000 = 3.54 años (> 3.5)
+
+🎯 Conclusión Oral: En escenario base SE APRUEBA (VAN +80,444.18 > 0 y PRI 3.27 ≤ 3.5 años). En estrés −10%, sigue creando valor (VAN +40,399.76), pero el PRI sube a 3.54 años y supera por poco el límite de 3.5; conviene implementarlo por fases.</div>
+          </div>
+          <div id="fb-p3-2" style="display:none"></div>
+        </div>
+      </div><!-- /prac-panel-3 -->
+
+      <!-- ==================== PRÁCTICA 4 (PARECIDA A PRÁCTICA 1) ==================== -->
+      <div id="prac-panel-4" style="display:none">
+        <div class="case-card" style="margin-bottom:1.1rem">
+          <div class="case-meta-row">
+            <span class="slide-badge">Práctica 4 · Parecida a la 1 (Modo Examen)</span>
+            <span class="verdict-pill warning">Proyecto Completo · TCO · ROI · PRI · VAN · Sensibilidad</span>
+          </div>
+          <h3 class="case-title">RetailNorte S.A.C. — ERP y Analítica Omnicanal</h3>
+          <div class="case-enunciado">RetailNorte S.A.C. evalúa implementar una plataforma ERP con analítica omnicanal a 5 años. En el Año 3 habrá una actualización extraordinaria de ciberseguridad (USD 20,000) y al final del Año 5 se liquidará hardware con valor residual de USD 16,000.
+
+POLÍTICA: Horizonte 5 años | Tasa de descuento (k): 11% anual | VAN &gt; 0, PRI simple ≤ 3.5 años, ROI ≥ 35%.</div>
+          <div class="exam-grid">
+            <div class="table-wrap">
+              <div class="table-caption">Inversión Inicial (Año 0)</div>
+              <table>
+                <thead><tr><th>Concepto</th><th>Importe (USD)</th></tr></thead>
+                <tbody>
+                  <tr><td>Licencias y plataforma base</td><td>USD 70,000</td></tr>
+                  <tr><td>Implementación y configuración</td><td>USD 50,000</td></tr>
+                  <tr><td>Integración omnicanal y migración</td><td>USD 30,000</td></tr>
+                  <tr><td>Capacitación y gestión del cambio</td><td>USD 18,000</td></tr>
+                  <tr><td>Contingencia técnica</td><td>USD 12,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap">
+              <div class="table-caption">Costos y Beneficios Proyectados (USD)</div>
+              <table>
+                <thead><tr><th>Año</th><th>Costo Op.</th><th>Beneficio</th><th>Extraord.</th><th>Valor Res.</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>30,000</td><td>82,000</td><td>0</td><td>0</td></tr>
+                  <tr><td>2</td><td>32,000</td><td>96,000</td><td>0</td><td>0</td></tr>
+                  <tr><td>3</td><td>34,000</td><td>110,000</td><td>20,000</td><td>0</td></tr>
+                  <tr><td>4</td><td>36,000</td><td>122,000</td><td>0</td><td>0</td></tr>
+                  <tr><td>5</td><td>38,000</td><td>134,000</td><td>0</td><td>16,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-box">
+          <h3 class="step-title">1. Inversión Inicial, Flujos Netos, Acumulados y Valores Presentes (11%)</h3>
+          <div class="formula-code">FCₜ = Beneficioₜ + VRₜ − Costo Op.ₜ − Extraord.ₜ  |  VPₜ = FCₜ / (1 + 0.11)ᵗ</div>
+          <div class="calc-grid" style="margin-bottom:0.8rem">
+            <label>Inversión Inicial I₀ (USD) <input type="number" id="p4c-inv" class="calc-inp" placeholder="USD" /></label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Año</th><th>Flujo Neto FCₜ</th><th>Acumulado Simple</th><th>Valor Presente VPₜ (11%)</th></tr></thead>
+              <tbody>
+                <tr><td>Año 1</td><td><input type="number" id="p4c-fc-1" class="calc-inp" /></td><td><input type="number" id="p4c-cum-1" class="calc-inp" /></td><td><input type="number" step="0.01" id="p4c-pv-1" class="calc-inp" /></td></tr>
+                <tr><td>Año 2</td><td><input type="number" id="p4c-fc-2" class="calc-inp" /></td><td><input type="number" id="p4c-cum-2" class="calc-inp" /></td><td><input type="number" step="0.01" id="p4c-pv-2" class="calc-inp" /></td></tr>
+                <tr><td>Año 3</td><td><input type="number" id="p4c-fc-3" class="calc-inp" /></td><td><input type="number" id="p4c-cum-3" class="calc-inp" /></td><td><input type="number" step="0.01" id="p4c-pv-3" class="calc-inp" /></td></tr>
+                <tr><td>Año 4</td><td><input type="number" id="p4c-fc-4" class="calc-inp" /></td><td><input type="number" id="p4c-cum-4" class="calc-inp" /></td><td><input type="number" step="0.01" id="p4c-pv-4" class="calc-inp" /></td></tr>
+                <tr><td>Año 5</td><td><input type="number" id="p4c-fc-5" class="calc-inp" /></td><td><input type="number" id="p4c-cum-5" class="calc-inp" /></td><td><input type="number" step="0.01" id="p4c-pv-5" class="calc-inp" /></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <button class="btn primary" id="btn-check-p4-1">✅ Verificar Tabla</button>
+          <div id="fb-p4-1" style="display:none"></div>
+        </div>
+
+        <div class="step-box">
+          <h3 class="step-title">2. TCO, ROI (con VR), PRI, VAN (11%) y Sensibilidad (−15% beneficios)</h3>
+          <div class="formula-code">TCO = I₀ + Σ Costos Op. + Extraord. | ROI = [(Ben − TCO) / TCO] × 100 | PRI = Año ant. + Saldo / FC | VAN = −I₀ + Σ VPₜ</div>
+          <div class="calc-grid" style="margin-bottom:0.8rem">
+            <label>TCO Total (USD) <input type="number" id="p4c-tco" class="calc-inp" /></label>
+            <label>Beneficios Totales con VR (USD) <input type="number" id="p4c-ben" class="calc-inp" /></label>
+            <label>ROI Acumulado (%) <input type="number" step="0.01" id="p4c-roi" class="calc-inp" /></label>
+            <label>PRI Simple (años) <input type="number" step="0.01" id="p4c-pri" class="calc-inp" /></label>
+            <label>VAN al 11% (USD) <input type="number" step="0.01" id="p4c-van" class="calc-inp" /></label>
+            <label>VAN Sensibilidad (−15%) <input type="number" step="0.01" id="p4c-sens-van" class="calc-inp" /></label>
+            <label>PRI Sensibilidad (−15%) <input type="number" step="0.01" id="p4c-sens-pri" class="calc-inp" /></label>
+          </div>
+          <div class="hero-cta">
+            <button class="btn primary" id="btn-check-p4-2">✅ Verificar Indicadores</button>
+            <button class="btn secondary" data-hint="sol-p4">📖 Ver solución paso a paso</button>
+            <button class="btn secondary" id="btn-fill-p4">🪄 Llenar celdas con solución</button>
+          </div>
+          <div id="sol-p4" class="callout ok" style="display:none; margin-top:0.75rem">
+            <div class="callout-title">📖 Solución Completa — Práctica 4 (RetailNorte S.A.C.)</div>
+            <div class="step-calc">• Inversión Inicial (Año 0): 70,000 + 50,000 + 30,000 + 18,000 + 12,000 = USD 180,000
+• Flujos Netos (FCₜ = Beneficio + VR − Costo Op. − Extraord.):
+  Año 1: 82,000 − 30,000 = 52,000          | Acum₁ = 52,000  | VP₁ (11%) = 52,000 / 1.11¹ = 46,846.85
+  Año 2: 96,000 − 32,000 = 64,000          | Acum₂ = 116,000 | VP₂ (11%) = 64,000 / 1.11² = 51,943.84
+  Año 3: 110,000 − 34,000 − 20,000 = 56,000| Acum₃ = 172,000 | VP₃ (11%) = 56,000 / 1.11³ = 40,946.72
+  Año 4: 122,000 − 36,000 = 86,000         | Acum₄ = 258,000 | VP₄ (11%) = 86,000 / 1.11⁴ = 56,650.86
+  Año 5: 134,000 + 16,000 − 38,000 = 112,000| Acum₅ = 370,000| VP₅ (11%) = 112,000 / 1.11⁵ = 66,466.55
+
+• TCO Total = 180,000 + (30k+32k+34k+36k+38k) + 20,000 = USD 370,000
+• Beneficios Totales con VR = (82k+96k+110k+122k+134k) + 16,000 = USD 560,000
+• ROI = [(560,000 − 370,000) / 370,000] × 100 = 51.35% (≥ 35%)
+• PRI Simple = 3 + (180,000 − 172,000) / 86,000 = 3 + 8,000/86,000 = 3.09 años (≤ 3.5)
+• Σ VP = 262,854.81 → VAN (11%) = 262,854.81 − 180,000 = +USD 82,854.81 (> 0)
+
+• Sensibilidad (−15% beneficios operativos, × 0.85):
+  Flujos nuevos = [39,700; 49,600; 39,500; 67,700; 91,900]
+  Σ VP nuevo = 204,038.56 → VAN nuevo = +USD 24,038.56 (> 0)
+  Acum₃ nuevo = 128,800 (faltan 51,200) → PRI nuevo = 3 + 51,200/67,700 = 3.76 años (> 3.5)
+
+🎯 Conclusión Oral: En escenario base SE APRUEBA (VAN +82,854.81, ROI 51.35% ≥ 35%, PRI 3.09 ≤ 3.5). En estrés −15%, sigue creando valor (VAN +24,038.56), pero el PRI sube a 3.76 años (> 3.5), por lo que debe controlarse la adopción desde el Año 1.</div>
+          </div>
+          <div id="fb-p4-2" style="display:none"></div>
+        </div>
+      </div><!-- /prac-panel-4 -->
+
+      <!-- ==================== PRÁCTICA 5 (PARECIDA A PRÁCTICA 2) ==================== -->
+      <div id="prac-panel-5" style="display:none">
+        <div class="case-card" style="margin-bottom:1.1rem">
+          <div class="case-meta-row">
+            <span class="slide-badge">Práctica 5 · Parecida a la 2 (Modo Examen)</span>
+            <span class="verdict-pill warning">Comparar A vs B · TCO Bruto · Neto · ROI</span>
+          </div>
+          <h3 class="case-title">LogiSur S.A.C. — Servidor Propio (A) vs. Plataforma Cloud (B)</h3>
+          <div class="case-enunciado">Horizonte: 5 años | Año 0: inversión inicial | Sin tasa de descuento, inflación, impuestos ni valor residual.
+La Alternativa A renueva licencias en el Año 3 por única vez (S/ 25,000). ROI se calcula usando TCO bruto como denominador.</div>
+          <div class="exam-grid">
+            <div class="table-wrap">
+              <div class="table-caption">Alternativa A: Servidor Propio (S/)</div>
+              <table>
+                <thead><tr><th>Rubro</th><th>Frecuencia</th><th>Importe (S/)</th></tr></thead>
+                <tbody>
+                  <tr><td>Servidores principales</td><td>Año 0</td><td>S/ 140,000</td></tr>
+                  <tr><td>Equipos de red y firewall</td><td>Año 0</td><td>S/ 35,000</td></tr>
+                  <tr><td>Licencias perpetuas</td><td>Año 0</td><td>S/ 25,000</td></tr>
+                  <tr><td>Instalación inicial</td><td>Año 0</td><td>S/ 10,000</td></tr>
+                  <tr><td>Mantenimiento hardware</td><td>Anual</td><td>S/ 22,000</td></tr>
+                  <tr><td>Energía y enfriamiento</td><td>Anual</td><td>S/ 20,000</td></tr>
+                  <tr><td>Soporte externo</td><td>Anual</td><td>S/ 23,000</td></tr>
+                  <tr><td>Renovación de licencias</td><td>Única vez, Año 3</td><td>S/ 25,000</td></tr>
+                  <tr><td>Ahorro por menor parada</td><td>Anual</td><td>S/ 40,000</td></tr>
+                  <tr><td>Mejora comercial</td><td>Anual</td><td>S/ 32,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap">
+              <div class="table-caption">Alternativa B: Plataforma Cloud (S/)</div>
+              <table>
+                <thead><tr><th>Rubro</th><th>Frecuencia</th><th>Importe (S/)</th></tr></thead>
+                <tbody>
+                  <tr><td>Migración y configuración</td><td>Año 0</td><td>S/ 42,000</td></tr>
+                  <tr><td>Capacitación del equipo</td><td>Año 0</td><td>S/ 18,000</td></tr>
+                  <tr><td>Suscripción cloud y backup</td><td>Anual</td><td>S/ 80,000</td></tr>
+                  <tr><td>Escalamiento en picos</td><td>Anual</td><td>S/ 16,000</td></tr>
+                  <tr><td>Monitoreo y gestión</td><td>Anual</td><td>S/ 14,000</td></tr>
+                  <tr><td>Ahorro por disponibilidad</td><td>Anual</td><td>S/ 52,000</td></tr>
+                  <tr><td>Nuevos ingresos por escala</td><td>Anual</td><td>S/ 68,000</td></tr>
+                  <tr><td>Ahorro en energía</td><td>Anual</td><td>S/ 22,000</td></tr>
+                  <tr><td>Ahorro en soporte</td><td>Anual</td><td>S/ 18,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-box">
+          <h3 class="step-title">1. Costos Año 0–5 e Indicadores Finales</h3>
+          <div class="formula-code">TCO Bruto = I₀ + 5×Anual + Extraord. | TCO Neto = TCO Bruto − Beneficios | ROI = [(Ben − TCO Bruto) / TCO Bruto] × 100</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Concepto</th><th>Alt. A (Propio)</th><th>Alt. B (Cloud)</th></tr></thead>
+              <tbody>
+                <tr><td>Inversión Año 0</td><td><input type="number" id="p5c-a-0" class="calc-inp" /></td><td><input type="number" id="p5c-b-0" class="calc-inp" /></td></tr>
+                <tr><td>Costo Año 1 / 2 / 4 / 5 (anual)</td><td><input type="number" id="p5c-a-ann" class="calc-inp" /></td><td><input type="number" id="p5c-b-ann" class="calc-inp" /></td></tr>
+                <tr><td>Costo Año 3</td><td><input type="number" id="p5c-a-3" class="calc-inp" /></td><td><input type="number" id="p5c-b-3" class="calc-inp" /></td></tr>
+                <tr><td>TCO Bruto (5 años)</td><td><input type="number" id="p5c-a-tco" class="calc-inp" /></td><td><input type="number" id="p5c-b-tco" class="calc-inp" /></td></tr>
+                <tr><td>Beneficios Acumulados (5 años)</td><td><input type="number" id="p5c-a-ben" class="calc-inp" /></td><td><input type="number" id="p5c-b-ben" class="calc-inp" /></td></tr>
+                <tr><td>TCO Neto</td><td><input type="number" id="p5c-a-neto" class="calc-inp" /></td><td><input type="number" id="p5c-b-neto" class="calc-inp" /></td></tr>
+                <tr><td>ROI (%)</td><td><input type="number" step="0.01" id="p5c-a-roi" class="calc-inp" /></td><td><input type="number" step="0.01" id="p5c-b-roi" class="calc-inp" /></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hero-cta">
+            <button class="btn primary" id="btn-check-p5-all">✅ Verificar Práctica 5</button>
+            <button class="btn secondary" data-hint="sol-p5">📖 Ver solución paso a paso</button>
+            <button class="btn secondary" id="btn-fill-p5">🪄 Llenar celdas con solución</button>
+          </div>
+          <div id="sol-p5" class="callout ok" style="display:none; margin-top:0.75rem">
+            <div class="callout-title">📖 Solución Completa — Práctica 5 (LogiSur S.A.C.)</div>
+            <div class="step-calc">• Alt. A (Servidor Propio):
+  Año 0 = 140,000 + 35,000 + 25,000 + 10,000 = S/ 210,000
+  Costo anual = 22,000 + 20,000 + 23,000 = S/ 65,000 | Año 3 = 65,000 + 25,000 = S/ 90,000
+  TCO Bruto = 210,000 + (65,000 × 5) + 25,000 = S/ 560,000
+  Beneficios 5 años = (40,000 + 32,000) × 5 = S/ 360,000
+  TCO Neto = 560,000 − 360,000 = +S/ 200,000 | ROI = [(360,000 − 560,000) / 560,000] × 100 = −35.71%
+
+• Alt. B (Plataforma Cloud):
+  Año 0 = 42,000 + 18,000 = S/ 60,000
+  Costo anual (Años 1–5) = 80,000 + 16,000 + 14,000 = S/ 110,000
+  TCO Bruto = 60,000 + (110,000 × 5) = S/ 610,000
+  Beneficios 5 años = (52,000 + 68,000 + 22,000 + 18,000) × 5 = S/ 800,000
+  TCO Neto = 610,000 − 800,000 = −S/ 190,000 | ROI = [(800,000 − 610,000) / 610,000] × 100 = +31.15%
+
+🎯 Conclusión Oral: Recomiendo Alt. B (Cloud). Aunque Alt. A tiene menor TCO bruto (560k vs 610k), pierde dinero (ROI −35.71%); Alt. B logra TCO neto negativo (−190,000) y ROI +31.15%, con mejor escalabilidad y gobierno FinOps.</div>
+          </div>
+          <div id="fb-p5-all" style="display:none"></div>
+        </div>
+      </div><!-- /prac-panel-5 -->
+
+      <!-- ==================== PRÁCTICA 6 (PARECIDA A PRÁCTICA 3) ==================== -->
+      <div id="prac-panel-6" style="display:none">
+        <div class="case-card" style="margin-bottom:1.1rem">
+          <div class="case-meta-row">
+            <span class="slide-badge">Práctica 6 · Parecida a la 3 (Modo Examen)</span>
+            <span class="verdict-pill warning">Flujos Netos · VAN · PRI · Sensibilidad</span>
+          </div>
+          <h3 class="case-title">BioMedica Perú S.A.C. — Sistema Predictivo de Cadena de Frío</h3>
+          <div class="case-enunciado">Inversión Inicial (Año 0): US$ 280,000 | Horizonte: 5 años | Tasa de descuento (k): 12% anual | Política: VAN &gt; 0 y PRI simple ≤ 3.5 años.
+Flujos netos de caja ya calculados: Año 1 = 68,000 | Año 2 = 88,000 | Año 3 = 104,000 | Año 4 = 120,000 | Año 5 = 136,000.</div>
+        </div>
+
+        <div class="step-box">
+          <h3 class="step-title">1. Valores Presentes (12%), Acumulados, VAN, PRI y Sensibilidad (−10% flujos)</h3>
+          <div class="formula-code">VPₜ = FCₜ / (1.12)ᵗ | VAN = −I₀ + Σ VPₜ | PRI = Año ant. + Saldo / FC | Estrés −10%: FC nuevo = FC × 0.90</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Año</th><th>Valor Presente VPₜ (12%)</th><th>Flujo Acumulado Simple</th></tr></thead>
+              <tbody>
+                <tr><td>Año 1</td><td><input type="number" step="0.01" id="p6c-pv-1" class="calc-inp" /></td><td><input type="number" id="p6c-cum-1" class="calc-inp" /></td></tr>
+                <tr><td>Año 2</td><td><input type="number" step="0.01" id="p6c-pv-2" class="calc-inp" /></td><td><input type="number" id="p6c-cum-2" class="calc-inp" /></td></tr>
+                <tr><td>Año 3</td><td><input type="number" step="0.01" id="p6c-pv-3" class="calc-inp" /></td><td><input type="number" id="p6c-cum-3" class="calc-inp" /></td></tr>
+                <tr><td>Año 4</td><td><input type="number" step="0.01" id="p6c-pv-4" class="calc-inp" /></td><td><input type="number" id="p6c-cum-4" class="calc-inp" /></td></tr>
+                <tr><td>Año 5</td><td><input type="number" step="0.01" id="p6c-pv-5" class="calc-inp" /></td><td><input type="number" id="p6c-cum-5" class="calc-inp" /></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="calc-grid" style="margin-bottom:0.8rem">
+            <label>Suma de VP (Σ VP) <input type="number" step="0.01" id="p6c-sumpv" class="calc-inp" /></label>
+            <label>VAN al 12% (US$) <input type="number" step="0.01" id="p6c-van" class="calc-inp" /></label>
+            <label>PRI Simple (años) <input type="number" step="0.01" id="p6c-pri" class="calc-inp" /></label>
+            <label>VAN Sensibilidad (−10%) <input type="number" step="0.01" id="p6c-sens-van" class="calc-inp" /></label>
+            <label>PRI Sensibilidad (−10%) <input type="number" step="0.01" id="p6c-sens-pri" class="calc-inp" /></label>
+          </div>
+          <div class="hero-cta">
+            <button class="btn primary" id="btn-check-p6-all">✅ Verificar Práctica 6</button>
+            <button class="btn secondary" data-hint="sol-p6">📖 Ver solución paso a paso</button>
+            <button class="btn secondary" id="btn-fill-p6">🪄 Llenar celdas con solución</button>
+          </div>
+          <div id="sol-p6" class="callout ok" style="display:none; margin-top:0.75rem">
+            <div class="callout-title">📖 Solución Completa — Práctica 6 (BioMedica Perú S.A.C.)</div>
+            <div class="step-calc">• Escenario Base (k = 12%, I₀ = 280,000):
+  VP₁ = 68,000 / 1.12¹ = 60,714.29   | Acum₁ = 68,000
+  VP₂ = 88,000 / 1.12² = 70,153.06   | Acum₂ = 156,000
+  VP₃ = 104,000 / 1.12³ = 74,025.15  | Acum₃ = 260,000
+  VP₄ = 120,000 / 1.12⁴ = 76,262.17  | Acum₄ = 380,000
+  VP₅ = 136,000 / 1.12⁵ = 77,170.05  | Acum₅ = 516,000
+  Σ VP = US$ 358,324.71 → VAN = 358,324.71 − 280,000 = +US$ 78,324.71 (> 0)
+  PRI Simple = 3 + (280,000 − 260,000) / 120,000 = 3 + 20,000/120,000 = 3.17 años (≤ 3.5)
+
+• Sensibilidad (−10% en flujos):
+  Σ VP nuevo = 358,324.71 × 0.90 = 322,492.24 → VAN nuevo = +US$ 42,492.24 (> 0)
+  Acum₃ nuevo = 234,000 (faltan 46,000) | FC₄ nuevo = 108,000 → PRI nuevo = 3 + 46,000/108,000 = 3.43 años (≤ 3.5)
+
+🎯 Conclusión Oral: Proyecto MUY SÓLIDO — SE APRUEBA. En base tiene VAN +78,324.71 y PRI 3.17 años. Incluso si los flujos caen 10%, SIGUE cumpliendo AMBOS criterios (VAN +42,492.24 > 0 y PRI 3.43 ≤ 3.5 años).</div>
+          </div>
+          <div id="fb-p6-all" style="display:none"></div>
+        </div>
+      </div><!-- /prac-panel-6 -->
+    </section>
+
+    <!-- ==================== VISTA 5: MODO EXAMEN EN CÁMARA ==================== -->
+    <section id="view-examen" class="view">
+      <div class="view-header">
+        <div>
+          <h2>🎯 Modo Examen en Cámara — Protocolo, Guión Oral y Simulador</h2>
+          <p class="muted">Todo lo que debes hacer paso a paso y decir en voz alta cuando el profesor te evalúe hoy.</p>
+        </div>
+      </div>
+
+      <!-- Simulador con Cronómetro -->
+      <div class="case-card" style="margin-bottom:1.2rem">
+        <div class="card-top">
+          <div>
+            <span class="slide-badge">Simulador Oral</span>
+            <h3 class="slide-title">Practica responder mirando a la cámara (30–45 seg)</h3>
+          </div>
+          <div class="sim-timer" id="sim-timer">00:45</div>
+        </div>
+        <div class="sim-question" id="sim-question">Haz clic en "Nueva pregunta del profesor" para empezar tu práctica oral.</div>
+        <div class="hero-cta" style="margin-top:0.8rem">
+          <button class="btn primary" id="sim-next">🎲 Nueva pregunta del profesor</button>
+          <button class="btn secondary" id="sim-start-30">⏱️ Iniciar 30s</button>
+          <button class="btn secondary" id="sim-start-45">⏱️ Iniciar 45s</button>
+          <button class="btn secondary" id="sim-stop">⏹️ Detener</button>
+          <button class="btn secondary" id="sim-reveal">👁️ Ver respuesta modelo</button>
+        </div>
+        <div id="sim-answer-box" class="callout ok" style="display:none; margin-top:0.9rem"></div>
+      </div>
+
+      <!-- Simulador de Defensa Oral de Caso Completo -->
+      <div class="case-card" style="margin-bottom:1.2rem">
+        <div class="card-top">
+          <div>
+            <span class="slide-badge">Defensa Oral de Caso</span>
+            <h3 class="slide-title">El profesor te muestra un caso y te hace preguntas encadenadas</h3>
+          </div>
+          <div class="ppt-tabs" id="oral-case-tabs"></div>
+        </div>
+        <div class="case-enunciado" id="oral-case-context" style="margin-bottom:0.9rem"></div>
+        <div id="oral-case-questions"></div>
+      </div>
+
+      <div class="exam-grid">
+        <div class="case-card">
+          <h3 class="case-section-title" style="margin-top:0">📋 Protocolo de 7 Pasos Apenas Recibes el Caso</h3>
+          <div id="exam-protocol"></div>
+        </div>
+        <div class="case-card">
+          <h3 class="case-section-title" style="margin-top:0">🎤 Guión Oral: Qué Decir en Voz Alta</h3>
+          <div id="exam-scripts"></div>
+        </div>
+      </div>
+
+      <div class="case-card" style="margin-top:1.2rem">
+        <h3 class="case-section-title" style="margin-top:0">⚡ Las 10 Preguntas Trampa Más Probables del Profesor</h3>
+        <div id="exam-traps"></div>
+      </div>
+
+      <div class="case-card" style="margin-top:1.2rem">
+        <h3 class="case-section-title" style="margin-top:0">🗂️ Tabla Maestra de Patrones (Los 18 Casos en 1 Vista)</h3>
+        <div id="exam-patterns-table"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 6: CALCULADORA PASO A PASO ==================== -->
+    <section id="view-calculadora" class="view">
+      <div class="view-header">
+        <div>
+          <h2>🧮 Calculadora Paso a Paso de Casos TI</h2>
+          <p class="muted">Ingresa los datos de cualquier caso para practicar y verificar TCO, ROI, PRI, VAN, TIR y sensibilidad al instante.</p>
+        </div>
+        <div class="ppt-tabs">
+          <button class="chip-btn active" data-calc-mode="single">Proyecto Único (TCO · ROI · VAN · PRI · TIR)</button>
+          <button class="chip-btn" data-calc-mode="compare">Comparar A vs B (TCO Bruto · Neto · ROI)</button>
+        </div>
+      </div>
+
+      <!-- Panel 1: Proyecto Único -->
+      <div id="calc-panel-single" class="case-card">
+        <div class="hero-cta" style="margin-bottom:1rem">
+          <button class="btn secondary" id="preset-caso1">Cargar ejemplo: Caso 1 (ERP Cloud)</button>
+          <button class="btn secondary" id="preset-flujos">Cargar ejemplo: Flujos Netos Directos (Caso 4)</button>
+        </div>
+        <div class="calc-grid">
+          <label>Moneda <input type="text" id="calc-currency" value="USD" /></label>
+          <label>Horizonte (años)
+            <select id="calc-years">
+              <option value="3">3 años</option>
+              <option value="4">4 años</option>
+              <option value="5" selected>5 años</option>
+              <option value="6">6 años</option>
+            </select>
+          </label>
+          <label>Inversión Inicial (Año 0) <input type="number" id="calc-inv" value="85000" step="any" /></label>
+          <label>Tasa de descuento (%) <input type="number" id="calc-rate" value="12" step="any" /></label>
+          <label>PRI máx. política (años, 0=sin límite) <input type="number" id="calc-primax" value="4" step="any" /></label>
+        </div>
+        <div class="table-wrap" style="margin-top:0.9rem">
+          <div class="table-caption">Proyección Anual (si ya te dan Flujos Netos directos, deja Costo Op. = 0 y pon el flujo en Beneficio)</div>
+          <table>
+            <thead>
+              <tr><th>Año</th><th>Costo Operativo</th><th>Beneficio Económico</th><th>Costo Extraordinario</th><th>Valor Residual</th></tr>
+            </thead>
+            <tbody id="calc-single-rows"></tbody>
+          </table>
+        </div>
+        <button class="btn primary" id="calc-run-single">Calcular Todo Paso a Paso</button>
+        <div id="calc-single-output" style="margin-top:1.1rem"></div>
+      </div>
+
+      <!-- Panel 2: Comparar A vs B -->
+      <div id="calc-panel-compare" class="case-card" style="display:none">
+        <div class="calc-grid" style="margin-bottom:1rem">
+          <label>Moneda <input type="text" id="cmp-currency" value="US$" /></label>
+          <label>Horizonte (años) <input type="number" id="cmp-years" value="5" min="1" max="10" /></label>
+        </div>
+        <div class="exam-grid">
+          <div class="step-box">
+            <h4 class="step-title">Alternativa A</h4>
+            <div class="calc-grid">
+              <label>Nombre <input type="text" id="cmp-a-name" value="Alternativa A (On-Premise / Propia)" /></label>
+              <label>Inversión Inicial (Año 0) <input type="number" id="cmp-a-init" value="190000" /></label>
+              <label>Costo Operativo Anual <input type="number" id="cmp-a-ann" value="83000" /></label>
+              <label>Costo Extraordinario <input type="number" id="cmp-a-ext" value="30000" /></label>
+              <label>Año del Extraordinario <input type="number" id="cmp-a-exty" value="3" /></label>
+              <label>Beneficio Anual Total <input type="number" id="cmp-a-ben" value="142000" /></label>
+            </div>
+          </div>
+          <div class="step-box">
+            <h4 class="step-title">Alternativa B</h4>
+            <div class="calc-grid">
+              <label>Nombre <input type="text" id="cmp-b-name" value="Alternativa B (Cloud / SaaS)" /></label>
+              <label>Inversión Inicial (Año 0) <input type="number" id="cmp-b-init" value="92000" /></label>
+              <label>Costo Operativo Anual <input type="number" id="cmp-b-ann" value="119000" /></label>
+              <label>Costo Extraordinario <input type="number" id="cmp-b-ext" value="0" /></label>
+              <label>Año del Extraordinario <input type="number" id="cmp-b-exty" value="3" /></label>
+              <label>Beneficio Anual Total <input type="number" id="cmp-b-ben" value="178000" /></label>
+            </div>
+          </div>
+        </div>
+        <button class="btn primary" id="calc-run-compare">Comparar Alternativas Paso a Paso</button>
+        <div id="calc-compare-output" style="margin-top:1.1rem"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Gerencia Informática · Plataforma de Estudio Local · Todos los cálculos verificados con Python
+  </footer>
+
+  <!-- Drawer Lateral Desplegable de Teoría -->
+  <div id="theory-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="theory-drawer" class="theory-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-title">📖 Guía Teórica Rápida</div>
+        <div class="drawer-sub">Consulta en cualquier momento sin perder tu avance</div>
+      </div>
+      <button class="icon-btn" id="theory-close" title="Cerrar panel (Esc)" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="callout meaning" style="margin-top:0">
+        <div class="callout-title">🧭 ¿De qué trata todo esto y para qué sirve?</div>
+        <p style="margin:0.3rem 0">
+          En <strong>Gerencia Informática</strong>, la tecnología no se aprueba solo porque sea moderna: se evalúa como una <strong>inversión de negocio</strong>. Todos estos temas sirven para responder 4 preguntas que hace la Gerencia antes de soltar presupuesto para un proyecto TI (Cloud, ERP, IA, IoT o RPA):
+        </p>
+        <ul style="margin:0.35rem 0 0; padding-left:1.15rem">
+          <li><strong>¿Cuánto nos cuesta realmente en todo su ciclo de vida?</strong> → <em>TCO (Costos fijos, variables y extraordinarios)</em></li>
+          <li><strong>¿Cuánto ganamos porcentualmente frente a lo que cuesta?</strong> → <em>ROI</em></li>
+          <li><strong>¿En cuánto tiempo recuperamos la plata (liquidez)?</strong> → <em>PRI</em></li>
+          <li><strong>¿Crea riqueza real hoy considerando el valor del dinero en el tiempo?</strong> → <em>VAN y TIR</em> (y qué pasa si fallan las ventas → <em>Sensibilidad</em>).</li>
+        </ul>
+      </div>
+
+      <h4 style="margin:1rem 0 0.6rem; font-size:0.95rem">Los 10 Conceptos Clave que Debes Dominar</h4>
+
+      <div class="theory-item">
+        <strong>1. Inversión Inicial (I₀, Año 0)</strong>
+        <p><strong>Qué es:</strong> Todo el dinero que sale al inicio para poner el proyecto en marcha (hardware, licencias, migración, integración, capacitación, contingencia).</p>
+        <p><strong>Por qué importa:</strong> Es el monto que debes recuperar; en el VAN va negativo (−I₀) y <strong>no se descuenta</strong> porque ocurre hoy (Año 0).</p>
+      </div>
+
+      <div class="theory-item">
+        <strong>2. Costos Operativos vs. Costo Extraordinario</strong>
+        <p><strong>Operativos:</strong> Gastos recurrentes de todos los años (suscripción cloud, soporte, monitoreo).</p>
+        <p><strong>Extraordinario:</strong> Gasto fuerte que ocurre <strong>una sola vez</strong> en un año intermedio (ej. actualización de ciberseguridad en Año 3 o renovación de licencias).</p>
+        <p><strong>Por qué afecta doble:</strong> Suma al <strong>TCO</strong> total y <strong>resta</strong> al flujo neto de caja solo en el año en que ocurre.</p>
+      </div>
+
+      <div class="theory-item">
+        <strong>3. Valor Residual (VR)</strong>
+        <p><strong>Qué es:</strong> Dinero que recuperas al final del proyecto (último año) vendiendo equipos usados o transfiriendo licencias.</p>
+        <p><strong>Por qué suma al final:</strong> Es dinero real que <strong>entra a la caja</strong> al cierre del horizonte. Aumenta el Flujo Neto del último año (y se descuenta en el VAN). En el ROI estándar de caja se suma a los beneficios totales; si piden "solo beneficios operativos", se excluye. <em>Nunca lo restes del Año 0.</em></p>
+      </div>
+
+      <div class="theory-item">
+        <strong>4. Flujo Neto de Caja (FCₜ)</strong>
+        <div class="formula-code" style="margin:0.35rem 0; font-size:0.78rem">FCₜ = Beneficiosₜ + Valor Residualₜ − Costo Operativoₜ − Costo Extraordinarioₜ</div>
+        <p><strong>Trampa del examen:</strong> Si el enunciado dice <em>"los datos son flujos netos de caja"</em>, ya están restados los costos; úsalos directo para VAN y PRI.</p>
+      </div>
+
+      <div class="theory-item">
+        <strong>5. TCO (Costo Total de Propiedad) — Bruto vs. Neto</strong>
+        <p><strong>TCO Bruto:</strong> Todo lo que cuesta la tecnología en su ciclo de vida (I₀ + Costos Operativos + Extraordinarios).</p>
+        <p><strong>TCO Neto:</strong> TCO Bruto − Beneficios Acumulados. Si sale <strong>negativo</strong>, es <strong>bueno</strong> (los beneficios superaron a los costos).</p>
+        <p><strong>Cuándo usar TCO:</strong> Cuando dos opciones entregan exactamente el mismo servicio/beneficio. Si los beneficios son distintos, no elijas solo por menor TCO bruto.</p>
+      </div>
+
+      <div class="theory-item">
+        <strong>6. ROI (Retorno sobre la Inversión)</strong>
+        <div class="formula-code" style="margin:0.35rem 0; font-size:0.78rem">ROI = [(Beneficios − TCO) / TCO] × 100</div>
+        <p><strong>Por qué NO basta para aprobar:</strong> Suma dinero de distintos años como si valieran lo mismo (<strong>ignora el valor del dinero en el tiempo</strong>) y no mide liquidez ni riesgos.</p>
+      </div>
+
+      <div class="theory-item">
+        <strong>7. PRI (Período de Recuperación) — Simple vs. Descontado</strong>
+        <p><strong>PRI Simple:</strong> En cuántos años recuperas I₀ sumando los flujos nominales. Mide <strong>liquidez</strong>.</p>
+        <p><strong>PRI Descontado:</strong> Igual, pero sumando flujos ya traídos a valor presente. Siempre es <strong>mayor</strong> (más exigente) que el PRI simple.</p>
+        <p><strong>Regla:</strong> Un PRI corto <strong>no salva</strong> un VAN negativo.</p>
+      </div>
+
+      <div class="theory-item">
+        <strong>8. Tasa de Descuento (k) y VAN (Valor Actual Neto)</strong>
+        <p><strong>Tasa de descuento (k):</strong> Rendimiento mínimo anual que exige la empresa (su costo de oportunidad/capital).</p>
+        <p><strong>VAN:</strong> Trae todos los flujos futuros a hoy dividiendo entre (1 + k)ᵗ y resta I₀. Si <strong>VAN &gt; 0</strong> crea riqueza real (aprobar); si <strong>VAN &lt; 0</strong> destruye valor (rechazar).</p>
+        <p><strong>Pregunta fija:</strong> <em>¿Por qué ROI positivo y VAN negativo?</em> Porque el dinero futuro vale menos que el de hoy; si el rendimiento real es menor que k (0 &lt; TIR &lt; k), el ROI sale positivo pero el VAN negativo.</p>
+      </div>
+
+      <div class="theory-item">
+        <strong>9. TIR (Tasa Interna de Retorno)</strong>
+        <p><strong>Qué es:</strong> La tasa de rentabilidad anual efectiva del proyecto (la tasa que hace VAN = 0).</p>
+        <p><strong>Criterio:</strong> Si <strong>TIR &gt; k</strong> → VAN &gt; 0 (aprobar). La diferencia (TIR − k) es tu margen de seguridad.</p>
+      </div>
+
+      <div class="theory-item">
+        <strong>10. Análisis de Sensibilidad y Criterio No Financiero</strong>
+        <p><strong>Sensibilidad:</strong> Probar qué pasa si los beneficios caen (ej. −15%) o los costos suben (ej. +20%) para ver si el proyecto aguanta escenarios pesimistas.</p>
+        <p><strong>Cierre gerencial:</strong> Ningún proyecto con buenos números se aprueba a ciegas si tiene riesgos graves de <strong>ciberseguridad, privacidad de datos o vendor lock-in</strong> sin controles de mitigación.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Data Modules -->
+  <script src="data/ppts_tema8_9.js"></script>
+  <script src="data/ppts_tema12.js"></script>
+  <script src="data/preguntas_data.js"></script>
+  <script src="data/casos_1_8.js"></script>
+  <script src="data/casos_otros.js"></script>
+  <script src="data/examen_data.js"></script>
+  <script src="calculator.js"></script>
+  <script src="practica.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
