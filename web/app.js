@@ -12,7 +12,25 @@
   let activeCasoId = CASOS[0]?.id || "";
   let activeQCategory = "Todas";
   let activeCasoIndicator = "Todos";
+  let activeCasoPrio = "Todas";
   let quizMode = false;
+  let hideCaseSolutions = true;
+
+  const HIGH_PRIO_IDS = new Set([
+    "ef-2026-1-nexaretail", "ef-2026-1-analitica-cloud", "ef-2026-1-ia-logistica",
+    "pc6-1-digimarket", "pc6-2-agrodata", "pc6-3-smartroute",
+    "avanzado-1", "avanzado-2", "caso-1", "caso-2"
+  ]);
+  const MED_PRIO_IDS = new Set([
+    "caso-3", "caso-4", "caso-5", "caso-6", "caso-7", "caso-8",
+    "practico-rpa", "ejemplo-costos-tienda"
+  ]);
+
+  function getCasePrio(id) {
+    if (HIGH_PRIO_IDS.has(id)) return { key: "high", label: "🔴 Prioridad Alta (Patrón Examen)", short: "ALTA", cls: "prio-high" };
+    if (MED_PRIO_IDS.has(id)) return { key: "med", label: "🟡 Prioridad Media (Probable)", short: "MEDIA", cls: "prio-med" };
+    return { key: "low", label: "🟢 Prioridad Base (Calentamiento)", short: "BASE", cls: "prio-low" };
+  }
 
   function loadProgress() {
     try {
@@ -278,11 +296,33 @@
   // ==================== CASOS ====================
   function renderCasosIndicatorFilters() {
     const inds = ["Todos", "TCO", "ROI", "VAN", "PRI", "TIR", "Costos"];
+    const prios = [
+      { key: "Todas", label: "Todas las prioridades" },
+      { key: "high", label: "🔴 Prioridad Alta (Fijas)" },
+      { key: "med", label: "🟡 Prioridad Media" },
+      { key: "low", label: "🟢 Base" }
+    ];
     const bar = document.getElementById("casos-indicator-filters");
-    bar.innerHTML = inds
-      .map((i) => `<button class="chip-btn ${i === activeCasoIndicator ? "active" : ""}" data-ind="${esc(i)}">${esc(i)}</button>`)
-      .join("");
-    bar.querySelectorAll(".chip-btn").forEach((btn) => {
+    bar.innerHTML =
+      prios
+        .map((p) => `<button class="chip-btn ${p.key === activeCasoPrio ? "active" : ""}" data-prio="${esc(p.key)}">${esc(p.label)}</button>`)
+        .join("") +
+      `<span style="width:1px; background:var(--border); margin:0 4px"></span>` +
+      inds
+        .map((i) => `<button class="chip-btn ${i === activeCasoIndicator ? "active" : ""}" data-ind="${esc(i)}">${esc(i)}</button>`)
+        .join("");
+
+    bar.querySelectorAll("[data-prio]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCasoPrio = btn.dataset.prio;
+        const filtered = getFilteredCasos();
+        if (filtered.length && !filtered.some((c) => c.id === activeCasoId)) {
+          activeCasoId = filtered[0].id;
+        }
+        renderCasosView();
+      });
+    });
+    bar.querySelectorAll("[data-ind]").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeCasoIndicator = btn.dataset.ind;
         const filtered = getFilteredCasos();
@@ -297,6 +337,7 @@
   function getFilteredCasos() {
     const q = (document.getElementById("caso-filter")?.value || "").toLowerCase().trim();
     return CASOS.filter((c) => {
+      const prioOk = activeCasoPrio === "Todas" || getCasePrio(c.id).key === activeCasoPrio;
       const indOk =
         activeCasoIndicator === "Todos" ||
         (c.indicators || []).some((x) => x.toLowerCase().includes(activeCasoIndicator.toLowerCase()));
@@ -305,7 +346,7 @@
         c.title.toLowerCase().includes(q) ||
         c.numberLabel.toLowerCase().includes(q) ||
         c.enunciado.toLowerCase().includes(q);
-      return indOk && qOk;
+      return prioOk && indOk && qOk;
     });
   }
 
@@ -319,7 +360,9 @@
       html += `<div class="sidebar-group-title">${esc(g)}</div>`;
       for (const c of filtered.filter((x) => x.group === g)) {
         const key = `caso:${c.id}`;
-        html += `<button class="side-item ${c.id === activeCasoId ? "active" : ""}" data-caso-id="${esc(c.id)}">
+        const pr = getCasePrio(c.id);
+        html += `<button class="side-item ${c.id === activeCasoId ? "active" : ""}" data-caso-id="${esc(c.id)}" title="${esc(pr.label)}">
+          <span class="prio-dot ${pr.key}"></span>
           <span class="side-num">${esc(c.numberLabel)}</span>
           <span>${esc(c.title)}</span>
           ${progress[key] ? '<span class="side-done">✓</span>' : ""}
@@ -363,12 +406,14 @@
     const nextCaso = idx < CASOS.length - 1 ? CASOS[idx + 1] : null;
     const key = `caso:${c.id}`;
     const checked = !!progress[key];
+    const pr = getCasePrio(c.id);
 
     pane.innerHTML = `
       <article class="case-card">
         <div class="case-header">
           <div class="case-meta-row">
             <span class="slide-badge">${esc(c.numberLabel)}</span>
+            <span class="prio-pill ${pr.cls}">${esc(pr.label)}</span>
             <span class="verdict-pill ${esc(c.verdictType || "positive")}">${esc(c.verdict)}</span>
             <span class="case-source">${esc(c.sourceFile)}</span>
             <label class="check-label" style="margin-left:auto">
@@ -389,36 +434,50 @@
             : ""
         }
 
-        <div class="case-section-title">🧮 Resolución Paso a Paso (Completa, Sin Resumir)</div>
-        ${(c.steps || [])
-          .map(
-            (st) => `
-          <div class="step-box">
-            <h3 class="step-title">${esc(st.title)}</h3>
-            ${st.formula ? `<div class="formula-code">${esc(st.formula)}</div>` : ""}
-            ${st.calculation ? `<div class="step-calc">${esc(st.calculation)}</div>` : ""}
-            ${st.table ? renderTable(st.table) : ""}
-            ${st.result ? `<div class="step-result">✅ ${esc(st.result)}</div>` : ""}
-            ${
-              st.meaning
-                ? `<div class="callout meaning">
-                    <div class="callout-title">💡 ¿Qué significa este resultado?</div>
-                    <div>${esc(st.meaning)}</div>
-                  </div>`
-                : ""
-            }
-          </div>`
-          )
-          .join("")}
-
-        <div class="callout ok">
-          <div class="callout-title">🎯 Interpretación Integral y Recomendación Gerencial</div>
-          <div style="white-space:pre-line">${esc(c.meaningGlobal)}</div>
+        <div class="callout meaning" style="margin-top:0.9rem">
+          <div class="callout-title">❓ Qué te piden calcular / responder en este caso</div>
+          <ul style="margin:0.3rem 0 0; padding-left:1.25rem; line-height:1.6">
+            ${(c.steps || []).map((st) => `<li><strong>${esc(st.title)}</strong></li>`).join("")}
+          </ul>
         </div>
 
-        <div class="callout important">
-          <div class="callout-title">⭐ Partes Importantes y Claves para Examen</div>
-          <ul>${(c.importantParts || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+        <div class="hero-cta" style="margin:1rem 0 0.6rem">
+          <button class="btn primary" id="btn-toggle-case-sol">${hideCaseSolutions ? "📖 Ver Resolución Completa Paso a Paso" : "🙈 Ocultar Resolución"}</button>
+          <button class="btn secondary" id="btn-toggle-case-mode">${hideCaseSolutions ? "🔓 Mantener soluciones siempre abiertas" : "🔒 Ocultar soluciones por defecto"}</button>
+        </div>
+
+        <div id="caso-solution-wrapper" style="display:${hideCaseSolutions ? "none" : "block"}">
+          <div class="case-section-title">🧮 Resolución Paso a Paso (Completa, Sin Resumir)</div>
+          ${(c.steps || [])
+            .map(
+              (st) => `
+            <div class="step-box">
+              <h3 class="step-title">${esc(st.title)}</h3>
+              ${st.formula ? `<div class="formula-code">${esc(st.formula)}</div>` : ""}
+              ${st.calculation ? `<div class="step-calc">${esc(st.calculation)}</div>` : ""}
+              ${st.table ? renderTable(st.table) : ""}
+              ${st.result ? `<div class="step-result">✅ ${esc(st.result)}</div>` : ""}
+              ${
+                st.meaning
+                  ? `<div class="callout meaning">
+                      <div class="callout-title">💡 ¿Qué significa este resultado?</div>
+                      <div>${esc(st.meaning)}</div>
+                    </div>`
+                  : ""
+              }
+            </div>`
+            )
+            .join("")}
+
+          <div class="callout ok">
+            <div class="callout-title">🎯 Interpretación Integral y Recomendación Gerencial</div>
+            <div style="white-space:pre-line">${esc(c.meaningGlobal)}</div>
+          </div>
+
+          <div class="callout important">
+            <div class="callout-title">⭐ Partes Importantes y Claves para Examen</div>
+            <ul>${(c.importantParts || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+          </div>
         </div>
 
         <div class="case-nav-footer">
@@ -429,6 +488,17 @@
     `;
 
     pane.querySelector("input[data-done-key]")?.addEventListener("change", (e) => toggleDone(e.target.dataset.doneKey));
+    document.getElementById("btn-toggle-case-sol")?.addEventListener("click", (e) => {
+      const wrap = document.getElementById("caso-solution-wrapper");
+      if (!wrap) return;
+      const show = wrap.style.display === "none";
+      wrap.style.display = show ? "block" : "none";
+      e.target.textContent = show ? "🙈 Ocultar Resolución" : "📖 Ver Resolución Completa Paso a Paso";
+    });
+    document.getElementById("btn-toggle-case-mode")?.addEventListener("click", () => {
+      hideCaseSolutions = !hideCaseSolutions;
+      renderCasoDetail();
+    });
     pane.querySelectorAll("[data-nav-caso]").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeCasoId = btn.dataset.navCaso;

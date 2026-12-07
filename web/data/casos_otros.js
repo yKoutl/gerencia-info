@@ -988,7 +988,9 @@ window.CASOS_OTROS = [
       }
     ],
     meaningGlobal:
-      "Con 454,300 transacciones anuales, el ahorro variable de USD 0.04 por transacción hace que la Plataforma Propia Cloud (Opción B) supere al SaaS (Opción A) desde el primer año, logrando un ahorro neto de USD 8,312 y un margen retenido de 76.13%.",
+      "1. Decisión financiera: Se recomienda la Opción B (Plataforma Propia basada en Cloud), ya que su costo total anual en el Año 1 es USD 52,061.00 frente a USD 60,373.00 de la Opción A (SaaS), generando un ahorro directo de USD 8,312.00.\n\n" +
+      "2. Por qué ocurre: Con 454,300 transacciones anuales (incluyendo el crecimiento de +14% desde el mes 6), ahorrar USD 0.04 en costo variable por transacción (0.07 vs 0.11) genera USD 18,172 de ahorro variable, lo cual supera ampliamente la diferencia de costos fijos (+USD 9,860).\n\n" +
+      "3. Rentabilidad y proyección: La Opción B consume solo el 23.87% del ingreso (retiene 76.13% de margen, utilidad USD 166,003). Además, desde el Año 2 ya no se repite el desarrollo inicial de USD 11,000, ampliando aún más la ventaja.",
     importantParts: [
       "Clave de conteo de meses: 'a partir del mes 6' significa meses 1–5 (5 meses) a 35,000 y meses 6–12 (7 meses) a 39,900 → 454,300 transacciones totales.",
       "No olvides anualizar el soporte mensual de la Opción B: USD 480 × 12 = USD 5,760.",
@@ -1082,7 +1084,9 @@ window.CASOS_OTROS = [
       }
     ],
     meaningGlobal:
-      "AgroData Solutions obtiene un proyecto financieramente muy atractivo: TCO de USD 100,800, ROI exacto de 25%, VAN de USD 14,989.34, recuperación en menos de 2 años (1.95 años) y TIR de 36.48%.",
+      "1. Decisión financiera: Se recomienda APROBAR el proyecto porque cumple ampliamente todos los criterios de rentabilidad y creación de valor en el horizonte de 4 años.\n\n" +
+      "2. Justificación numérica: Con un TCO de USD 100,800 (24,000 inicial + 76,800 operativos) y beneficios de USD 126,000, alcanza un ROI de 25.00%, recupera la inversión en menos de la mitad del plazo (PRI = 1.95 años), crea USD 14,989.34 de riqueza neta al 10% (VAN > 0) y logra una TIR de 36.48% (más de 3.6 veces la tasa exigida).\n\n" +
+      "3. Lectura estratégica y riesgos: Además de reducir costos fijos de hardware y soporte, habilita analítica avanzada para decisiones comerciales. Conviene acompañar con control FinOps del gasto mensual Cloud (USD 1,600/mes) y seguridad de datos.",
     importantParts: [
       "El costo operativo viene expresado mensualmente (USD 1,600/mes) y debe multiplicarse por 12 (USD 19,200/año) antes de restarlo de los beneficios anuales.",
       "El flujo neto anual es constante (USD 12,300), por lo que también se puede verificar el VAN usando el factor de anualidad (3.169865 × 12,300 − 24,000 = USD 14,989.34).",
@@ -1176,7 +1180,9 @@ window.CASOS_OTROS = [
       }
     ],
     meaningGlobal:
-      "El proyecto de IA logística en SmartRoute Perú es altamente rentable y escalable: recupera los USD 50,000 en 3.15 años, logra un ROI de 94%, genera un VAN de USD 22,922.84 al 9% y alcanza una TIR de 23.06%.",
+      "1. Decisión financiera: Se recomienda APROBAR y continuar invirtiendo en la solución de IA logística, ya que crea valor real y recupera la inversión dentro del horizonte.\n\n" +
+      "2. Justificación numérica: Frente a una inversión inicial de USD 50,000, genera USD 97,000 en flujos netos acumulados en 5 años (ROI = 94.00%), recupera la inversión en 3.15 años (PRI < 5 años), obtiene un VAN positivo de +USD 22,922.84 al 9% anual y alcanza una TIR de 23.06% (margen de seguridad de 14.06 pp sobre la tasa exigida).\n\n" +
+      "3. Lectura estratégica: La curva creciente de flujos (de USD 12k a USD 27k) refleja el aprendizaje del modelo de IA en rutas. Se recomienda validar los supuestos mediante piloto controlado y monitorear calidad de datos GPS/entregas.",
     importantParts: [
       "Como el enunciado ya entrega 'beneficios netos proyectados' (sin costos operativos separados), la base del ROI es directamente la inversión inicial de USD 50,000.",
       "La tendencia fuertemente creciente de los flujos (12k → 27k) es típica de proyectos de IA: el mayor retorno se captura entre los años 3 y 5.",
