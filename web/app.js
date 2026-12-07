@@ -715,6 +715,19 @@
       }
       renderOralCase();
     }
+
+    const cluesEl = document.getElementById("exam-clues-grid");
+    if (cluesEl && data.examClues?.length) {
+      cluesEl.innerHTML = data.examClues
+        .map(
+          (c) => `<div class="trap-item">
+            <strong>${esc(c.title)}</strong>
+            <div style="margin-top:0.3rem; font-size:0.86rem; color:var(--muted)"><em>Indicio:</em> ${esc(c.clue)}</div>
+            <div style="margin-top:0.3rem; font-size:0.88rem"><strong>Cómo resolverlo:</strong> ${esc(c.action)}</div>
+          </div>`
+        )
+        .join("");
+    }
   }
 
   // ==================== DRAWER TEORÍA ====================
@@ -781,6 +794,51 @@
     renderExamenView();
     if (typeof window.initCalculator === "function") window.initCalculator();
     if (typeof window.initPractica === "function") window.initPractica();
+
+    // Tabs de Examen Final 2026-II
+    const finalTabs = document.querySelectorAll("[data-final-tab]");
+    finalTabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        finalTabs.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const id = btn.dataset.finalTab;
+        ["sim", "real", "tips"].forEach((k) => {
+          const panel = document.getElementById(`final-panel-${k}`);
+          if (panel) panel.style.display = k === id ? "block" : "none";
+        });
+      });
+    });
+    // Inyectar la resolución completa paso a paso (de casos_otros.js) en #ef1-sol-1, #ef1-sol-2, #ef1-sol-3
+    const ef1Map = [
+      { id: "ef-2026-1-nexaretail", target: "ef1-sol-1" },
+      { id: "ef-2026-1-analitica-cloud", target: "ef1-sol-2" },
+      { id: "ef-2026-1-ia-logistica", target: "ef1-sol-3" }
+    ];
+    for (const item of ef1Map) {
+      const box = document.getElementById(item.target);
+      const c = CASOS.find((x) => x.id === item.id);
+      if (box && c) {
+        box.className = "";
+        box.innerHTML = `
+          ${c.dataTables?.length ? c.dataTables.map(renderTable).join("") : ""}
+          <div class="case-section-title">🧮 Resolución Completa Paso a Paso</div>
+          ${(c.steps || [])
+            .map(
+              (st) => `<div class="step-box">
+                <h4 class="step-title">${esc(st.title)}</h4>
+                ${st.formula ? `<div class="formula-code">${esc(st.formula)}</div>` : ""}
+                ${st.calculation ? `<div class="step-calc">${esc(st.calculation)}</div>` : ""}
+                ${st.result ? `<div class="step-result">✅ ${esc(st.result)}</div>` : ""}
+                ${st.meaning ? `<div class="callout meaning"><div class="callout-title">💡 ¿Qué significa?</div><div>${esc(st.meaning)}</div></div>` : ""}
+              </div>`
+            )
+            .join("")}
+          <div class="callout ok"><div class="callout-title">🎯 Conclusión Detallada</div><div style="white-space:pre-line">${esc(c.meaningGlobal)}</div></div>
+          <div class="callout important"><div class="callout-title">⭐ Claves y Trampas</div><ul>${(c.importantParts || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>
+        `;
+      }
+    }
+
     updateProgressUI();
   }
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gerencia Informática — Guía Interactiva de Estudio</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261207b" />
 </head>
 <body>
   <header class="topbar">
@@ -19,6 +19,7 @@
 
       <nav class="main-nav" aria-label="Navegación principal">
         <button class="nav-btn active" data-view="inicio">Inicio &amp; Fórmulas</button>
+        <button class="nav-btn" data-view="final2026">🎓 Examen Final 2026-II</button>
         <button class="nav-btn" data-view="practica">✍️ Práctica Guiada</button>
         <button class="nav-btn" data-view="examen">🎯 Examen en Cámara</button>
         <button class="nav-btn" data-view="calculadora">🧮 Calculadora</button>
@@ -134,7 +135,24 @@
             <h3>Orden Jerárquico de Decisión</h3>
             <div class="formula-code">1° VAN (&gt;0) → 2° PRI (≤ política) → 3° TIR / ROI → 4° TCO → 5° Riesgos TI</div>
             <p><strong>¿Qué significa?</strong> Si los indicadores entran en conflicto, el VAN manda en creación de valor y el PRI como filtro de liquidez, validados con riesgos de seguridad y privacidad.</p>
-            <p class="imp-note"><strong>Clave:</strong> En proyectos con valor residual, súmalo como ingreso positivo en el último año (Año N).</p>
+            <p class="imp-note"><strong>Clave:</strong> Un VAN &gt; 0 NO basta por sí solo si falla la liquidez (PRI), cambian variables del entorno o hay riesgos críticos de privacidad/seguridad.</p>
+          </article>
+
+          <article class="formula-card">
+            <div class="formula-badge">COSTOS &amp; MARGEN (P1 FINAL)</div>
+            <h3>Escalamiento, Semivariables y Margen</h3>
+            <div class="formula-code">CT = CF + CS + CV  |  Margen (%) = [(Ing − CT) ÷ Ing] × 100</div>
+            <div class="formula-code">Vol. 1–4 = base×4 | Vol. 5–8 = (base×1.p₁)×4 | Vol. 9–12 = (m₅₋₈×1.p₂)×4</div>
+            <p><strong>¿Qué significa?</strong> Calcula el costo real con crecimiento escalonado. <strong>CS</strong> aplica por tramos (ej. desde mes 9 = ×4) o si supera un umbral de picos.</p>
+            <p class="imp-note"><strong>Trampa:</strong> Si el fee por picos exige &gt;55,000 trans/mes y en meses 9–12 llegas a 49,896, NO lo sumes (CS = 0).</p>
+          </article>
+
+          <article class="formula-card">
+            <div class="formula-badge">VP &amp; SENSIBILIDAD</div>
+            <h3>Valor Presente y Estrés (−15%)</h3>
+            <div class="formula-code">VPₜ = FCₜ ÷ (1 + k)ᵗ  |  Ben nuevo = Ben × (1 − % caída)</div>
+            <p><strong>¿Qué significa?</strong> Convierte el flujo neto de cada año al valor de hoy. En sensibilidad (−15%), solo bajan los beneficios operativos; los costos no cambian.</p>
+            <p class="imp-note"><strong>Trampa:</strong> Divide siempre el FCₜ de cada año (NO el acumulado). Y si debajo de beneficios hay costos adicionales, réstalos primero.</p>
           </article>
         </div>
       </div>
@@ -201,6 +219,581 @@
         <div class="content-pane" id="caso-detail"></div>
       </div>
     </section>
+    <!-- ==================== VISTA 8: EXAMEN FINAL 2026-II ==================== -->
+    <section id="view-final2026" class="view">
+      <div class="view-header">
+        <div>
+          <h2>🎓 Examen Final 2026-II — Preparación Directa (Formato Prof. Miguel Velarde)</h2>
+          <p class="muted">Estructura exacta de 20 puntos (7 + 8 + 5) en 105 minutos: referencia real 2026-I + Simulacro inédito 2026-II.</p>
+        </div>
+        <div class="ppt-tabs" id="final-tabs">
+          <button class="chip-btn active" data-final-tab="sim">📝 Simulacro 2026-II (20 pts)</button>
+          <button class="chip-btn" data-final-tab="real">📄 Examen Real 2026-I (Resuelto)</button>
+          <button class="chip-btn" data-final-tab="tips">⏱️ Estrategia 105 min y Trampas</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: SIMULACRO 2026-II -->
+      <div id="final-panel-sim">
+        <div class="meta-banner">
+          <h3>Simulacro Completo Examen Final 2026-II (20 puntos · 105 minutos)</h3>
+          <p>Diseñado con las mismas 3 secciones y trampas del Examen Final 2026-I. Usa primero la guía de teoría/fórmulas de abajo, resuélvelo y luego verifica tu solución.</p>
+        </div>
+
+        <div class="case-card" style="margin-bottom:1.1rem">
+          <div class="card-top">
+            <div>
+              <span class="slide-badge">📘 Teoría y Fórmulas</span>
+              <h3 class="slide-title">Fórmulas necesarias antes de resolver (Pregunta 1, 2 y 3)</h3>
+            </div>
+            <button class="btn secondary" data-hint="ef2-guia-teoria">👁️ Mostrar / Ocultar Guía</button>
+          </div>
+          <div id="ef2-guia-teoria" style="margin-top:0.6rem">
+            <div class="exam-grid">
+              <div class="step-box" style="margin-bottom:0">
+                <h4 class="step-title">Pregunta 1: Costos Fijos, Semivariables, Variables y Margen</h4>
+                <ul style="margin:0.35rem 0 0; padding-left:1.2rem; line-height:1.65; font-size:0.9rem">
+                  <li><strong>Costos Fijos (CF):</strong> No cambian con el volumen (suscripción, implementación, desarrollo, módulo). Si dice <em>mensual</em> → multiplica <strong>× 12</strong>.</li>
+                  <li><strong>Costos Semivariables (CS):</strong> Se activan por tramo o condición. <em>"Desde el mes 9"</em> = <strong>4 meses (× 4)</strong>. Si dice <em>"&gt; X trans/mes"</em>, verifica primero si el volumen del tramo realmente supera X; si no, es 0.</li>
+                  <li><strong>Crecimiento escalonado:</strong> Meses 1–4 = base × 4; Meses 5–8 = (base × 1.p₁) × 4; Meses 9–12 = (mes 5–8 × 1.p₂) × 4.</li>
+                  <li><strong>CV:</strong> Costo por transacción × Volumen Anual Total.</li>
+                  <li><strong>Costo Total:</strong> CF + CS + CV.</li>
+                  <li><strong>Ingreso Anual:</strong> Volumen Anual × Utilidad por transacción.</li>
+                  <li><strong>Margen Operativo (%):</strong> [(Ingreso − Costo Total) ÷ Ingreso] × 100.</li>
+                </ul>
+              </div>
+              <div class="step-box" style="margin-bottom:0">
+                <h4 class="step-title">Preguntas 2 y 3: TCO, ROI, PRI, VAN y Sensibilidad</h4>
+                <ul style="margin:0.35rem 0 0; padding-left:1.2rem; line-height:1.65; font-size:0.9rem">
+                  <li><strong>TCO:</strong> I₀ + Σ Costos Operativos (si cambian por años, ej. años 1–2 vs 3–5, multiplica mensual × 12 por cada tramo).</li>
+                  <li><strong>Flujo Neto (FCₜ):</strong> Beneficioₜ − Costo Operativoₜ. <em>¡Ojo en P3!</em> Si debajo de "Beneficios netos" hay costos adicionales, réstalos año por año.</li>
+                  <li><strong>ROI (%):</strong> [(Beneficios Totales − TCO) ÷ TCO] × 100.</li>
+                  <li><strong>PRI:</strong> Año anterior + [(I₀ − Acum. anterior) ÷ FC año recuperación].</li>
+                  <li><strong>VAN:</strong> −I₀ + Σ [FCₜ ÷ (1 + k)ᵗ]. Si VAN &gt; 0 crea valor; si VAN &lt; 0 destruye valor (aunque ROI sea +).</li>
+                  <li><strong>Sensibilidad (−15%):</strong> Multiplica solo los beneficios por 0.85, recalcula FCₜ y vuelve a sacar el VAN.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P1 Simulacro -->
+        <div class="case-card" style="margin-bottom:1.1rem">
+          <div class="case-meta-row">
+            <span class="slide-badge">Pregunta 1 · 7 puntos</span>
+            <span class="verdict-pill compare">Costos Fijos, Variables, Semivariables y Margen</span>
+          </div>
+          <h3 class="case-title">1. COSTOS FIJOS, VARIABLES, ESCALAMIENTO Y RENTABILIDAD (7 puntos)</h3>
+          <p style="margin:0.4rem 0 0.8rem">La empresa <strong>NovaCommerce S.A.C.</strong> evalúa dos alternativas para integrar su ecosistema omnicanal:</p>
+
+          <div class="exam-grid">
+            <div class="step-box" style="margin-bottom:0">
+              <h4 class="step-title">Opción A: Plataforma SaaS Omnicanal</h4>
+              <ul style="margin:0.4rem 0 0; padding-left:1.25rem; line-height:1.7">
+                <li>Suscripción base anual: <strong>USD 8,400</strong></li>
+                <li>Implementación inicial: <strong>USD 2,600</strong></li>
+                <li>Costo por transacción: <strong>USD 0.12</strong></li>
+                <li>Volumen inicial: <strong>45,000 transacciones mensuales</strong></li>
+                <li>Crecimiento del volumen:
+                  <ul>
+                    <li><strong>+12%</strong> desde el mes 5</li>
+                    <li><strong>+10% adicional</strong> desde el mes 9</li>
+                  </ul>
+                </li>
+                <li>Módulo de analítica avanzada: <strong>USD 1,500 anual</strong></li>
+                <li>Fee adicional por picos (&gt;52,000 trans/mes): <strong>USD 550 mensual</strong> (aplica desde mes 9)</li>
+              </ul>
+            </div>
+
+            <div class="step-box" style="margin-bottom:0">
+              <h4 class="step-title">Opción B: Plataforma Propia Cloud-Native</h4>
+              <ul style="margin:0.4rem 0 0; padding-left:1.25rem; line-height:1.7">
+                <li>Infraestructura cloud base anual: <strong>USD 4,200</strong></li>
+                <li>Desarrollo inicial: <strong>USD 12,800</strong></li>
+                <li>Soporte y mantenimiento mensual: <strong>USD 550</strong></li>
+                <li>Costo variable por transacción: <strong>USD 0.065</strong></li>
+                <li>Volumen inicial: <strong>45,000 transacciones mensuales</strong></li>
+                <li>Crecimiento del volumen:
+                  <ul>
+                    <li><strong>+12%</strong> desde el mes 5</li>
+                    <li><strong>+10% adicional</strong> desde el mes 9</li>
+                  </ul>
+                </li>
+                <li>Costo adicional de escalabilidad (auto-scaling): <strong>USD 350 mensual</strong> desde el mes 9</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout meaning" style="margin-top:0.9rem">
+            <div class="callout-title">Preguntas</div>
+            <ul style="margin:0.25rem 0 0; padding-left:1.25rem; line-height:1.65">
+              <li><strong>1.1</strong> Determine y calcule los costos fijos, variables y semivariables anuales considerando el crecimiento escalonado. <em>(3 puntos)</em></li>
+              <li><strong>1.2</strong> Calcule el costo total anual de cada alternativa. <em>(2 puntos)</em></li>
+              <li><strong>1.3</strong> La empresa obtiene una utilidad promedio de <strong>USD 0.50</strong> por transacción: calcule el ingreso anual total y el margen operativo (%) de cada alternativa. <em>(2 puntos)</em></li>
+            </ul>
+          </div>
+
+          <div class="table-wrap" style="margin-top:0.9rem">
+            <div class="table-caption">✍️ Rellena Paso a Paso — Pregunta 1 (NovaCommerce)</div>
+            <table>
+              <thead><tr><th>Paso / Concepto</th><th>Tu cálculo</th></tr></thead>
+              <tbody>
+                <tr><td>Volumen Meses 1–4 (4 meses × 45,000)</td><td><input type="number" id="ef2-p1-v1" class="calc-inp" /></td></tr>
+                <tr><td>Volumen Meses 5–8 (+12%)</td><td><input type="number" id="ef2-p1-v2" class="calc-inp" /></td></tr>
+                <tr><td>Volumen Meses 9–12 (+10% adicional)</td><td><input type="number" id="ef2-p1-v3" class="calc-inp" /></td></tr>
+                <tr><td><strong>Volumen Anual Total</strong></td><td><input type="number" id="ef2-p1-vtot" class="calc-inp" /></td></tr>
+                <tr><td>Opción A: Costos Fijos | Semivariables | Variables | Total</td><td style="display:flex;gap:6px;flex-wrap:wrap"><input type="number" id="ef2-p1-acf" class="calc-inp" style="width:95px" placeholder="CF A" /><input type="number" id="ef2-p1-asemi" class="calc-inp" style="width:95px" placeholder="Semi A" /><input type="number" step="0.01" id="ef2-p1-acv" class="calc-inp" style="width:105px" placeholder="CV A" /><input type="number" step="0.01" id="ef2-p1-atot" class="calc-inp" style="width:105px" placeholder="Total A" /></td></tr>
+                <tr><td>Opción B: Costos Fijos | Semivariables | Variables | Total</td><td style="display:flex;gap:6px;flex-wrap:wrap"><input type="number" id="ef2-p1-bcf" class="calc-inp" style="width:95px" placeholder="CF B" /><input type="number" id="ef2-p1-bsemi" class="calc-inp" style="width:95px" placeholder="Semi B" /><input type="number" step="0.01" id="ef2-p1-bcv" class="calc-inp" style="width:105px" placeholder="CV B" /><input type="number" step="0.01" id="ef2-p1-btot" class="calc-inp" style="width:105px" placeholder="Total B" /></td></tr>
+                <tr><td>Ingreso Anual | Margen A (%) | Margen B (%)</td><td style="display:flex;gap:6px;flex-wrap:wrap"><input type="number" step="0.01" id="ef2-p1-ing" class="calc-inp" style="width:115px" placeholder="Ingreso" /><input type="number" step="0.01" id="ef2-p1-ma" class="calc-inp" style="width:95px" placeholder="Margen A%" /><input type="number" step="0.01" id="ef2-p1-mb" class="calc-inp" style="width:95px" placeholder="Margen B%" /></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hero-cta">
+            <button class="btn primary" id="btn-check-ef2-p1">✅ Verificar P1</button>
+            <button class="btn secondary" data-hint="ef2-sol-1">📖 Ver Solución Verificada P1</button>
+          </div>
+          <div id="fb-ef2-p1" style="display:none; margin-top:0.6rem"></div>
+          <div id="ef2-sol-1" class="callout ok" style="display:none; margin-top:0.8rem">
+            <div class="step-calc">• Volumen anual:
+  Meses 1–4: 45,000 × 4 = 180,000
+  Meses 5–8 (+12%): 50,400 × 4 = 201,600
+  Meses 9–12 (+10% adicional): 50,400 × 1.10 = 55,440/mes → 55,440 × 4 = 221,760
+  TOTAL ANUAL = 603,360 transacciones (¡OJO! 55,440 &gt; 52,000 → SÍ aplica el fee de picos en Opción A!)
+
+• Opción A (SaaS):
+  CF = 8,400 + 2,600 + 1,500 = USD 12,500
+  Semivariable (picos meses 9–12) = 550 × 4 = USD 2,200
+  CV = 603,360 × 0.12 = USD 72,403.20
+  Costo Total A = 12,500 + 2,200 + 72,403.20 = USD 87,103.20
+
+• Opción B (Cloud-Native):
+  CF = 4,200 + 12,800 + (550 × 12) = USD 23,600
+  Semivariable (auto-scaling meses 9–12) = 350 × 4 = USD 1,400
+  CV = 603,360 × 0.065 = USD 39,218.40
+  Costo Total B = 23,600 + 1,400 + 39,218.40 = USD 64,218.40
+
+• Ingreso y Margen (1.3):
+  Ingreso Anual = 603,360 × 0.50 = USD 301,680.00
+  Margen A = (301,680 − 87,103.20) / 301,680 × 100 = 71.13%
+  Margen B = (301,680 − 64,218.40) / 301,680 × 100 = 78.71% → Gana Opción B (ahorra USD 22,884.80).</div>
+          </div>
+        </div>
+
+        <!-- P2 Simulacro -->
+        <div class="case-card" style="margin-bottom:1.1rem">
+          <div class="case-meta-row">
+            <span class="slide-badge">Pregunta 2 · 8 puntos</span>
+            <span class="verdict-pill warning">TCO · ROI · VAN · Sensibilidad</span>
+          </div>
+          <h3 class="case-title">2. TCO – ROI – VAN (8 puntos): Migración a Plataforma Analítica en Cloud</h3>
+          <p style="margin:0.4rem 0 0.6rem">Una empresa industrial evalúa migrar su plataforma analítica hacia una arquitectura cloud con automatización e IA predictiva. Horizonte: <strong>5 años</strong>.</p>
+          <ul style="margin:0.2rem 0 0.8rem; padding-left:1.3rem; line-height:1.7">
+            <li>Inversión inicial: <strong>USD 48,000</strong></li>
+            <li>Costo operativo mensual (años 1–2): <strong>USD 2,400</strong></li>
+            <li>Costo operativo mensual (años 3–5): <strong>USD 2,700</strong></li>
+            <li>Ahorro anual en infraestructura y licencias: <strong>USD 12,000</strong></li>
+            <li>Ahorro anual en personal TI: <strong>USD 8,000</strong></li>
+            <li>Beneficio por analítica avanzada:
+              <ul>
+                <li>Año 1: <strong>USD 16,000</strong></li>
+                <li>Año 2: <strong>USD 20,000</strong></li>
+                <li>Año 3: <strong>USD 24,000</strong></li>
+                <li>Año 4: <strong>USD 28,000</strong></li>
+                <li>Año 5: <strong>USD 32,000</strong></li>
+              </ul>
+            </li>
+            <li>Tasa de descuento: <strong>12%</strong></li>
+          </ul>
+          <div class="callout meaning">
+            <div class="callout-title">Preguntas</div>
+            <ul style="margin:0.25rem 0 0; padding-left:1.25rem; line-height:1.65">
+              <li><strong>2.1</strong> Calcule el TCO total del proyecto a 5 años considerando todos los flujos. <em>(2 puntos)</em></li>
+              <li><strong>2.2</strong> Calcule el ROI total del proyecto. <em>(2.5 puntos)</em></li>
+              <li><strong>2.3</strong> Calcule el VAN del proyecto. <em>(2.5 puntos)</em></li>
+              <li><strong>2.4</strong> Si los beneficios se reducen en 15%, ¿el VAN sigue siendo positivo? Justifique. <em>(1 punto)</em></li>
+            </ul>
+          </div>
+          <div class="calc-grid" style="margin-top:0.9rem">
+            <label>2.1 TCO 5 años (USD) <input type="number" id="ef2-p2-tco" class="calc-inp" /></label>
+            <label>Beneficios Totales (USD) <input type="number" id="ef2-p2-ben" class="calc-inp" /></label>
+            <label>2.2 ROI Total (%) <input type="number" step="0.01" id="ef2-p2-roi" class="calc-inp" /></label>
+            <label>2.3 VAN al 12% (USD) <input type="number" step="0.01" id="ef2-p2-van" class="calc-inp" /></label>
+            <label>2.4 VAN con −15% (USD) <input type="number" step="0.01" id="ef2-p2-vans" class="calc-inp" /></label>
+          </div>
+          <div class="hero-cta" style="margin-top:0.8rem">
+            <button class="btn primary" id="btn-check-ef2-p2">✅ Verificar P2</button>
+            <button class="btn secondary" data-hint="ef2-sol-2">📖 Ver Solución Verificada P2</button>
+          </div>
+          <div id="fb-ef2-p2" style="display:none; margin-top:0.6rem"></div>
+          <div id="ef2-sol-2" class="callout ok" style="display:none; margin-top:0.8rem">
+            <div class="step-calc">• 2.1 TCO:
+  CO años 1–2 = 2,400 × 12 = 28,800/año (×2 = 57,600)
+  CO años 3–5 = 2,700 × 12 = 32,400/año (×3 = 97,200)
+  TCO = 48,000 + 57,600 + 97,200 = USD 202,800
+
+• 2.2 ROI:
+  Beneficios anuales = 20,000 + analítica = [36,000; 40,000; 44,000; 48,000; 52,000] → Suma = USD 220,000
+  ROI = [(220,000 − 202,800) / 202,800] × 100 = +8.48%
+
+• 2.3 VAN (12%):
+  Flujos Netos = [7,200; 11,200; 11,600; 15,600; 19,600]
+  VPs (12%) = [6,428.57; 8,928.57; 8,256.65; 9,914.08; 11,121.57] → Σ VP = 44,649.44
+  VAN = 44,649.44 − 48,000 = −USD 3,350.56 (¡ROI positivo +8.48% pero VAN negativo!)
+
+• 2.4 Sensibilidad (−15% beneficios):
+  VAN baja aún más a −USD 26,654.56 (NO era positivo en base y empeora).</div>
+          </div>
+        </div>
+
+        <!-- P3 Simulacro -->
+        <div class="case-card">
+          <div class="case-meta-row">
+            <span class="slide-badge">Pregunta 3 · 5 puntos</span>
+            <span class="verdict-pill positive">ROI · PRI · VAN · Estrategia</span>
+          </div>
+          <h3 class="case-title">3. ROI – PRI – VAN (5 puntos): Optimización Logística con IA Adaptativa</h3>
+          <div class="exam-grid" style="margin-top:0.6rem">
+            <div class="step-box" style="margin-bottom:0">
+              <h4 class="step-title">Datos del proyecto y Costos adicionales</h4>
+              <ul style="margin:0.35rem 0 0; padding-left:1.25rem; line-height:1.7">
+                <li>Inversión inicial: <strong>USD 60,000</strong></li>
+                <li>Horizonte: <strong>5 años</strong></li>
+                <li>Tasa de descuento: <strong>10%</strong></li>
+                <li>Costos adicionales de operación:
+                  <ul>
+                    <li><strong>USD 3,500 anuales</strong> (años 1–3)</li>
+                    <li><strong>USD 5,000 anuales</strong> (años 4–5)</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <div class="step-box" style="margin-bottom:0">
+              <h4 class="step-title">Beneficios netos proyectados</h4>
+              <ul style="margin:0.35rem 0 0; padding-left:1.25rem; line-height:1.7">
+                <li>Año 1: <strong>USD 12,000</strong></li>
+                <li>Año 2: <strong>USD 16,000</strong></li>
+                <li>Año 3: <strong>USD 21,000</strong></li>
+                <li>Año 4: <strong>USD 25,000</strong></li>
+                <li>Año 5: <strong>USD 30,000</strong></li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout meaning" style="margin-top:0.8rem">
+            <div class="callout-title">Preguntas</div>
+            <ul style="margin:0.25rem 0 0; padding-left:1.25rem; line-height:1.65">
+              <li><strong>3.1</strong> Calcule el PRI (Periodo de Recuperación de la Inversión) considerando flujos netos. <em>(1.5 puntos)</em></li>
+              <li><strong>3.2</strong> Calcule el ROI total del proyecto. <em>(1.5 puntos)</em></li>
+              <li><strong>3.3</strong> Calcule el VAN del proyecto. <em>(1.5 puntos)</em></li>
+              <li><strong>3.4</strong> Desde una perspectiva estratégica, determine si debería continuar invirtiendo en IA logística. <em>(0.5 puntos)</em></li>
+            </ul>
+          </div>
+          <div class="calc-grid" style="margin-top:0.9rem">
+            <label>TCO Total (USD) <input type="number" id="ef2-p3-tco" class="calc-inp" /></label>
+            <label>Beneficios Totales (USD) <input type="number" id="ef2-p3-ben" class="calc-inp" /></label>
+            <label>3.1 PRI Simple (años) <input type="number" step="0.01" id="ef2-p3-pri" class="calc-inp" /></label>
+            <label>3.2 ROI Total (%) <input type="number" step="0.01" id="ef2-p3-roi" class="calc-inp" /></label>
+            <label>3.3 VAN al 10% (USD) <input type="number" step="0.01" id="ef2-p3-van" class="calc-inp" /></label>
+          </div>
+          <div class="hero-cta" style="margin-top:0.8rem">
+            <button class="btn primary" id="btn-check-ef2-p3">✅ Verificar P3</button>
+            <button class="btn secondary" data-hint="ef2-sol-3">📖 Ver Solución Verificada P3</button>
+          </div>
+          <div id="fb-ef2-p3" style="display:none; margin-top:0.6rem"></div>
+          <div id="ef2-sol-3" class="callout ok" style="display:none; margin-top:0.8rem">
+            <div class="step-calc">• Flujos Netos Reales = [8,500; 12,500; 17,500; 20,000; 25,000] | Acumulados = [8,500; 21,000; 38,500; 58,500; 83,500]
+• 3.1 PRI = 4 + (60,000 − 58,500) / 25,000 = 4.06 años
+• 3.2 TCO = 60,000 + (3×3,500) + (2×5,000) = USD 80,500 | Beneficios = USD 104,000 → ROI = +29.19%
+• 3.3 VAN (10%): VPs = [7,727.27; 10,330.58; 13,148.01; 13,660.27; 15,523.03] → Σ VP = 60,389.16 → VAN = +USD 389.16
+• 3.4 Decisión: Viable al límite (VAN apenas +USD 389.16 y PRI 4.06 años). Ejecutar por fases / piloto para asegurar retorno.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: EXAMEN REAL 2026-I (2 COLUMNAS: FÓRMULAS FIJAS AL COSTADO + EJERCICIOS UNO POR UNO) -->
+      <div id="final-panel-real" style="display:none">
+        <div class="meta-banner">
+          <h3>Examen Final 2026-I (Real — 9 de Julio de 2026 · Prof. Mag. Ing. Miguel Velarde Vílchez)</h3>
+          <p>A la izquierda tienes las fórmulas fijas mientras resuelves; a la derecha cada ejercicio tiene su enunciado, su tabla paso a paso para rellenar y su solución oculta debajo.</p>
+        </div>
+
+        <div class="split-layout" style="grid-template-columns: 340px 1fr;">
+          <!-- COLUMNA IZQUIERDA STICKY: FÓRMULAS + POR QUÉ SE USA -->
+          <aside class="sidebar" style="max-height:calc(100vh - 90px); padding:0.9rem; overflow-y:auto;">
+            <div style="font-weight:800; font-size:0.95rem; margin-bottom:0.65rem; color:var(--primary)">📘 Fórmulas y Por Qué Se Usan</div>
+
+            <div class="theory-item">
+              <strong>Pregunta 1 (Costos y Margen)</strong>
+              <ul style="margin:0.3rem 0 0; padding-left:1.1rem; font-size:0.81rem; line-height:1.5">
+                <li><strong>Vol. 1–4:</strong> base × 4<br><span class="muted">→ Por qué: son 4 meses iguales al inicio.</span></li>
+                <li><strong>Vol. 5–8:</strong> (base × 1.10) × 4<br><span class="muted">→ Por qué: sube 10% en los meses 5, 6, 7 y 8.</span></li>
+                <li><strong>Vol. 9–12:</strong> (mes 5–8 × 1.08) × 4<br><span class="muted">→ Por qué: el +8% adicional aplica sobre el nivel ya subido.</span></li>
+                <li><strong>CF:</strong> fijos anuales + (mensual × 12)<br><span class="muted">→ Por qué: no dependen del volumen y todo va a 1 año.</span></li>
+                <li><strong>Semivariable (CS):</strong> desde mes 9 = <strong>× 4</strong>.<br><span class="muted">→ Por qué: solo aplica 4 meses; si pide &gt;55,000 verifica primero si se supera!</span></li>
+                <li><strong>CV:</strong> Costo unit. × Vol. Total<br><span class="muted">→ Por qué: cada transacción suma ese costo.</span></li>
+                <li><strong>Total:</strong> CF + CS + CV</li>
+                <li><strong>Ingreso:</strong> Vol. Total × 0.48<br><span class="muted">→ Por qué: utilidad generada por todas las transacciones.</span></li>
+                <li><strong>Margen %:</strong> (Ing − Total) ÷ Ing × 100<br><span class="muted">→ Por qué: % de ganancia que queda tras pagar la plataforma.</span></li>
+              </ul>
+            </div>
+
+            <div class="theory-item">
+              <strong>Pregunta 2 (TCO · ROI · VAN)</strong>
+              <ul style="margin:0.3rem 0 0; padding-left:1.1rem; font-size:0.81rem; line-height:1.5">
+                <li><strong>CO anual:</strong> mensual × 12 (por tramo)<br><span class="muted">→ Por qué: años 1–2 pagan distinto que años 3–5.</span></li>
+                <li><strong>TCO:</strong> I₀ + Σ COₜ<br><span class="muted">→ Por qué: suma todo lo que cuesta en 5 años.</span></li>
+                <li><strong>Beneficioₜ:</strong> ahorros fijos + analíticaₜ<br><span class="muted">→ Por qué: junta ahorros constantes + ganancia variable.</span></li>
+                <li><strong>Flujo Neto (FCₜ):</strong> Benₜ − COₜ<br><span class="muted">→ Por qué: plata real que sobra (o falta) cada año.</span></li>
+                <li><strong>ROI %:</strong> (Σ Ben − TCO) ÷ TCO × 100<br><span class="muted">→ Por qué: % ganado/perdido sobre todo el TCO.</span></li>
+                <li><strong>VPₜ:</strong> FCₜ ÷ (1 + 0.11)ᵗ<br><span class="muted">→ Por qué: trae el flujo futuro al valor de hoy.</span></li>
+                <li><strong>VAN:</strong> −I₀ + Σ VPₜ<br><span class="muted">→ Por qué: dice si crea (&gt;0) o destruye (&lt;0) riqueza hoy.</span></li>
+                <li><strong>−15%:</strong> Ben nuevo = Benₜ × 0.85<br><span class="muted">→ Por qué: prueba si aguanta caída de beneficios.</span></li>
+              </ul>
+            </div>
+
+            <div class="theory-item" style="margin-bottom:0">
+              <strong>Pregunta 3 (ROI · PRI · VAN)</strong>
+              <ul style="margin:0.3rem 0 0; padding-left:1.1rem; font-size:0.81rem; line-height:1.5">
+                <li><strong>FCₜ real:</strong> Benₜ − Costo adicionalₜ<br><span class="muted">→ Por qué: arriba dice "netos", pero abajo faltaba restar esos costos!</span></li>
+                <li><strong>TCO:</strong> I₀ + Σ Costos adicionales<br><span class="muted">→ Por qué: el costo total incluye inversión + operación.</span></li>
+                <li><strong>PRI:</strong> Año ant. + (I₀ − Acum. ant.) ÷ FC recup.<br><span class="muted">→ Por qué: mide en cuántos años recuperas I₀.</span></li>
+                <li><strong>ROI %:</strong> (Σ Ben − TCO) ÷ TCO × 100</li>
+                <li><strong>VAN:</strong> −I₀ + Σ [FCₜ ÷ (1 + 0.10)ᵗ]<br><span class="muted">→ Por qué: valida si el retorno supera el 10% anual.</span></li>
+              </ul>
+            </div>
+          </aside>
+
+          <!-- COLUMNA DERECHA: CADA EJERCICIO CON SU TABLA Y SU SOLUCIÓN -->
+          <div class="content-pane">
+            <!-- EJERCICIO 1: NEXARETAIL -->
+            <article class="case-card">
+              <div class="case-meta-row">
+                <span class="slide-badge">Pregunta 1 · 7 puntos</span>
+                <span class="verdict-pill compare">Costos Fijos, Semivariables, Variables y Margen</span>
+              </div>
+              <h3 class="case-title">1. COSTOS FIJOS, VARIABLES, ESCALAMIENTO Y RENTABILIDAD (7 puntos)</h3>
+              <p style="margin:0.35rem 0 0.65rem">La empresa <strong>NexaRetail</strong> planea integrar su ecosistema omnicanal (web, app, POS y marketplaces) mediante una plataforma tecnológica. Se evalúan dos alternativas:</p>
+              <div class="exam-grid" style="margin:0.6rem 0">
+                <div class="step-box" style="margin-bottom:0">
+                  <h4 class="step-title">Opción A: Plataforma SaaS</h4>
+                  <ul style="margin:0.3rem 0 0; padding-left:1.2rem; line-height:1.6; font-size:0.88rem">
+                    <li>Suscripción base anual: <strong>USD 7,800</strong></li>
+                    <li>Implementación inicial: <strong>USD 2,200</strong></li>
+                    <li>Módulo analítica avanzada: <strong>USD 1,200 anual</strong></li>
+                    <li>Costo por transacción: <strong>USD 0.11</strong></li>
+                    <li>Volumen inicial: <strong>42,000 trans/mes</strong></li>
+                    <li>Crecimiento: <strong>+10%</strong> desde mes 5 y <strong>+8% adicional</strong> desde mes 9</li>
+                    <li>Fee por picos (&gt;55,000/mes): <strong>USD 600/mes</strong> (desde mes 9)</li>
+                  </ul>
+                </div>
+                <div class="step-box" style="margin-bottom:0">
+                  <h4 class="step-title">Opción B: Plataforma Propia Cloud-Native</h4>
+                  <ul style="margin:0.3rem 0 0; padding-left:1.2rem; line-height:1.6; font-size:0.88rem">
+                    <li>Infraestructura cloud anual: <strong>USD 3,600</strong></li>
+                    <li>Desarrollo inicial: <strong>USD 11,500</strong></li>
+                    <li>Soporte y mantenimiento mensual: <strong>USD 520</strong></li>
+                    <li>Costo variable: <strong>USD 0.06 / transacción</strong></li>
+                    <li>Mismo volumen (42,000) y mismo crecimiento</li>
+                    <li>Auto-scaling: <strong>USD 300 mensual</strong> desde mes 9</li>
+                    <li>Utilidad promedio: <strong>USD 0.48 / transacción</strong></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="callout meaning" style="margin:0.75rem 0">
+                <div class="callout-title">Preguntas del Examen</div>
+                <ul style="margin:0.25rem 0 0; padding-left:1.2rem; line-height:1.6">
+                  <li><strong>1.1</strong> Determine y calcule los costos fijos, variables y semivariables anuales para cada alternativa considerando el crecimiento escalonado. <em>(3 puntos)</em></li>
+                  <li><strong>1.2</strong> Calcule el costo total anual de cada alternativa. <em>(2 puntos)</em></li>
+                  <li><strong>1.3</strong> La empresa obtiene una utilidad promedio de <strong>USD 0.48</strong> por transacción: calcule el ingreso anual total y el margen operativo (%) de cada alternativa. <em>(2 puntos)</em></li>
+                </ul>
+              </div>
+
+              <div class="table-wrap" style="margin-top:0.8rem">
+                <div class="table-caption">✍️ Paso a Paso Pregunta 1 (Rellena cada celda)</div>
+                <table>
+                  <thead><tr><th>Paso</th><th>Tu cálculo (USD o %)</th></tr></thead>
+                  <tbody>
+                    <tr><td>1) Volumen Meses 1–4 (4 × 42,000)</td><td><input type="number" id="ef1-p1-v1" class="calc-inp" /></td></tr>
+                    <tr><td>2) Volumen Meses 5–8 (+10%)</td><td><input type="number" id="ef1-p1-v2" class="calc-inp" /></td></tr>
+                    <tr><td>3) Volumen Meses 9–12 (+8% adicional)</td><td><input type="number" id="ef1-p1-v3" class="calc-inp" /></td></tr>
+                    <tr><td><strong>4) Volumen Anual Total</strong></td><td><input type="number" id="ef1-p1-vtot" class="calc-inp" /></td></tr>
+                    <tr><td>5) Opción A: CF | Semivariable | CV | <strong>Total A</strong></td><td style="display:flex;gap:6px;flex-wrap:wrap"><input type="number" id="ef1-p1-acf" class="calc-inp" style="width:95px" placeholder="CF A" /><input type="number" id="ef1-p1-asemi" class="calc-inp" style="width:95px" placeholder="Semi A" /><input type="number" step="0.01" id="ef1-p1-acv" class="calc-inp" style="width:105px" placeholder="CV A" /><input type="number" step="0.01" id="ef1-p1-atot" class="calc-inp" style="width:105px" placeholder="Total A" /></td></tr>
+                    <tr><td>6) Opción B: CF | Semivariable | CV | <strong>Total B</strong></td><td style="display:flex;gap:6px;flex-wrap:wrap"><input type="number" id="ef1-p1-bcf" class="calc-inp" style="width:95px" placeholder="CF B" /><input type="number" id="ef1-p1-bsemi" class="calc-inp" style="width:95px" placeholder="Semi B" /><input type="number" step="0.01" id="ef1-p1-bcv" class="calc-inp" style="width:105px" placeholder="CV B" /><input type="number" step="0.01" id="ef1-p1-btot" class="calc-inp" style="width:105px" placeholder="Total B" /></td></tr>
+                    <tr><td>7) Ingreso Anual | Margen A (%) | Margen B (%)</td><td style="display:flex;gap:6px;flex-wrap:wrap"><input type="number" step="0.01" id="ef1-p1-ing" class="calc-inp" style="width:115px" placeholder="Ingreso" /><input type="number" step="0.01" id="ef1-p1-ma" class="calc-inp" style="width:95px" placeholder="Margen A%" /><input type="number" step="0.01" id="ef1-p1-mb" class="calc-inp" style="width:95px" placeholder="Margen B%" /></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="hero-cta">
+                <button class="btn primary" id="btn-check-ef1-p1">✅ Verificar P1 (NexaRetail)</button>
+                <button class="btn secondary" data-hint="ef1-sol-1">📖 Ver Solución Paso a Paso P1</button>
+              </div>
+              <div id="fb-ef1-p1" style="display:none; margin-top:0.6rem"></div>
+              <div id="ef1-sol-1" class="callout ok" style="display:none; margin-top:0.8rem">
+                <div class="step-calc">• Volumen: M1–4 = 168,000 | M5–8 = 184,800 | M9–12 = 49,896/mes × 4 = 199,584 → Total = 552,384.
+  (Como 49,896 &lt; 55,000 → NO se cobra el fee por picos de USD 600/mes en Opción A).
+• Opción A: CF = 11,200 | Semi = 0 | CV = 60,762.24 → Total A = USD 71,962.24
+• Opción B: CF = 3,600 + 11,500 + (520×12) = 21,340 | Semi = 300×4 = 1,200 | CV = 33,143.04 → Total B = USD 55,683.04
+• Ingreso = 552,384 × 0.48 = USD 265,144.32 | Margen A = 72.86% | Margen B = 79.00% → Gana Opción B.</div>
+              </div>
+            </article>
+
+            <!-- EJERCICIO 2: ANALÍTICA CLOUD -->
+            <article class="case-card">
+              <div class="case-meta-row">
+                <span class="slide-badge">Pregunta 2 · 8 puntos</span>
+                <span class="verdict-pill warning">TCO · ROI · VAN · Sensibilidad</span>
+              </div>
+              <h3 class="case-title">2. TCO – ROI – VAN (8 puntos): Migración a Plataforma Analítica Inteligente en Cloud</h3>
+              <p style="margin:0.35rem 0 0.5rem">Una empresa industrial evalúa migrar su plataforma analítica hacia una arquitectura cloud con automatización e IA predictiva. Horizonte: <strong>5 años</strong>.</p>
+              <ul style="margin:0.4rem 0 0.8rem; padding-left:1.25rem; line-height:1.65; font-size:0.9rem">
+                <li>Inversión inicial (Año 0): <strong>USD 42,000</strong></li>
+                <li>Costo operativo mensual: <strong>USD 2,800</strong> (años 1–2) y <strong>USD 3,200</strong> (años 3–5)</li>
+                <li>Ahorros fijos anuales: Infraestructura <strong>USD 9,500</strong> + Personal TI <strong>USD 6,200</strong> (= USD 15,700/año)</li>
+                <li>Beneficio por analítica avanzada: Año 1: <strong>10,000</strong> | Año 2: <strong>14,000</strong> | Año 3: <strong>18,000</strong> | Año 4: <strong>21,000</strong> | Año 5: <strong>25,000</strong></li>
+                <li>Tasa de descuento: <strong>11%</strong></li>
+              </ul>
+              <div class="callout meaning" style="margin:0.65rem 0 0.85rem">
+                <div class="callout-title">Preguntas del Examen</div>
+                <ul style="margin:0.25rem 0 0; padding-left:1.2rem; line-height:1.6">
+                  <li><strong>2.1</strong> Calcule el TCO total del proyecto a 5 años considerando todos los flujos. <em>(2 puntos)</em></li>
+                  <li><strong>2.2</strong> Calcule el ROI total del proyecto. <em>(2.5 puntos)</em></li>
+                  <li><strong>2.3</strong> Calcule el VAN del proyecto. <em>(2.5 puntos)</em></li>
+                  <li><strong>2.4</strong> Si los beneficios se reducen en 15%, ¿el VAN sigue siendo positivo? Justifique. <em>(1 punto)</em></li>
+                </ul>
+              </div>
+
+              <div class="table-wrap">
+                <div class="table-caption">✍️ Paso a Paso Pregunta 2 (Costos, Flujos Netos, VP y Totales)</div>
+                <table>
+                  <thead><tr><th>Año</th><th>Costo Op. Anual</th><th>Beneficio Total</th><th>Flujo Neto (FCₜ)</th><th>VP al 11%</th></tr></thead>
+                  <tbody>
+                    <tr><td>Año 1</td><td><input type="number" id="ef1-p2-co1" class="calc-inp" /></td><td><input type="number" id="ef1-p2-b1" class="calc-inp" /></td><td><input type="number" id="ef1-p2-fc1" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef1-p2-vp1" class="calc-inp" /></td></tr>
+                    <tr><td>Año 2</td><td><input type="number" id="ef1-p2-co2" class="calc-inp" /></td><td><input type="number" id="ef1-p2-b2" class="calc-inp" /></td><td><input type="number" id="ef1-p2-fc2" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef1-p2-vp2" class="calc-inp" /></td></tr>
+                    <tr><td>Año 3</td><td><input type="number" id="ef1-p2-co3" class="calc-inp" /></td><td><input type="number" id="ef1-p2-b3" class="calc-inp" /></td><td><input type="number" id="ef1-p2-fc3" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef1-p2-vp3" class="calc-inp" /></td></tr>
+                    <tr><td>Año 4</td><td><input type="number" id="ef1-p2-co4" class="calc-inp" /></td><td><input type="number" id="ef1-p2-b4" class="calc-inp" /></td><td><input type="number" id="ef1-p2-fc4" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef1-p2-vp4" class="calc-inp" /></td></tr>
+                    <tr><td>Año 5</td><td><input type="number" id="ef1-p2-co5" class="calc-inp" /></td><td><input type="number" id="ef1-p2-b5" class="calc-inp" /></td><td><input type="number" id="ef1-p2-fc5" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef1-p2-vp5" class="calc-inp" /></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="calc-grid" style="margin-bottom:0.8rem">
+                <label>2.1 TCO 5 años <input type="number" id="ef1-p2-tco" class="calc-inp" /></label>
+                <label>Beneficios Totales <input type="number" id="ef1-p2-ben" class="calc-inp" /></label>
+                <label>2.2 ROI (%) <input type="number" step="0.01" id="ef1-p2-roi" class="calc-inp" /></label>
+                <label>2.3 VAN 11% <input type="number" step="0.01" id="ef1-p2-van" class="calc-inp" /></label>
+                <label>2.4 VAN −15% <input type="number" step="0.01" id="ef1-p2-vans" class="calc-inp" /></label>
+              </div>
+              <div class="hero-cta">
+                <button class="btn primary" id="btn-check-ef1-p2">✅ Verificar P2 (Analítica Cloud)</button>
+                <button class="btn secondary" data-hint="ef1-sol-2">📖 Ver Solución Paso a Paso P2</button>
+              </div>
+              <div id="fb-ef1-p2" style="display:none; margin-top:0.6rem"></div>
+              <div id="ef1-sol-2" class="callout ok" style="display:none; margin-top:0.8rem">
+                <div class="step-calc">• CO: 33,600 (años 1–2) y 38,400 (años 3–5) → TCO = 42,000 + 67,200 + 115,200 = USD 224,400
+• Beneficios: [25,700; 29,700; 33,700; 36,700; 40,700] → Suma = USD 166,500 → ROI = −25.80%
+• Flujos Netos: [−7,900; −3,900; −4,700; −1,700; +2,300]
+• VPs (11%): [−7,117.12; −3,165.33; −3,436.60; −1,119.84; +1,364.94] → VAN = −USD 55,473.95
+• Sensibilidad (−15%): VAN empeora a −USD 73,508.21 (NO sigue siendo positivo; rechazar).</div>
+              </div>
+            </article>
+
+            <!-- EJERCICIO 3: IA LOGÍSTICA -->
+            <article class="case-card">
+              <div class="case-meta-row">
+                <span class="slide-badge">Pregunta 3 · 5 puntos</span>
+                <span class="verdict-pill warning">ROI · PRI · VAN · Estrategia</span>
+              </div>
+              <h3 class="case-title">3. ROI – PRI – VAN (5 puntos): Plataforma de Optimización Logística con IA Adaptativa</h3>
+              <p style="margin:0.35rem 0 0.5rem">Una empresa de distribución implementa una solución de optimización logística basada en IA para rutas, tiempos y costos operativos.</p>
+              <ul style="margin:0.4rem 0 0.8rem; padding-left:1.25rem; line-height:1.65; font-size:0.9rem">
+                <li>Inversión inicial: <strong>USD 55,000</strong> | Horizonte: <strong>5 años</strong> | Tasa: <strong>10%</strong></li>
+                <li>Beneficios proyectados: Año 1: <strong>9,000</strong> | Año 2: <strong>14,000</strong> | Año 3: <strong>18,500</strong> | Año 4: <strong>22,000</strong> | Año 5: <strong>27,000</strong></li>
+                <li>Costos adicionales de operación: <strong>USD 3,000 anuales</strong> (años 1–3) y <strong>USD 5,000 anuales</strong> (años 4–5)</li>
+              </ul>
+              <div class="callout meaning" style="margin:0.65rem 0 0.85rem">
+                <div class="callout-title">Preguntas del Examen</div>
+                <ul style="margin:0.25rem 0 0; padding-left:1.2rem; line-height:1.6">
+                  <li><strong>3.1</strong> Calcule el PRI considerando flujos netos. <em>(1.5 puntos)</em></li>
+                  <li><strong>3.2</strong> Calcule el ROI total del proyecto. <em>(1.5 puntos)</em></li>
+                  <li><strong>3.3</strong> Calcule el VAN del proyecto. <em>(1.5 puntos)</em></li>
+                  <li><strong>3.4</strong> Desde una perspectiva estratégica (competitividad, eficiencia operativa y escalabilidad), determine si debería continuar invirtiendo en IA logística. <em>(0.5 puntos)</em></li>
+                </ul>
+              </div>
+
+              <div class="table-wrap">
+                <div class="table-caption">✍️ Paso a Paso Pregunta 3 (Flujo Neto Real, Acumulado y VP al 10%)</div>
+                <table>
+                  <thead><tr><th>Año</th><th>Flujo Neto Real (FCₜ)</th><th>Acumulado</th><th>VP al 10%</th></tr></thead>
+                  <tbody>
+                    <tr><td>Año 1</td><td><input type="number" id="ef1-p3-fc1" class="calc-inp" /></td><td><input type="number" id="ef1-p3-cum1" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef1-p3-vp1" class="calc-inp" /></td></tr>
+                    <tr><td>Año 2</td><td><input type="number" id="ef1-p3-fc2" class="calc-inp" /></td><td><input type="number" id="ef1-p3-cum2" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef1-p3-vp2" class="calc-inp" /></td></tr>
+                    <tr><td>Año 3</td><td><input type="number" id="ef1-p3-fc3" class="calc-inp" /></td><td><input type="number" id="ef1-p3-cum3" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef1-p3-vp3" class="calc-inp" /></td></tr>
+                    <tr><td>Año 4</td><td><input type="number" id="ef1-p3-fc4" class="calc-inp" /></td><td><input type="number" id="ef1-p3-cum4" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef1-p3-vp4" class="calc-inp" /></td></tr>
+                    <tr><td>Año 5</td><td><input type="number" id="ef1-p3-fc5" class="calc-inp" /></td><td><input type="number" id="ef1-p3-cum5" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef1-p3-vp5" class="calc-inp" /></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="calc-grid" style="margin-bottom:0.8rem">
+                <label>TCO Total <input type="number" id="ef1-p3-tco" class="calc-inp" /></label>
+                <label>Beneficios Totales <input type="number" id="ef1-p3-ben" class="calc-inp" /></label>
+                <label>3.1 PRI (años) <input type="number" step="0.01" id="ef1-p3-pri" class="calc-inp" /></label>
+                <label>3.2 ROI (%) <input type="number" step="0.01" id="ef1-p3-roi" class="calc-inp" /></label>
+                <label>3.3 VAN 10% <input type="number" step="0.01" id="ef1-p3-van" class="calc-inp" /></label>
+              </div>
+              <div class="hero-cta">
+                <button class="btn primary" id="btn-check-ef1-p3">✅ Verificar P3 (IA Logística)</button>
+                <button class="btn secondary" data-hint="ef1-sol-3">📖 Ver Solución Paso a Paso P3</button>
+              </div>
+              <div id="fb-ef1-p3" style="display:none; margin-top:0.6rem"></div>
+              <div id="ef1-sol-3" class="callout ok" style="display:none; margin-top:0.8rem">
+                <div class="step-calc">• FCₜ reales = [6,000; 11,000; 15,500; 17,000; 22,000] | Acumulados = [6,000; 17,000; 32,500; 49,500; 71,500]
+• 3.1 PRI = 4 + (55,000 − 49,500) / 22,000 = 4.25 años
+• 3.2 TCO = 55,000 + 9,000 + 10,000 = 74,000 | Beneficios = 90,500 → ROI = +22.30%
+• 3.3 VPs (10%) = [5,454.55; 9,090.91; 11,645.38; 11,611.23; 13,660.27] → Σ VP = 51,462.33 → VAN = −USD 3,537.67
+• 3.4 Decisión: ROI positivo pero VAN negativo; ejecutar por fases / piloto para reducir inversión inicial.</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ESTRATEGIA 105 MIN -->
+      <div id="final-panel-tips" style="display:none">
+        <div class="case-card" style="margin-bottom:1.1rem">
+          <h3 class="case-section-title" style="margin-top:0">🚨 LA PREGUNTA TRAMPA DONDE TODOS CAEN: ¿Basta que el VAN sea positivo (&gt; 0) para aprobar?</h3>
+          <div class="callout important" style="margin-top:0.4rem">
+            <div class="callout-title">❌ Respuesta correcta: NO, un VAN &gt; 0 por sí solo NO es suficiente para aprobar</div>
+            <p style="margin:0.35rem 0">Muchos alumnos responden <em>"sí, porque crea valor"</em> y caen en la trampa. Un VAN positivo es <strong>necesario, pero NO suficiente</strong> porque:</p>
+            <ul style="margin:0.35rem 0 0; padding-left:1.3rem; line-height:1.65">
+              <li><strong>1. Liquidez (PRI):</strong> Puede tener VAN &gt; 0, pero recuperar la inversión demasiado tarde (superando el PRI máximo que soporta la caja de la empresa).</li>
+              <li><strong>2. Variables del entorno e incertidumbre:</strong> El VAN usa flujos <em>estimados</em>; si cambian las variables del entorno (inflación, tipo de cambio, demanda, tasas de interés o regulación), ese VAN positivo puede volverse negativo (por eso se exige <strong>análisis de sensibilidad</strong>).</li>
+              <li><strong>3. Riesgos críticos no financieros:</strong> Ciberseguridad, privacidad de datos, dependencia del proveedor (<em>vendor lock-in</em>) y resistencia al cambio del personal.</li>
+              <li><strong>4. Presupuesto limitado (Costo de oportunidad / PI):</strong> Si tienes capital limitado y dos proyectos con VAN &gt; 0, no apruebas cualquiera; priorizas el de mayor creación de valor por dólar invertido (Índice de Rentabilidad PI).</li>
+            </ul>
+          </div>
+
+          <div class="callout meaning" style="margin-top:0.8rem">
+            <div class="callout-title">🌍 ¿Qué son las "Variables del Entorno" que debes explicar si pregunta el profesor?</div>
+            <p style="margin:0.3rem 0">Son los factores externos (y del negocio) que no controlas directamente pero que alteran tus costos, beneficios y tasa de descuento ($k$):</p>
+            <ul style="margin:0.3rem 0 0; padding-left:1.3rem; line-height:1.65">
+              <li><strong>Entorno Económico:</strong> Tipo de cambio (ej. licencias Cloud en USD cuando vendes en soles), inflación y subida de tasas de interés (sube la tasa de descuento $k$ y baja el VAN).</li>
+              <li><strong>Entorno de Mercado / Competencia:</strong> Menor demanda de clientes, guerra de precios o adopción más lenta (reduce los beneficios esperados → sensibilidad −15%).</li>
+              <li><strong>Entorno Tecnológico:</strong> Obsolescencia rápida, alzas de tarifas por consumo Cloud/IA (tokens, APIs) o ciberataques.</li>
+              <li><strong>Entorno Legal / Regulatorio:</strong> Leyes de protección de datos personales, exigencias de ciberseguridad o cambios tributarios.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <h3 class="case-section-title" style="margin-top:0">⏱️ Estrategia para tus 105 minutos + Indicios del Prof. Miguel Velarde</h3>
+          <div class="proto-item"><strong>1. Regla de Tiempo (105 min):</strong> Dedica 35 min a la P1 (7 pts), 40 min a la P2 (8 pts), 20 min a la P3 (5 pts) y 10 min a revisar multiplicaciones (×12, ×4) y signos.</div>
+          <div class="proto-item"><strong>2. Trampa #1 (Umbral de Picos):</strong> Si ves <em>"Fee adicional por picos (&gt; X trans/mes)"</em>, calcula primero cuánto es el volumen mensual del último tramo; si no supera X, NO lo sumes (en 2026-I NO se activó; en el simulacro 2026-II SÍ se activó).</div>
+          <div class="proto-item"><strong>3. Trampa #2 (Costos mensuales por tramo):</strong> Años 1–2 vs años 3–5 se multiplican por 12 meses cada año. "Desde el mes 9" en un año de 12 meses = solo 4 meses (9, 10, 11, 12).</div>
+          <div class="proto-item"><strong>4. Trampa #3 (Costos adicionales debajo de Beneficios netos):</strong> En la P3, si debajo de "Beneficios netos proyectados" aparecen costos adicionales anuales, réstalos año por año antes de sacar PRI y VAN, y súmalos al TCO para el ROI.</div>
+          <div class="proto-item"><strong>5. Trampa #4 (No todo sale positivo):</strong> En el examen real 2026-I, la P2 dio VAN negativo (−55,474) y la P3 dio ROI positivo (+22.30%) con VAN negativo (−3,538). No fuerces resultados positivos: interpreta lo que te da la matemática.</div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== VISTA 7: PRÁCTICA GUIADA INTERACTIVA ==================== -->
     <section id="view-practica" class="view">
       <div class="view-header">
@@ -933,6 +1526,12 @@ Flujos netos de caja ya calculados: Año 1 = 68,000 | Año 2 = 88,000 | Año 3 =
         <div id="oral-case-questions"></div>
       </div>
 
+      <!-- Indicios y Guía del Examen Final Real -->
+      <div class="case-card" style="margin-bottom:1.2rem">
+        <h3 class="case-section-title" style="margin-top:0">🔎 Guía e Indicios del Examen Final Real (Prof. Miguel Velarde)</h3>
+        <div id="exam-clues-grid" class="exam-grid"></div>
+      </div>
+
       <div class="exam-grid">
         <div class="case-card">
           <h3 class="case-section-title" style="margin-top:0">📋 Protocolo de 7 Pasos Apenas Recibes el Caso</h3>
@@ -1131,18 +1730,26 @@ Flujos netos de caja ya calculados: Año 1 = 68,000 | Año 2 = 88,000 | Año 3 =
         <p><strong>Sensibilidad:</strong> Probar qué pasa si los beneficios caen (ej. −15%) o los costos suben (ej. +20%) para ver si el proyecto aguanta escenarios pesimistas.</p>
         <p><strong>Cierre gerencial:</strong> Ningún proyecto con buenos números se aprueba a ciegas si tiene riesgos graves de <strong>ciberseguridad, privacidad de datos o vendor lock-in</strong> sin controles de mitigación.</p>
       </div>
+
+      <div class="theory-item">
+        <strong>11. Costos Escalonados, Semivariables y Margen (Pregunta 1 Examen Final)</strong>
+        <p><strong>Costos Fijos (CF):</strong> No cambian con el volumen (suscripción, implementación, desarrollo, módulo). Si es mensual → <strong>× 12</strong>.</p>
+        <p><strong>Costos Semivariables (CS):</strong> Saltan desde cierto mes o umbral (ej. <em>"desde mes 9"</em> = × 4 meses; si pide <em>&gt; 55,000 trans/mes</em>, verifica primero si se supera el límite).</p>
+        <p><strong>Crecimiento en 2 tramos:</strong> Vol₁₋₄ = base×4; Vol₅₋₈ = (base×1.p₁)×4; Vol₉₋₁₂ = (mes₅₋₈×1.p₂)×4.</p>
+        <div class="formula-code" style="margin:0.35rem 0; font-size:0.78rem">CV = Costo unit. × Vol. Total  |  CT = CF + CS + CV  |  Ing = Vol. Total × Utilidad unit.<br>Margen Operativo (%) = [(Ingreso − CT) ÷ Ingreso] × 100</div>
+      </div>
     </div>
   </aside>
 
   <!-- Data Modules -->
-  <script src="data/ppts_tema8_9.js"></script>
-  <script src="data/ppts_tema12.js"></script>
-  <script src="data/preguntas_data.js"></script>
-  <script src="data/casos_1_8.js"></script>
-  <script src="data/casos_otros.js"></script>
-  <script src="data/examen_data.js"></script>
-  <script src="calculator.js"></script>
-  <script src="practica.js"></script>
-  <script src="app.js"></script>
+  <script src="data/ppts_tema8_9.js?v=20261207b"></script>
+  <script src="data/ppts_tema12.js?v=20261207b"></script>
+  <script src="data/preguntas_data.js?v=20261207b"></script>
+  <script src="data/casos_1_8.js?v=20261207b"></script>
+  <script src="data/casos_otros.js?v=20261207e"></script>
+  <script src="data/examen_data.js?v=20261207e"></script>
+  <script src="calculator.js?v=20261207e"></script>
+  <script src="practica.js?v=20261207e"></script>
+  <script src="app.js?v=20261207e"></script>
 </body>
 </html>

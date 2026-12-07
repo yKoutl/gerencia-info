@@ -385,5 +385,89 @@
         ["btn-check-p6-all"]
       );
     });
+
+    // ==================== VERIFICADORES EXAMEN FINAL 2026-I y 2026-II ====================
+    function checkMap(pairs, tolMap = {}) {
+      let ok = true;
+      for (const [id, exp] of Object.entries(pairs)) {
+        ok = markField(id, exp, tolMap[id] ?? 2) && ok;
+      }
+      return ok;
+    }
+
+    document.getElementById("btn-check-ef2-p1")?.addEventListener("click", () => {
+      const ok = checkMap(
+        {
+          "ef2-p1-v1": 180000, "ef2-p1-v2": 201600, "ef2-p1-v3": 221760, "ef2-p1-vtot": 603360,
+          "ef2-p1-acf": 12500, "ef2-p1-asemi": 2200, "ef2-p1-acv": 72403.2, "ef2-p1-atot": 87103.2,
+          "ef2-p1-bcf": 23600, "ef2-p1-bsemi": 1400, "ef2-p1-bcv": 39218.4, "ef2-p1-btot": 64218.4,
+          "ef2-p1-ing": 301680, "ef2-p1-ma": 71.13, "ef2-p1-mb": 78.71
+        },
+        { "ef2-p1-ma": 0.2, "ef2-p1-mb": 0.2 }
+      );
+      setFeedback("fb-ef2-p1", ok, "¡Perfecto! Aquí 55,440 > 52,000, así que SÍ se activa el fee por picos en A.", "Revisa los 3 tramos (4 meses cada uno) y recuerda multiplicar auto-scaling y picos × 4 meses.");
+    });
+
+    document.getElementById("btn-check-ef2-p2")?.addEventListener("click", () => {
+      const ok = checkMap(
+        { "ef2-p2-tco": 202800, "ef2-p2-ben": 220000, "ef2-p2-roi": 8.48, "ef2-p2-van": -3350.56, "ef2-p2-vans": -26654.56 },
+        { "ef2-p2-roi": 0.2, "ef2-p2-van": 30, "ef2-p2-vans": 40 }
+      );
+      setFeedback("fb-ef2-p2", ok, "¡Exacto! ROI positivo (+8.48%) pero VAN negativo (−3,350.56).", "Multiplica costos mensuales × 12 por tramo (2 años de 28,800 y 3 años de 32,400).");
+    });
+
+    document.getElementById("btn-check-ef2-p3")?.addEventListener("click", () => {
+      const ok = checkMap(
+        { "ef2-p3-tco": 80500, "ef2-p3-ben": 104000, "ef2-p3-pri": 4.06, "ef2-p3-roi": 29.19, "ef2-p3-van": 389.16 },
+        { "ef2-p3-pri": 0.05, "ef2-p3-roi": 0.2, "ef2-p3-van": 30 }
+      );
+      setFeedback("fb-ef2-p3", ok, "¡20/20! Restaste bien los costos adicionales antes de PRI y VAN.", "Recuerda restar 3,500 (años 1–3) y 5,000 (años 4–5) a cada beneficio antes de PRI y VAN.");
+    });
+
+    document.getElementById("btn-check-ef1-p1")?.addEventListener("click", () => {
+      const ok = checkMap(
+        {
+          "ef1-p1-v1": 168000, "ef1-p1-v2": 184800, "ef1-p1-v3": 199584, "ef1-p1-vtot": 552384,
+          "ef1-p1-acf": 11200, "ef1-p1-asemi": 0, "ef1-p1-acv": 60762.24, "ef1-p1-atot": 71962.24,
+          "ef1-p1-bcf": 21340, "ef1-p1-bsemi": 1200, "ef1-p1-bcv": 33143.04, "ef1-p1-btot": 55683.04,
+          "ef1-p1-ing": 265144.32, "ef1-p1-ma": 72.86, "ef1-p1-mb": 79.0
+        },
+        { "ef1-p1-ma": 0.2, "ef1-p1-mb": 0.2 }
+      );
+      setFeedback("fb-ef1-p1", ok, "¡Perfecto! En meses 9–12 da 49,896/mes (< 55,000), por eso NO aplica el fee por picos.", "Revisa 42k×1.10×1.08 = 49,896/mes y no sumes el fee de 600 porque no supera 55,000.");
+    });
+
+    document.getElementById("btn-check-ef1-p2")?.addEventListener("click", () => {
+      const ok = checkMap(
+        {
+          "ef1-p2-co1": 33600, "ef1-p2-co2": 33600, "ef1-p2-co3": 38400, "ef1-p2-co4": 38400, "ef1-p2-co5": 38400,
+          "ef1-p2-b1": 25700, "ef1-p2-b2": 29700, "ef1-p2-b3": 33700, "ef1-p2-b4": 36700, "ef1-p2-b5": 40700,
+          "ef1-p2-fc1": -7900, "ef1-p2-fc2": -3900, "ef1-p2-fc3": -4700, "ef1-p2-fc4": -1700, "ef1-p2-fc5": 2300,
+          "ef1-p2-vp1": -7117.12, "ef1-p2-vp2": -3165.33, "ef1-p2-vp3": -3436.6, "ef1-p2-vp4": -1119.84, "ef1-p2-vp5": 1364.94,
+          "ef1-p2-tco": 224400, "ef1-p2-ben": 166500, "ef1-p2-roi": -25.8, "ef1-p2-van": -55473.95, "ef1-p2-vans": -73508.21
+        },
+        {
+          "ef1-p2-vp1": 15, "ef1-p2-vp2": 15, "ef1-p2-vp3": 15, "ef1-p2-vp4": 15, "ef1-p2-vp5": 15,
+          "ef1-p2-roi": 0.2, "ef1-p2-van": 35, "ef1-p2-vans": 45
+        }
+      );
+      setFeedback("fb-ef1-p2", ok, "¡Exacto! Proyecto no viable (VAN −55,473.95 y −73,508.21 con −15%).", "Multiplica 2,800×12 (años 1–2) y 3,200×12 (años 3–5); FCₜ = Beneficio − Costo Op.");
+    });
+
+    document.getElementById("btn-check-ef1-p3")?.addEventListener("click", () => {
+      const ok = checkMap(
+        {
+          "ef1-p3-fc1": 6000, "ef1-p3-fc2": 11000, "ef1-p3-fc3": 15500, "ef1-p3-fc4": 17000, "ef1-p3-fc5": 22000,
+          "ef1-p3-cum1": 6000, "ef1-p3-cum2": 17000, "ef1-p3-cum3": 32500, "ef1-p3-cum4": 49500, "ef1-p3-cum5": 71500,
+          "ef1-p3-vp1": 5454.55, "ef1-p3-vp2": 9090.91, "ef1-p3-vp3": 11645.38, "ef1-p3-vp4": 11611.23, "ef1-p3-vp5": 13660.27,
+          "ef1-p3-tco": 74000, "ef1-p3-ben": 90500, "ef1-p3-pri": 4.25, "ef1-p3-roi": 22.3, "ef1-p3-van": -3537.67
+        },
+        {
+          "ef1-p3-vp1": 15, "ef1-p3-vp2": 15, "ef1-p3-vp3": 15, "ef1-p3-vp4": 15, "ef1-p3-vp5": 15,
+          "ef1-p3-pri": 0.05, "ef1-p3-roi": 0.2, "ef1-p3-van": 30
+        }
+      );
+      setFeedback("fb-ef1-p3", ok, "¡Perfecto! Caso real de ROI +22.30% pero VAN −3,537.67.", "Resta 3,000 (años 1–3) y 5,000 (años 4–5) antes de PRI y VAN.");
+    });
   };
 })();

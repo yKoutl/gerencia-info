@@ -1182,5 +1182,189 @@ window.CASOS_OTROS = [
       "La tendencia fuertemente creciente de los flujos (12k → 27k) es típica de proyectos de IA: el mayor retorno se captura entre los años 3 y 5.",
       "Con TIR de 23.06% frente a una tasa de 9%, el proyecto soporta incrementos significativos en el costo de financiamiento sin perder viabilidad."
     ]
+  },
+
+  // =========================================================================
+  // EXAMEN FINAL 2026-I (REAL - Prof. Miguel Velarde Vílchez)
+  // =========================================================================
+  {
+    id: "ef-2026-1-nexaretail",
+    group: "Examen Final 2026-I (Real)",
+    sourceFile: "gerencia examenes/gerencia-examen-parte1.jpeg",
+    numberLabel: "Examen Final P1",
+    title: "NexaRetail — Costos Fijos, Variables, Semivariables, Escalamiento y Margen (7 pts)",
+    indicators: ["Costos", "Escalamiento", "Margen"],
+    verdict: "Opción B (Cloud-Native) — Margen 79.00%",
+    verdictType: "positive",
+    enunciado: "La empresa NexaRetail planea integrar su ecosistema omnicanal (web, app, POS y marketplaces) mediante una plataforma tecnológica.\n\nOpción A (SaaS Omnicanal Inteligente):\n• Suscripción base anual: USD 7,800\n• Implementación inicial: USD 2,200\n• Costo por transacción: USD 0.11\n• Volumen inicial: 42,000 transacciones mensuales\n• Crecimiento del volumen: +10% desde el mes 5 y +8% adicional desde el mes 9\n• Módulo de analítica avanzada: USD 1,200 anual\n• Fee adicional por picos (>55,000 trans/mes): USD 600 mensual (aplica desde mes 9)\n\nOpción B (Plataforma Propia Cloud-Native):\n• Infraestructura cloud base anual: USD 3,600\n• Desarrollo inicial: USD 11,500\n• Soporte y mantenimiento mensual: USD 520\n• Costo variable: USD 0.06 por transacción\n• Mismo volumen y crecimiento\n• Auto-scaling: USD 300 mensual desde mes 9\n\nUtilidad promedio: USD 0.48 por transacción.\n\nPreguntas:\n1.1 Determine costos fijos, variables y semivariables anuales considerando crecimiento escalonado.\n1.2 Calcule el costo total anual de cada alternativa.\n1.3 Calcule ingreso anual total y margen operativo (%) de cada alternativa.",
+    dataTables: [
+      {
+        title: "Escalamiento Mensual del Volumen de Transacciones",
+        headers: ["Tramo", "Meses", "Volumen / mes", "Subtotal tramo"],
+        rows: [
+          ["Meses 1–4", "4", "42,000", "168,000"],
+          ["Meses 5–8 (+10%)", "4", "42,000 × 1.10 = 46,200", "184,800"],
+          ["Meses 9–12 (+8% adicional)", "4", "46,200 × 1.08 = 49,896", "199,584"],
+          ["TOTAL ANUAL", "12", "Máximo: 49,896 (< 55,000)", "552,384 transacciones"]
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: "1.1 Costos Fijos, Variables y Semivariables Anuales",
+        formula: "CF = Suma gastos fijos anuales  |  Semivariable = escalonado por tramo  |  CV = Costo unit. × Volumen anual",
+        calculation: "Verificación de trampa (>55,000 trans/mes): en meses 9–12 el volumen es 49,896 trans/mes (< 55,000), por lo tanto NO aplica el fee por picos de USD 600/mes en Opción A.\n\nOpción A (SaaS):\n• Costos Fijos = 7,800 + 2,200 + 1,200 = USD 11,200\n• Costos Semivariables = USD 0 (no supera 55,000 trans/mes)\n• Costos Variables = 552,384 × USD 0.11 = USD 60,762.24\n\nOpción B (Cloud-Native):\n• Costos Fijos = 3,600 + 11,500 + (520 × 12) = 15,100 + 6,240 = USD 21,340\n• Costos Semivariables (auto-scaling meses 9–12) = 300 × 4 = USD 1,200\n• Costos Variables = 552,384 × USD 0.06 = USD 33,143.04",
+        result: "Opción A: CF 11,200 | Semi 0 | CV 60,762.24  —  Opción B: CF 21,340 | Semi 1,200 | CV 33,143.04",
+        meaning: "El auto-scaling desde el mes 9 es un costo semivariable (escalonado), mientras que el fee por picos de SaaS es una trampa condicional que no se activa."
+      },
+      {
+        title: "1.2 Costo Total Anual de Cada Alternativa",
+        formula: "Costo Total = Costos Fijos + Costos Semivariables + Costos Variables",
+        calculation: "• Opción A: 11,200 + 0 + 60,762.24 = USD 71,962.24\n• Opción B: 21,340 + 1,200 + 33,143.04 = USD 55,683.04\n• Ahorro eligiendo Opción B = 71,962.24 − 55,683.04 = USD 16,279.20",
+        result: "Opción A: USD 71,962.24  |  Opción B: USD 55,683.04",
+        meaning: "Con 552 mil transacciones anuales, el menor costo variable por transacción de la plataforma propia (0.06 vs 0.11) compensa ampliamente su mayor desarrollo inicial."
+      },
+      {
+        title: "1.3 Ingreso Anual Total y Margen Operativo (%)",
+        formula: "Ingreso = Volumen × 0.48  |  Margen Operativo (%) = [(Ingreso − Costo Total) ÷ Ingreso] × 100",
+        calculation: "• Ingreso Anual = 552,384 × USD 0.48 = USD 265,144.32\n• Margen Opción A = [(265,144.32 − 71,962.24) ÷ 265,144.32] × 100 = 193,182.08 ÷ 265,144.32 × 100 = 72.86%\n• Margen Opción B = [(265,144.32 − 55,683.04) ÷ 265,144.32] × 100 = 209,461.28 ÷ 265,144.32 × 100 = 79.00%",
+        result: "Ingreso: USD 265,144.32 | Margen A: 72.86% | Margen B: 79.00%",
+        meaning: "La Opción B retiene 79.00% de los ingresos después de cubrir sus costos totales (6.14 puntos porcentuales más que SaaS)."
+      }
+    ],
+    meaningGlobal:
+      "1. Decisión financiera: Se recomienda la Opción B (Plataforma Propia Cloud-Native), ya que su costo total anual es de USD 55,683.04 frente a USD 71,962.24 de la Opción A (SaaS), generando un ahorro directo de USD 16,279.20 en el primer año.\n\n" +
+      "2. Rentabilidad operativa: Con ingresos anuales de USD 265,144.32 (552,384 transacciones × USD 0.48), la Opción B alcanza un margen operativo de 79.00% frente a 72.86% de la Opción A (+6.14 puntos porcentuales adicionales de margen retenido).\n\n" +
+      "3. Lectura estratégica y proyección a futuro: Aunque la Opción B exige un mayor desembolso inicial (USD 11,500 de desarrollo frente a USD 2,200 de implementación en SaaS), su menor costo variable por transacción (USD 0.06 vs USD 0.11) compensa ampliamente desde el primer año por el alto volumen procesado. Además, a partir del Año 2 ya no se repite la inversión de desarrollo inicial, por lo que la ventaja de la Opción B crecerá aún más. Se recomienda acompañar la implementación con monitoreo FinOps para controlar el costo de auto-scaling y controles de seguridad en microservicios.",
+    importantParts: [
+      "Siempre verifica si se cumple la condición de los fees por picos (>55,000): aquí 49,896 < 55,000, así que NO se cobra.",
+      "El soporte mensual (USD 520) siempre se multiplica por 12; el auto-scaling desde mes 9 se multiplica por 4 (meses 9, 10, 11 y 12).",
+      "Si se usara crecimiento aditivo (10%+8%=18% sobre 42,000 = 49,560/mes → 551,040/año), sigue sin superar 55,000 y también gana la Opción B."
+    ]
+  },
+  {
+    id: "ef-2026-1-analitica-cloud",
+    group: "Examen Final 2026-I (Real)",
+    sourceFile: "gerencia examenes/gerencia-examen-parte2.jpeg",
+    numberLabel: "Examen Final P2",
+    title: "Migración a Plataforma Analítica Cloud (8 pts) — Proyecto No Viable + Trampa 15%",
+    indicators: ["TCO", "ROI", "VAN", "Sensibilidad"],
+    verdict: "NO VIABLE — Rechazar (VAN −USD 55,473.95)",
+    verdictType: "warning",
+    enunciado: "Una empresa industrial evalúa migrar su plataforma analítica hacia una arquitectura cloud con automatización e IA predictiva. Horizonte: 5 años.\n\nDatos:\n• Inversión inicial: USD 42,000\n• Costo operativo mensual (años 1–2): USD 2,800\n• Costo operativo mensual (años 3–5): USD 3,200\n• Ahorro anual en infraestructura y licencias: USD 9,500\n• Ahorro anual en personal TI: USD 6,200\n• Beneficio por analítica avanzada: Año 1: 10,000 | Año 2: 14,000 | Año 3: 18,000 | Año 4: 21,000 | Año 5: 25,000\n• Tasa de descuento: 11%\n\nPreguntas:\n2.1 Calcule el TCO total a 5 años.\n2.2 Calcule el ROI total.\n2.3 Calcule el VAN del proyecto.\n2.4 Si los beneficios se reducen en 15%, ¿el VAN sigue siendo positivo? Justifique.",
+    dataTables: [
+      {
+        title: "Resumen Anual de Costos, Beneficios y Flujos Netos (USD)",
+        headers: ["Año", "Costo Op. Anual", "Ahorros Fijos", "Analítica", "Beneficio Total", "Flujo Neto (FCₜ)", "VP (11%)"],
+        rows: [
+          ["0", "—", "—", "—", "—", "-42,000", "-42,000.00"],
+          ["1", "33,600 (2,800×12)", "15,700", "10,000", "25,700", "-7,900", "-7,117.12"],
+          ["2", "33,600 (2,800×12)", "15,700", "14,000", "29,700", "-3,900", "-3,165.33"],
+          ["3", "38,400 (3,200×12)", "15,700", "18,000", "33,700", "-4,700", "-3,436.60"],
+          ["4", "38,400 (3,200×12)", "15,700", "21,000", "36,700", "-1,700", "-1,119.84"],
+          ["5", "38,400 (3,200×12)", "15,700", "25,000", "40,700", "+2,300", "+1,364.94"]
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: "2.1 TCO Total a 5 años",
+        formula: "TCO = I₀ + (2 años × CO₁₋₂) + (3 años × CO₃₋₅)",
+        calculation: "• Costo años 1–2 = 2,800 × 12 = USD 33,600/año → 2 × 33,600 = USD 67,200\n• Costo años 3–5 = 3,200 × 12 = USD 38,400/año → 3 × 38,400 = USD 115,200\n• TCO = 42,000 + 67,200 + 115,200 = USD 224,400",
+        result: "TCO = USD 224,400",
+        meaning: "El costo operativo mensual creciente representa la mayor parte del gasto total del ciclo de vida."
+      },
+      {
+        title: "2.2 ROI Total del Proyecto",
+        formula: "ROI = [(Beneficios Totales − TCO) ÷ TCO] × 100",
+        calculation: "• Beneficio fijo anual = 9,500 + 6,200 = USD 15,700/año × 5 = USD 78,500\n• Beneficios por analítica = 10,000 + 14,000 + 18,000 + 21,000 + 25,000 = USD 88,000\n• Beneficios Totales = 78,500 + 88,000 = USD 166,500\n• ROI = [(166,500 − 224,400) ÷ 224,400] × 100 = (−57,900 ÷ 224,400) × 100 = −25.80%",
+        result: "ROI = −25.80%",
+        meaning: "Los beneficios totales no llegan ni a cubrir los costos totales; por cada dólar invertido en TCO, se pierden USD 0.26."
+      },
+      {
+        title: "2.3 VAN al 11%",
+        formula: "VAN = −I₀ + Σ [FCₜ / (1.11)ᵗ]",
+        calculation: "• Σ VP = −7,117.12 − 3,165.33 − 3,436.60 − 1,119.84 + 1,364.94 = −USD 13,473.95\n• VAN = −42,000 + (−13,473.95) = −USD 55,473.95",
+        result: "VAN = −USD 55,473.95",
+        meaning: "Destruye valor económico en todos los años salvo un ligero flujo positivo en el Año 5."
+      },
+      {
+        title: "2.4 Sensibilidad (−15% en beneficios)",
+        formula: "Beneficio nuevoₜ = Beneficioₜ × 0.85  |  FC nuevoₜ = Beneficio nuevoₜ − COₜ",
+        calculation: "• Nuevos beneficios (× 0.85): [21,845; 25,245; 28,645; 31,195; 34,595]\n• Nuevos flujos netos: [−11,755; −8,355; −9,755; −7,205; −3,805]\n• Σ VP nuevo = −31,508.21 → VAN nuevo = −42,000 − 31,508.21 = −USD 73,508.21",
+        result: "NO, ya era negativo (−55,473.95) y empeora a −USD 73,508.21",
+        meaning: "Trampa clásica de redacción: el enunciado dice '¿sigue siendo positivo?' para ver si el alumno realmente calculó el escenario base."
+      }
+    ],
+    meaningGlobal:
+      "1. Decisión financiera: El proyecto es NO VIABLE y debe RECHAZARSE en sus condiciones actuales, ya que presenta un ROI acumulado negativo de −25.80% y un VAN altamente negativo de −USD 55,473.95 al 11% anual.\n\n" +
+      "2. Diagnóstico del problema: Los costos operativos mensuales en Cloud (USD 33,600/año en años 1–2 y USD 38,400/año en años 3–5, sumando USD 182,400 operativos + USD 42,000 iniciales = TCO de USD 224,400) superan ampliamente los beneficios totales de USD 166,500. Esto provoca flujos netos negativos durante los primeros 4 años (−7,900; −3,900; −4,700 y −1,700) y apenas +USD 2,300 en el Año 5.\n\n" +
+      "3. Análisis de sensibilidad y recomendación: Ante una reducción del 15% en beneficios (escenario de riesgo de adopción o caída de mercado), el VAN empeora a −USD 73,508.21 (por lo tanto, NO era positivo antes ni lo es después). Para que el proyecto pudiera evaluarse en el futuro, sería necesario renegociar el costo mensual del proveedor Cloud, ampliar el alcance de beneficios medibles o ejecutar primero un piloto acotado de menor inversión.",
+    importantParts: [
+      "Nunca asumas que un caso de examen siempre sale viable; aquí los flujos netos de los años 1 al 4 son negativos.",
+      "Presta atención a costos mensuales que cambian de tramo (años 1–2 vs años 3–5) y multiplícalos por 12."
+    ]
+  },
+  {
+    id: "ef-2026-1-ia-logistica",
+    group: "Examen Final 2026-I (Real)",
+    sourceFile: "gerencia examenes/gerencia-examen-parte2.jpeg",
+    numberLabel: "Examen Final P3",
+    title: "IA Adaptativa Logística (5 pts) — Trampa Costos Adicionales y ROI+ / VAN−",
+    indicators: ["ROI", "PRI", "VAN"],
+    verdict: "ROI +22.30% pero VAN −USD 3,537.67 (Rechazar o replantear)",
+    verdictType: "warning",
+    enunciado: "Una empresa de distribución implementa una solución de optimización logística basada en IA.\n\nDatos:\n• Inversión inicial: USD 55,000\n• Horizonte: 5 años\n• Tasa de descuento: 10%\n• Beneficios netos proyectados: Año 1: 9,000 | Año 2: 14,000 | Año 3: 18,500 | Año 4: 22,000 | Año 5: 27,000\n• Costos adicionales de operación: USD 3,000 anuales (años 1–3) y USD 5,000 anuales (años 4–5)\n\nPreguntas:\n3.1 Calcule el PRI considerando flujos netos.\n3.2 Calcule el ROI total del proyecto.\n3.3 Calcule el VAN del proyecto.\n3.4 Determine desde una perspectiva estratégica si debe continuar invirtiendo.",
+    dataTables: [
+      {
+        title: "Flujos Netos Reales Descontando Costos Adicionales",
+        headers: ["Año", "Beneficio", "Costo Adicional", "Flujo Neto Real (FCₜ)", "Acumulado", "VP (10%)"],
+        rows: [
+          ["1", "9,000", "3,000", "6,000", "6,000", "5,454.55"],
+          ["2", "14,000", "3,000", "11,000", "17,000", "9,090.91"],
+          ["3", "18,500", "3,000", "15,500", "32,500", "11,645.38"],
+          ["4", "22,000", "5,000", "17,000", "49,500", "11,611.23"],
+          ["5", "27,000", "5,000", "22,000", "71,500", "13,660.27"]
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: "3.1 PRI Simple (sobre flujos netos reales)",
+        formula: "PRI = Año anterior + (I₀ − Acum. anterior) ÷ FC año recuperación",
+        calculation: "• Restamos los costos adicionales: FC = [6,000; 11,000; 15,500; 17,000; 22,000]\n• Al Año 4 acumulamos USD 49,500 (faltan 55,000 − 49,500 = USD 5,500)\n• PRI = 4 + (5,500 ÷ 22,000) = 4 + 0.25 = 4.25 años",
+        result: "PRI = 4.25 años",
+        meaning: "Recupera la inversión recién en el último año del horizonte (4 años y 3 meses)."
+      },
+      {
+        title: "3.2 ROI Total del Proyecto",
+        formula: "TCO = I₀ + Σ Costos adicionales  |  ROI = [(Beneficios − TCO) ÷ TCO] × 100",
+        calculation: "• TCO = 55,000 + (3 × 3,000) + (2 × 5,000) = 55,000 + 9,000 + 10,000 = USD 74,000\n• Beneficios totales = 9,000 + 14,000 + 18,500 + 22,000 + 27,000 = USD 90,500\n• ROI = [(90,500 − 74,000) ÷ 74,000] × 100 = (16,500 ÷ 74,000) × 100 = +22.30%",
+        result: "ROI = +22.30%",
+        meaning: "En términos nominales sin descontar el tiempo, el proyecto muestra una ganancia de 22.30%."
+      },
+      {
+        title: "3.3 VAN al 10%",
+        formula: "VAN = −I₀ + Σ [FCₜ ÷ (1.10)ᵗ]",
+        calculation: "• Σ VP = 5,454.55 + 9,090.91 + 11,645.38 + 11,611.23 + 13,660.27 = USD 51,462.33\n• VAN = 51,462.33 − 55,000 = −USD 3,537.67",
+        result: "VAN = −USD 3,537.67",
+        meaning: "¡Caso real de ROI positivo (+22.30%) y VAN negativo (−USD 3,537.67)! Los flujos grandes llegan demasiado tarde (Años 4 y 5) y no superan el 10% anual exigido."
+      },
+      {
+        title: "3.4 Decisión Estratégica",
+        formula: "Análisis Financiero (VAN < 0) + Visión Estratégica (competitividad, eficiencia y escalabilidad)",
+        calculation: "Financieramente a 5 años destruye un poco de valor (−USD 3,537.67) y tarda 4.25 años en recuperarse. Sin embargo, si los costos operativos se estabilizan o el horizonte operativo real es de 6+ años, la IA logística habilita escalabilidad y ventaja competitiva.",
+        result: "No aprobar en versión actual; ejecutar por fases (MVP/piloto) o renegociar inversión inicial",
+        meaning: "La recomendación gerencial equilibra la disciplina financiera (VAN) con la estrategia de negocio."
+      }
+    ],
+    meaningGlobal:
+      "1. Decisión financiera (conflicto ROI vs VAN): Aunque el proyecto muestra un ROI nominal positivo de +22.30% (TCO USD 74,000 vs Beneficios USD 90,500) y recupera la inversión en 4.25 años (dentro del horizonte de 5 años, aunque lento), al descontar los flujos al 10% anual obtiene un VAN negativo de −USD 3,537.67. Esto significa que el proyecto rinde menos que el 10% mínimo exigido por la empresa y destruye valor económico en el horizonte de 5 años.\n\n" +
+      "2. Por qué ocurre esto: Es el caso clásico donde el ROI positivo engaña porque no considera el valor del dinero en el tiempo. Al restar los costos adicionales de operación (USD 3,000/año en años 1–3 y USD 5,000/año en años 4–5), los flujos netos reales de los primeros años son pequeños (USD 6,000 y USD 11,000) y los flujos fuertes llegan recién en los años 4 y 5, cuando el factor de descuento (1.10)^t castiga más su valor presente.\n\n" +
+      "3. Decisión estratégica (3.4): Financieramente NO debe aprobarse en su versión actual. Sin embargo, desde una perspectiva estratégica (competitividad, eficiencia de rutas y escalabilidad), la empresa solo debería continuar si: (a) negocia una implementación por fases (MVP/piloto) para reducir la inversión inicial de USD 55,000; (b) controla los costos adicionales operativos de los años 4–5; o (c) evalúa el proyecto en un horizonte mayor (6–7 años) validando antes la captura real de beneficios.",
+    importantParts: [
+      "Trampa clave: aunque diga 'Beneficios netos proyectados', si debajo aparecen 'Costos adicionales de operación', DEBES restarlos.",
+      "Es el ejemplo real perfecto de 'ROI positivo con VAN negativo' porque los flujos altos están al final (años 4 y 5)."
+    ]
   }
 ];

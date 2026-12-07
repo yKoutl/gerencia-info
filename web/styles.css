@@ -706,13 +706,13 @@ tr:hover td { background: rgba(37, 99, 235, 0.04); }
 }
 .calc-inp { min-width: 90px; }
 .inp-ok {
-  border-color: var(--ok-border) !important;
+  border: 2px solid var(--ok-border) !important;
   background: var(--ok-bg) !important;
   color: var(--ok-text) !important;
   font-weight: 700;
 }
 .inp-err {
-  border-color: var(--warn-border) !important;
+  border: 2px solid var(--warn-border) !important;
   background: var(--warn-bg) !important;
   color: var(--warn-text) !important;
   font-weight: 700;

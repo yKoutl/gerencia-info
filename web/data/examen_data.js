@@ -203,5 +203,27 @@ window.EXAMEN_DATA = {
         }
       ]
     }
+  ],
+  examClues: [
+    {
+      title: "Indicio 1: Crecimiento en 2 tramos + Fee condicional por picos",
+      clue: "Ej. '+10% desde mes 5, +8% adicional desde mes 9' y 'Fee > 55,000 trans/mes desde mes 9'.",
+      action: "Calcula primero el volumen mensual exacto de los meses 9–12 antes de sumar el fee. Si no supera el umbral (ej. 49,896 < 55,000), ese fee es USD 0 (¡es una trampa!)."
+    },
+    {
+      title: "Indicio 2: Costos semivariables y costos mensuales que cambian por año",
+      clue: "Ej. 'Auto-scaling USD 300/mes desde mes 9' o 'Costo mensual USD 2,800 (años 1–2) y USD 3,200 (años 3–5)'.",
+      action: "Multiplica mensual × 12 para años completos, pero si dice 'desde mes 9' multiplica solo por 4 meses (9, 10, 11 y 12)."
+    },
+    {
+      title: "Indicio 3: 'Beneficios netos proyectados' + 'Costos adicionales de operación'",
+      clue: "Como en el Problema 3 del Examen Final 2026-I: arriba dice beneficios netos, abajo da costos adicionales.",
+      action: "NO los uses directo: resta esos costos adicionales año por año para hallar el flujo neto real y súmalos al TCO."
+    },
+    {
+      title: "Indicio 4: Proyectos que NO son viables o dan ROI+ con VAN−",
+      clue: "Pregunta tipo: 'Si bajan 15%, ¿el VAN sigue siendo positivo?' (cuando ya era negativo en base).",
+      action: "Nunca asumas que todo sale positivo. Si da VAN < 0, dilo claro ('no era positivo y empeora'), y en la pregunta estratégica final propón piloto/MVP o renegociar I₀."
+    }
   ]
 };
