@@ -19,6 +19,7 @@
 
       <nav class="main-nav" aria-label="Navegación principal">
         <button class="nav-btn active" data-view="inicio">Inicio &amp; Fórmulas</button>
+        <button class="nav-btn" data-view="teoria">📚 Teoría &amp; Recordar</button>
         <button class="nav-btn" data-view="final2026">🎓 Examen Final 2026-II</button>
         <button class="nav-btn" data-view="practica">✍️ Práctica Guiada</button>
         <button class="nav-btn" data-view="examen">🎯 Examen en Cámara</button>
@@ -29,7 +30,9 @@
       </nav>
 
       <div class="topbar-actions">
-        <button class="btn secondary" id="theory-toggle" title="Abrir/ocultar guía teórica rápida" style="padding:0.42rem 0.75rem; font-size:0.84rem;">📖 Teoría</button>
+        <button class="btn secondary" id="patron-toggle" title="Abrir Patrón del Profesor (4 tipos de casos)" style="padding:0.42rem 0.65rem; font-size:0.82rem;">🎯 Patrón</button>
+        <button class="btn secondary" id="remember-toggle" title="Abrir datitos clave para recordar en examen" style="padding:0.42rem 0.65rem; font-size:0.82rem;">📌 Recordar</button>
+        <button class="btn secondary" id="theory-toggle" title="Abrir/ocultar guía teórica y fórmulas" style="padding:0.42rem 0.65rem; font-size:0.82rem;">📖 Teoría</button>
         <div class="search-box">
           <input type="search" id="global-search" placeholder="Buscar slide, fórmula, caso..." autocomplete="off" />
           <div class="search-results hidden" id="search-results"></div>
@@ -205,18 +208,195 @@
           <h2>Casos Prácticos Resueltos Paso a Paso (Sin Resumir)</h2>
           <p class="muted">Todos los casos de las carpetas resueltos al 100%, con fórmulas, tablas año por año, verificación en Python, interpretación y partes clave.</p>
         </div>
-        <div class="filter-bar compact" id="casos-indicator-filters"></div>
+        <div class="controls-row">
+          <button class="btn primary" id="toggle-casos-guide">🧠 Guía: Interpretaciones, Trampas y Cómo Iniciar tu Respuesta</button>
+        </div>
+      </div>
+      <div class="filter-bar compact" id="casos-indicator-filters" style="margin-bottom:0.9rem"></div>
+
+      <!-- Panel desplegable: Matriz de Interpretaciones, Escenarios Trampa y Plantillas de Respuesta -->
+      <div id="casos-guide-panel" class="case-card" style="display:none; margin-bottom:1.15rem">
+        <div class="card-top">
+          <div>
+            <span class="slide-badge">Guía de Examen · Redacción y Trampas</span>
+            <h3 class="slide-title">Cómo Interpretar Resultados, Evitar Trampas e Iniciar tus Respuestas</h3>
+          </div>
+          <button class="btn secondary" id="close-casos-guide" style="padding:0.35rem 0.7rem; font-size:0.82rem">✕ Cerrar guía</button>
+        </div>
+
+        <div class="case-section-title" style="margin-top:0.6rem">1️⃣ Matriz de Interpretaciones y Escenarios Trampa (¿Qué decidir según los signos?)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Escenario / Combinación</th>
+                <th>Decisión correcta</th>
+                <th>Por qué ocurre y qué debes explicar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>VAN &gt; 0 · TIR &gt; k · ROI &gt; 0 · PRI ≤ límite</strong></td>
+                <td><strong>APROBAR</strong></td>
+                <td>Todos los indicadores coinciden: el proyecto recupera la inversión dentro del plazo exigido, cubre la tasa mínima <em>k</em> y crea riqueza real hoy.</td>
+              </tr>
+              <tr>
+                <td><strong>⚠️ TRAMPA 1: ROI &gt; 0% pero VAN &lt; 0</strong><br><span class="muted">(Ej. Examen Final P3: ROI +22.30%, VAN −3,537.67)</span></td>
+                <td><strong>RECHAZAR o REFORMULAR</strong></td>
+                <td>Ocurre cuando <strong>0% &lt; TIR &lt; k</strong> (ej. TIR 7.86% &lt; 10%). El ROI suma dinero nominal sin descontar el tiempo; al descontar con <em>k</em>, los flujos llegan muy tarde y el proyecto rinde menos de lo exigido (destruye valor).</td>
+              </tr>
+              <tr>
+                <td><strong>⚠️ TRAMPA 2: VAN &gt; 0 pero PRI &gt; límite política</strong><br><span class="muted">(Ej. sensibilidad −15% en Práctica 1 y 3)</span></td>
+                <td><strong>NO APROBAR TAL CUAL (Hacer por fases / MVP)</strong></td>
+                <td>Crea valor económico, pero incumple la política de liquidez de la empresa. Propón <strong>implementar por fases (MVP)</strong>, reducir inversión inicial (SaaS) o validar adopción temprana.</td>
+              </tr>
+              <tr>
+                <td><strong>⚠️ TRAMPA 3: PRI corto pero VAN &lt; 0</strong></td>
+                <td><strong>RECHAZAR</strong></td>
+                <td>El PRI solo mide velocidad nominal de recuperación (liquidez); <strong>un PRI corto jamás salva un VAN negativo</strong> porque el proyecto destruye riqueza frente a <em>k</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>⚠️ TRAMPA 4: Menor TCO bruto vs Mejor ROI / TCO neto</strong><br><span class="muted">(Ej. Casos 3, 5 y 7: On-Premise vs Cloud)</span></td>
+                <td><strong>ELEGIR MEJOR TCO NETO Y ROI</strong></td>
+                <td>El menor TCO bruto <strong>solo manda cuando ambas opciones entregan el mismo beneficio</strong>. Si los beneficios son distintos, decide por <strong>TCO neto más negativo</strong> (beneficios superan costos) y mayor ROI.</td>
+              </tr>
+              <tr>
+                <td><strong>⚠️ TRAMPA 5: VAN = 0 (TIR = k)</strong></td>
+                <td><strong>INDIFERENTE (decidir por estrategia)</strong></td>
+                <td>El proyecto apenas recupera <em>I₀</em> y paga exactamente la tasa mínima <em>k</em> sin riqueza adicional. Solo se aprueba si aporta ventaja estratégica crítica o cumplimiento normativo.</td>
+              </tr>
+              <tr>
+                <td><strong>⚠️ TRAMPA 6: VAN &lt; 0 y ROI &lt; 0, y preguntan "¿sigue siendo positivo si cae 15%?"</strong><br><span class="muted">(Ej. Examen Final P2)</span></td>
+                <td><strong>RECHAZAR (No caer en la redacción)</strong></td>
+                <td>Trampa de redacción del profesor: responde directo <em>"No, el VAN ya era negativo en el escenario base y con −15% empeora aún más"</em>. Nunca asumas que un caso siempre sale viable.</td>
+              </tr>
+              <tr>
+                <td><strong>⚠️ TRAMPA 7: VAN &gt; 0, pero riesgo grave de seguridad, privacidad o vendor lock-in</strong></td>
+                <td><strong>CONDICIONAR APROBACIÓN</strong></td>
+                <td>Ningún VAN positivo justifica aprobar a ciegas si una brecha regulatoria o dependencia del proveedor puede destruir el valor. Condiciona a SLA, cifrado, cláusulas de salida e incluir sus costos en el flujo.</td>
+              </tr>
+              <tr>
+                <td><strong>⚠️ TRAMPA 8: ROI negativo solo en el Año 1</strong><br><span class="muted">(Ej. Casos ROI TI — Inventarios)</span></td>
+                <td><strong>NO RECHAZAR SOLO POR AÑO 1</strong></td>
+                <td>La inversión inicial ocurre una sola vez; en proyectos estructurales (ERP, inventarios) un ROI negativo en Año 1 significa recuperación incompleta y debe evaluarse en 3–5 años.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="case-section-title">2️⃣ Plantillas: Cómo Iniciar tu Respuesta (Escrita o en Cámara)</div>
+        <div class="exam-grid">
+          <div class="step-box" style="margin:0">
+            <h4 class="step-title">✅ Si el proyecto SÍ conviene (Aprobar)</h4>
+            <div class="step-calc" style="white-space:pre-wrap">“Se recomienda APROBAR el proyecto porque es financieramente viable y cumple todos los criterios de decisión: genera un VAN positivo de +[monto] al [k]% (crea riqueza real hoy), alcanza una TIR de [X]% que supera la tasa mínima exigida ([k]%), logra un ROI de [Y]% y recupera la inversión en [Z] años (dentro del límite permitido). Como buena práctica de Gerencia Informática, conviene acompañarlo con control FinOps, gestión del cambio y controles de ciberseguridad.”</div>
+          </div>
+
+          <div class="step-box" style="margin:0">
+            <h4 class="step-title">❌ Si el proyecto NO conviene (VAN &lt; 0 y ROI &lt; 0)</h4>
+            <div class="step-calc" style="white-space:pre-wrap">“El proyecto NO es financieramente viable y debe RECHAZARSE en sus condiciones actuales, debido a que presenta un VAN negativo de −[monto] al [k]% y un ROI acumulado de −[Y]%, lo que demuestra que los beneficios no logran cubrir el TCO total ([monto]) ni el costo de oportunidad del capital. Solo podría reconsiderarse si se renegocian los costos operativos o se replantea mediante un piloto acotado.”</div>
+          </div>
+
+          <div class="step-box" style="margin:0">
+            <h4 class="step-title">⚠️ Si hay conflicto (ROI+ pero VAN−, o VAN+ pero PRI alto)</h4>
+            <div class="step-calc" style="white-space:pre-wrap">“Aunque el proyecto muestra un [ROI positivo de X% / VAN positivo de +monto], NO debe aprobarse en su versión actual porque [al descontar los flujos al k% el VAN resulta negativo (−monto) ya que la TIR de X% es menor que k / supera el PRI máximo permitido de X años]. Por ello, se recomienda reformular el alcance por fases (MVP/piloto), reducir la inversión inicial o controlar los costos operativos antes de escalar.”</div>
+          </div>
+
+          <div class="step-box" style="margin:0">
+            <h4 class="step-title">⚖️ Si comparas Alternativa A vs B (TCO/ROI o SaaS vs Propia)</h4>
+            <div class="step-calc" style="white-space:pre-wrap">“Se recomienda seleccionar la Alternativa [B] frente a la Alternativa [A]. Aunque la Alternativa [A] presenta un [menor TCO bruto / menor desembolso inicial], elegir solo por ese dato sería un error porque no captura el impacto completo de [beneficios / volumen transaccional]: la Alternativa [B] logra un [TCO neto de −monto y ROI de X% / ahorro anual de monto y margen operativo de Y%], ofreciendo además mayor escalabilidad.”</div>
+          </div>
+
+          <div class="step-box" style="margin:0">
+            <h4 class="step-title">📉 Si te preguntan por Sensibilidad (−15% / +20%)</h4>
+            <div class="step-calc" style="white-space:pre-wrap">“Ante el escenario pesimista de [−15% en beneficios / +20% en inversión], el VAN [se mantiene positivo en +monto / pasa a negativo en −monto] y el PRI [sube a X años]. Esto demuestra que el proyecto [es resistente al riesgo / es vulnerable a caídas de adopción], por lo que se recomienda validar los beneficios con un piloto (PoC) y monitorear indicadores desde el Año 1.”</div>
+          </div>
+
+          <div class="step-box" style="margin:0">
+            <h4 class="step-title">🛡️ Frase de cierre obligatorio (para asegurar puntaje completo)</h4>
+            <div class="step-calc" style="white-space:pre-wrap">“Finalmente, desde la perspectiva de Gerencia Informática, ninguna decisión financiera debe ejecutarse sin controles de gobierno TI: ciberseguridad y privacidad de datos, SLA con cláusulas de salida para evitar vendor lock-in, control presupuestal FinOps en la nube y gestión del cambio para garantizar la adopción.”</div>
+          </div>
+        </div>
+
+        <div class="case-section-title">3️⃣ Preguntas Trampa Típicas y Respuesta Directa</div>
+        <div class="callout important" style="margin-top:0.5rem">
+          <div class="callout-title">⚡ Las 5 preguntas que siempre caen para evaluar criterio (no solo cálculo)</div>
+          <ul style="margin:0.4rem 0 0; padding-left:1.2rem; line-height:1.65">
+            <li><strong>“¿Por qué puede salir ROI positivo y VAN negativo al mismo tiempo?”</strong> → Porque el ROI suma flujos nominales sin descontar el tiempo, mientras el VAN los descuenta a la tasa <em>k</em>. Sucede siempre que <strong>0% &lt; TIR &lt; k</strong> (flujos fuertes al final del horizonte).</li>
+            <li><strong>“¿Basta con que el VAN sea mayor a cero para aprobar?”</strong> → <strong>No.</strong> Es condición necesaria pero no suficiente: también debes verificar liquidez (<strong>PRI ≤ política</strong>), sensibilidad (−15%), viabilidad operativa y riesgos no financieros (seguridad, privacidad, vendor lock-in).</li>
+            <li><strong>“Si los indicadores se contradicen, ¿cuál manda?”</strong> → Orden jerárquico: <strong>1° VAN (&gt; 0) → 2° PRI (≤ política) → 3° TIR (&gt; k) / ROI → 4° TCO → 5° Sensibilidad y Riesgos TI</strong>.</li>
+            <li><strong>“¿Qué hago si los beneficios de IA son ventas estimadas no comprobadas?”</strong> → Separar beneficios <em>duros</em> (ahorros medibles) de <em>blandos</em> (ventas estimadas), aplicar sensibilidad pesimista y exigir un <strong>piloto/PoC de 60–90 días</strong> antes de invertir el total.</li>
+            <li><strong>“¿Cómo trato un costo extraordinario (Año 3) y un valor residual (Año 5)?”</strong> → El extraordinario <strong>suma al TCO y resta</strong> al flujo del Año 3. El valor residual <strong>suma como ingreso positivo</strong> al flujo del Año 5 (y se descuenta en el VAN); <strong>nunca</strong> se resta del Año 0.</li>
+          </ul>
+        </div>
       </div>
 
       <div class="split-layout cases-layout">
         <aside class="sidebar">
           <div class="sidebar-head">
-            <span>Todos los Casos</span>
+            <div class="sidebar-tabs" id="casos-sidebar-tabs">
+              <button class="sidebar-tab-btn active" data-side-tab="casos">📋 Casos</button>
+              <button class="sidebar-tab-btn" data-side-tab="recordar">📌 RECORDAR</button>
+            </div>
             <input type="search" id="caso-filter" placeholder="Filtrar caso o empresa..." />
+            <div class="fam-legend" id="casos-fam-legend" title="Colores = casos parecidos (clic para filtrar)">
+              <button class="fam-chip" data-fam="fam-p1"><span class="fam-dot fam-p1"></span>P1 Costos</button>
+              <button class="fam-chip" data-fam="fam-p2"><span class="fam-dot fam-p2"></span>P2 TCO/VAN</button>
+              <button class="fam-chip" data-fam="fam-p3"><span class="fam-dot fam-p3"></span>P3 PRI/VAN</button>
+              <button class="fam-chip" data-fam="fam-ab"><span class="fam-dot fam-ab"></span>A vs B</button>
+            </div>
           </div>
           <div class="sidebar-list" id="casos-index"></div>
         </aside>
         <div class="content-pane" id="caso-detail"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 4B: TEORÍA BÁSICA, TEMAS Y RECORDAR (ÁREA PRINCIPAL) ==================== -->
+    <section id="view-teoria" class="view">
+      <div class="view-header">
+        <div>
+          <h2>📚 Teoría Completa y 📌 RECORDAR (De Cero al Examen)</h2>
+          <p class="muted">Empieza por la introducción básica para entender toda la lógica del curso, repasa los 3 temas clave (Temas 12, 8 y 9) y domina los 17 datitos fijos y trampas en el área principal.</p>
+        </div>
+        <div class="controls-row">
+          <button class="btn secondary" data-goto="casos">📋 Ir a Casos Resueltos</button>
+          <button class="btn primary" data-goto="final2026">🎓 Ir a Examen Final</button>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <aside class="sidebar">
+          <div class="sidebar-head">
+            <span>Ruta de Estudio Teórico</span>
+          </div>
+          <div class="sidebar-list" id="teoria-nav-list">
+            <button class="side-item fam-p1" data-teoria-jump="teo-intro">
+              <span class="side-num">0</span>
+              <span>Introducción Básica (Entender Todo)</span>
+            </button>
+            <button class="side-item fam-p2" data-teoria-jump="teo-t12">
+              <span class="side-num">T12</span>
+              <span>Gestión Financiera TI (Fórmulas y Conceptos)</span>
+            </button>
+            <button class="side-item fam-ab" data-teoria-jump="teo-t8">
+              <span class="side-num">T8</span>
+              <span>Outsourcing, Contratos, SLA y Salida</span>
+            </button>
+            <button class="side-item fam-p3" data-teoria-jump="teo-t9">
+              <span class="side-num">T9</span>
+              <span>PETI (4 Fases) y Gobierno TI</span>
+            </button>
+            <button class="side-item fam-ab" data-teoria-jump="teo-recordar">
+              <span class="side-num">📌</span>
+              <span>RECORDAR: 17 Datitos Fijos y Trampas</span>
+            </button>
+            <button class="side-item fam-p2" data-teoria-jump="teo-entorno">
+              <span class="side-num">🌍</span>
+              <span>Variables del Entorno y Cómo Redactar</span>
+            </button>
+          </div>
+        </aside>
+        <div class="content-pane" id="teoria-main-content"></div>
       </div>
     </section>
     <!-- ==================== VISTA 8: EXAMEN FINAL 2026-II ==================== -->
@@ -228,6 +408,7 @@
         </div>
         <div class="ppt-tabs" id="final-tabs">
           <button class="chip-btn active" data-final-tab="sim">📝 Simulacro 2026-II (20 pts)</button>
+          <button class="chip-btn" data-final-tab="sim2">🆕 Simulacro B — 3 Nuevos (20 pts)</button>
           <button class="chip-btn" data-final-tab="real">📄 Examen Real 2026-I (Resuelto)</button>
           <button class="chip-btn" data-final-tab="tips">⏱️ Estrategia 105 min y Trampas</button>
         </div>
@@ -507,6 +688,226 @@
 • 3.4 Decisión: Viable al límite (VAN apenas +USD 389.16 y PRI 4.06 años). Ejecutar por fases / piloto para asegurar retorno.</div>
           </div>
         </div>
+      </div>
+
+      <!-- TAB 1B: SIMULACRO B — 3 NUEVOS EJERCICIOS FORMATO EXAMEN FINAL (20 PTS) -->
+      <div id="final-panel-sim2" style="display:none">
+        <div class="meta-banner">
+          <h3>Simulacro B — 3 Ejercicios Nuevos Completos (Formato Examen Final · 20 puntos · 105 min)</h3>
+          <p>Uno de cada tipo exacto del Examen Final del Prof. Miguel Velarde (7 + 8 + 5 pts), con contexto completo, trampas reales (picos activados, sensibilidad que voltea el VAN y ROI+ con VAN−), cálculo paso a paso de la TIR y botón de resolución completa oculta.</p>
+        </div>
+
+        <!-- EJERCICIO NUEVO 1 (P1 · 7 pts) -->
+        <article class="case-card" style="margin-bottom:1.15rem">
+          <div class="case-meta-row">
+            <span class="slide-badge">Ejercicio Nuevo 1 · Tipo P1 (7 puntos)</span>
+            <span class="verdict-pill compare">Costos Fijos, Variables, Semivariables, Escalamiento y Margen</span>
+          </div>
+          <h3 class="case-title">1. COSTOS FIJOS, VARIABLES, ESCALAMIENTO Y RENTABILIDAD (7 puntos) — AndesPay Digital S.A.C.</h3>
+          <p style="margin:0.4rem 0 0.8rem">La empresa fintech <strong>AndesPay Digital S.A.C.</strong> planea modernizar su ecosistema de pagos omnicanal (web, app móvil, billeteras QR y comercios afiliados) para soportar su expansión comercial durante el próximo año. La gerencia de TI evalúa dos alternativas tecnológicas:</p>
+
+          <div class="exam-grid">
+            <div class="step-box" style="margin-bottom:0">
+              <h4 class="step-title">Opción A: Pasarela SaaS Omnicanal (OmniPay)</h4>
+              <ul style="margin:0.4rem 0 0; padding-left:1.25rem; line-height:1.7">
+                <li>Suscripción base anual: <strong>USD 9,200</strong></li>
+                <li>Implementación e integración inicial: <strong>USD 2,800</strong></li>
+                <li>Módulo antifraude y analítica en tiempo real: <strong>USD 1,800 anual</strong></li>
+                <li>Costo variable por transacción: <strong>USD 0.13</strong></li>
+                <li>Volumen inicial: <strong>50,000 transacciones mensuales</strong></li>
+                <li>Crecimiento escalonado del volumen:
+                  <ul>
+                    <li><strong>+10%</strong> desde el mes 5</li>
+                    <li><strong>+12% adicional</strong> desde el mes 9</li>
+                  </ul>
+                </li>
+                <li>Fee adicional por picos (<strong>&gt;60,000 trans/mes</strong>): <strong>USD 650 mensual</strong> (aplica desde mes 9 si supera el umbral)</li>
+              </ul>
+            </div>
+
+            <div class="step-box" style="margin-bottom:0">
+              <h4 class="step-title">Opción B: Plataforma Propia Cloud-Native (Microservicios)</h4>
+              <ul style="margin:0.4rem 0 0; padding-left:1.25rem; line-height:1.7">
+                <li>Infraestructura cloud base anual: <strong>USD 4,800</strong></li>
+                <li>Desarrollo inicial de arquitectura: <strong>USD 14,200</strong></li>
+                <li>Soporte, DevSecOps y monitoreo mensual: <strong>USD 600</strong></li>
+                <li>Costo variable por transacción: <strong>USD 0.07</strong></li>
+                <li>Volumen inicial: <strong>50,000 transacciones mensuales</strong></li>
+                <li>Crecimiento escalonado del volumen:
+                  <ul>
+                    <li><strong>+10%</strong> desde el mes 5</li>
+                    <li><strong>+12% adicional</strong> desde el mes 9</li>
+                  </ul>
+                </li>
+                <li>Costo adicional de escalabilidad (auto-scaling): <strong>USD 400 mensual</strong> desde el mes 9</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout meaning" style="margin-top:0.85rem">
+            <div class="callout-title">Preguntas del Ejercicio 1</div>
+            <ul style="margin:0.25rem 0 0; padding-left:1.25rem; line-height:1.65">
+              <li><strong>1.1</strong> Determine y calcule los costos fijos, variables y semivariables anuales considerando el crecimiento escalonado. <em>(3 puntos)</em></li>
+              <li><strong>1.2</strong> Calcule el costo total anual de cada alternativa. <em>(2 puntos)</em></li>
+              <li><strong>1.3</strong> La empresa obtiene una utilidad promedio de <strong>USD 0.52</strong> por transacción: calcule el ingreso anual total, el margen operativo (%) de cada alternativa y recomiende cuál elegir. <em>(2 puntos)</em></li>
+            </ul>
+          </div>
+
+          <div class="table-wrap" style="margin-top:0.9rem">
+            <div class="table-caption">✍️ Rellena Paso a Paso — Ejercicio Nuevo 1 (AndesPay Digital)</div>
+            <table>
+              <thead><tr><th>Paso / Concepto</th><th>Tu cálculo</th></tr></thead>
+              <tbody>
+                <tr><td>Volumen Meses 1–4 (4 meses × 50,000)</td><td><input type="number" id="ef3-p1-v1" class="calc-inp" /></td></tr>
+                <tr><td>Volumen Meses 5–8 (+10%)</td><td><input type="number" id="ef3-p1-v2" class="calc-inp" /></td></tr>
+                <tr><td>Volumen Meses 9–12 (+12% adicional)</td><td><input type="number" id="ef3-p1-v3" class="calc-inp" /></td></tr>
+                <tr><td><strong>Volumen Anual Total</strong></td><td><input type="number" id="ef3-p1-vtot" class="calc-inp" /></td></tr>
+                <tr><td>Opción A: Costos Fijos | Semivariables | Variables | Total</td><td style="display:flex;gap:6px;flex-wrap:wrap"><input type="number" id="ef3-p1-acf" class="calc-inp" style="width:95px" placeholder="CF A" /><input type="number" id="ef3-p1-asemi" class="calc-inp" style="width:95px" placeholder="Semi A" /><input type="number" step="0.01" id="ef3-p1-acv" class="calc-inp" style="width:105px" placeholder="CV A" /><input type="number" step="0.01" id="ef3-p1-atot" class="calc-inp" style="width:105px" placeholder="Total A" /></td></tr>
+                <tr><td>Opción B: Costos Fijos | Semivariables | Variables | Total</td><td style="display:flex;gap:6px;flex-wrap:wrap"><input type="number" id="ef3-p1-bcf" class="calc-inp" style="width:95px" placeholder="CF B" /><input type="number" id="ef3-p1-bsemi" class="calc-inp" style="width:95px" placeholder="Semi B" /><input type="number" step="0.01" id="ef3-p1-bcv" class="calc-inp" style="width:105px" placeholder="CV B" /><input type="number" step="0.01" id="ef3-p1-btot" class="calc-inp" style="width:105px" placeholder="Total B" /></td></tr>
+                <tr><td>Ingreso Anual | Margen A (%) | Margen B (%)</td><td style="display:flex;gap:6px;flex-wrap:wrap"><input type="number" step="0.01" id="ef3-p1-ing" class="calc-inp" style="width:115px" placeholder="Ingreso" /><input type="number" step="0.01" id="ef3-p1-ma" class="calc-inp" style="width:95px" placeholder="Margen A%" /><input type="number" step="0.01" id="ef3-p1-mb" class="calc-inp" style="width:95px" placeholder="Margen B%" /></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hero-cta">
+            <button class="btn primary" id="btn-check-ef3-p1">✅ Verificar Ejercicio 1</button>
+            <button class="btn secondary" data-hint="ef3-sol-1">📖 Ver Resolución Completa Paso a Paso</button>
+          </div>
+          <div id="fb-ef3-p1" style="display:none; margin-top:0.6rem"></div>
+          <div id="ef3-sol-1" style="display:none; margin-top:0.85rem"></div>
+        </article>
+
+        <!-- EJERCICIO NUEVO 2 (P2 · 8 pts) -->
+        <article class="case-card" style="margin-bottom:1.15rem">
+          <div class="case-meta-row">
+            <span class="slide-badge">Ejercicio Nuevo 2 · Tipo P2 (8 puntos)</span>
+            <span class="verdict-pill warning">TCO · ROI · VAN · TIR Paso a Paso · Sensibilidad (−15%)</span>
+          </div>
+          <h3 class="case-title">2. TCO – ROI – VAN – TIR (8 puntos): Analítica Productiva Cloud — Industrias Pacífico Norte S.A.C.</h3>
+          <p style="margin:0.4rem 0 0.6rem"><strong>Industrias Pacífico Norte S.A.C.</strong>, empresa agroindustrial exportadora, evalúa migrar su plataforma de analítica productiva y mantenimiento predictivo hacia una arquitectura Cloud con automatización e IA predictiva durante un horizonte de <strong>5 años</strong>.</p>
+          <ul style="margin:0.2rem 0 0.8rem; padding-left:1.3rem; line-height:1.7">
+            <li>Inversión inicial (Año 0): <strong>USD 56,000</strong></li>
+            <li>Costo operativo mensual (años 1–2): <strong>USD 2,500</strong></li>
+            <li>Costo operativo mensual (años 3–5): <strong>USD 2,900</strong></li>
+            <li>Ahorro anual en infraestructura y licencias: <strong>USD 14,000</strong></li>
+            <li>Ahorro anual en personal TI: <strong>USD 9,000</strong></li>
+            <li>Beneficio anual por analítica avanzada y mantenimiento predictivo:
+              <ul>
+                <li>Año 1: <strong>USD 21,000</strong> | Año 2: <strong>USD 25,000</strong> | Año 3: <strong>USD 30,000</strong> | Año 4: <strong>USD 34,000</strong> | Año 5: <strong>USD 38,000</strong></li>
+              </ul>
+            </li>
+            <li>Tasa de descuento mínima exigida (k): <strong>11% anual</strong></li>
+          </ul>
+          <div class="callout meaning" style="margin-bottom:0.85rem">
+            <div class="callout-title">Preguntas del Ejercicio 2</div>
+            <ul style="margin:0.25rem 0 0; padding-left:1.25rem; line-height:1.65">
+              <li><strong>2.1</strong> Calcule el TCO total del proyecto a 5 años considerando todos los flujos. <em>(2 puntos)</em></li>
+              <li><strong>2.2</strong> Calcule el ROI total del proyecto. <em>(2.5 puntos)</em></li>
+              <li><strong>2.3</strong> Calcule el VAN al 11% y la <strong>TIR paso a paso</strong> (tanteo + interpolación). <em>(2.5 puntos)</em></li>
+              <li><strong>2.4</strong> Si los beneficios totales se reducen en 15%, ¿el VAN sigue siendo positivo? Justifique gerencialmente. <em>(1 punto)</em></li>
+            </ul>
+          </div>
+
+          <div class="table-wrap">
+            <div class="table-caption">✍️ Paso a Paso Ejercicio Nuevo 2 (Costos, Beneficios, Flujos Netos y VP al 11%)</div>
+            <table>
+              <thead><tr><th>Año</th><th>Costo Op. Anual</th><th>Beneficio Total</th><th>Flujo Neto (FCₜ)</th><th>VP al 11%</th></tr></thead>
+              <tbody>
+                <tr><td>Año 1</td><td><input type="number" id="ef3-p2-co1" class="calc-inp" /></td><td><input type="number" id="ef3-p2-b1" class="calc-inp" /></td><td><input type="number" id="ef3-p2-fc1" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef3-p2-vp1" class="calc-inp" /></td></tr>
+                <tr><td>Año 2</td><td><input type="number" id="ef3-p2-co2" class="calc-inp" /></td><td><input type="number" id="ef3-p2-b2" class="calc-inp" /></td><td><input type="number" id="ef3-p2-fc2" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef3-p2-vp2" class="calc-inp" /></td></tr>
+                <tr><td>Año 3</td><td><input type="number" id="ef3-p2-co3" class="calc-inp" /></td><td><input type="number" id="ef3-p2-b3" class="calc-inp" /></td><td><input type="number" id="ef3-p2-fc3" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef3-p2-vp3" class="calc-inp" /></td></tr>
+                <tr><td>Año 4</td><td><input type="number" id="ef3-p2-co4" class="calc-inp" /></td><td><input type="number" id="ef3-p2-b4" class="calc-inp" /></td><td><input type="number" id="ef3-p2-fc4" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef3-p2-vp4" class="calc-inp" /></td></tr>
+                <tr><td>Año 5</td><td><input type="number" id="ef3-p2-co5" class="calc-inp" /></td><td><input type="number" id="ef3-p2-b5" class="calc-inp" /></td><td><input type="number" id="ef3-p2-fc5" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef3-p2-vp5" class="calc-inp" /></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="calc-grid" style="margin-bottom:0.8rem">
+            <label>2.1 TCO 5 años <input type="number" id="ef3-p2-tco" class="calc-inp" /></label>
+            <label>Beneficios Totales <input type="number" id="ef3-p2-ben" class="calc-inp" /></label>
+            <label>2.2 ROI (%) <input type="number" step="0.01" id="ef3-p2-roi" class="calc-inp" /></label>
+            <label>2.3 VAN 11% <input type="number" step="0.01" id="ef3-p2-van" class="calc-inp" /></label>
+            <label>2.3 TIR (%) <input type="number" step="0.01" id="ef3-p2-tir" class="calc-inp" placeholder="Ej. 19.95" /></label>
+            <label>2.4 VAN −15% <input type="number" step="0.01" id="ef3-p2-vans" class="calc-inp" /></label>
+          </div>
+          <div class="hero-cta">
+            <button class="btn primary" id="btn-check-ef3-p2">✅ Verificar Ejercicio 2</button>
+            <button class="btn secondary" data-hint="ef3-sol-2">📖 Ver Resolución Completa Paso a Paso</button>
+          </div>
+          <div id="fb-ef3-p2" style="display:none; margin-top:0.6rem"></div>
+          <div id="ef3-sol-2" style="display:none; margin-top:0.85rem"></div>
+        </article>
+
+        <!-- EJERCICIO NUEVO 3 (P3 · 5 pts) -->
+        <article class="case-card">
+          <div class="case-meta-row">
+            <span class="slide-badge">Ejercicio Nuevo 3 · Tipo P3 (5 puntos)</span>
+            <span class="verdict-pill warning">ROI · PRI · VAN · TIR &lt; k · Decisión Estratégica</span>
+          </div>
+          <h3 class="case-title">3. ROI – PRI – VAN – TIR (5 puntos): IA Logística Adaptativa — TransAndina Express S.A.C.</h3>
+          <p style="margin:0.4rem 0 0.6rem"><strong>TransAndina Express S.A.C.</strong>, operador logístico con cobertura nacional, evalúa implementar una plataforma de optimización de rutas y despacho basada en IA adaptativa para reducir combustible, tiempos de entrega y fallas de programación.</p>
+          <div class="exam-grid" style="margin-top:0.5rem">
+            <div class="step-box" style="margin-bottom:0">
+              <h4 class="step-title">Datos del proyecto y Costos adicionales</h4>
+              <ul style="margin:0.35rem 0 0; padding-left:1.25rem; line-height:1.7">
+                <li>Inversión inicial (Año 0): <strong>USD 64,000</strong></li>
+                <li>Horizonte de evaluación: <strong>5 años</strong></li>
+                <li>Tasa de descuento exigida (k): <strong>11% anual</strong></li>
+                <li>Costos adicionales de operación y reentrenamiento IA:
+                  <ul>
+                    <li><strong>USD 3,500 anuales</strong> (años 1–3)</li>
+                    <li><strong>USD 5,500 anuales</strong> (años 4–5)</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <div class="step-box" style="margin-bottom:0">
+              <h4 class="step-title">Beneficios netos proyectados</h4>
+              <ul style="margin:0.35rem 0 0; padding-left:1.25rem; line-height:1.7">
+                <li>Año 1: <strong>USD 12,000</strong></li>
+                <li>Año 2: <strong>USD 17,000</strong></li>
+                <li>Año 3: <strong>USD 22,000</strong></li>
+                <li>Año 4: <strong>USD 26,000</strong></li>
+                <li>Año 5: <strong>USD 31,000</strong></li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout meaning" style="margin:0.8rem 0">
+            <div class="callout-title">Preguntas del Ejercicio 3</div>
+            <ul style="margin:0.25rem 0 0; padding-left:1.25rem; line-height:1.65">
+              <li><strong>3.1</strong> Calcule el PRI (Periodo de Recuperación de la Inversión) considerando flujos netos reales. <em>(1.5 puntos)</em></li>
+              <li><strong>3.2</strong> Calcule el ROI total del proyecto. <em>(1.5 puntos)</em></li>
+              <li><strong>3.3</strong> Calcule el VAN al 11% y la <strong>TIR paso a paso</strong> (bajando tasa + interpolación). <em>(1.5 puntos)</em></li>
+              <li><strong>3.4</strong> Desde una perspectiva estratégica (competitividad, eficiencia operativa y escalabilidad), determine si debe continuar invirtiendo. <em>(0.5 puntos)</em></li>
+            </ul>
+          </div>
+
+          <div class="table-wrap">
+            <div class="table-caption">✍️ Paso a Paso Ejercicio Nuevo 3 (Flujo Neto Real, Acumulado y VP al 11%)</div>
+            <table>
+              <thead><tr><th>Año</th><th>Flujo Neto Real (FCₜ)</th><th>Acumulado</th><th>VP al 11%</th></tr></thead>
+              <tbody>
+                <tr><td>Año 1</td><td><input type="number" id="ef3-p3-fc1" class="calc-inp" /></td><td><input type="number" id="ef3-p3-cum1" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef3-p3-vp1" class="calc-inp" /></td></tr>
+                <tr><td>Año 2</td><td><input type="number" id="ef3-p3-fc2" class="calc-inp" /></td><td><input type="number" id="ef3-p3-cum2" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef3-p3-vp2" class="calc-inp" /></td></tr>
+                <tr><td>Año 3</td><td><input type="number" id="ef3-p3-fc3" class="calc-inp" /></td><td><input type="number" id="ef3-p3-cum3" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef3-p3-vp3" class="calc-inp" /></td></tr>
+                <tr><td>Año 4</td><td><input type="number" id="ef3-p3-fc4" class="calc-inp" /></td><td><input type="number" id="ef3-p3-cum4" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef3-p3-vp4" class="calc-inp" /></td></tr>
+                <tr><td>Año 5</td><td><input type="number" id="ef3-p3-fc5" class="calc-inp" /></td><td><input type="number" id="ef3-p3-cum5" class="calc-inp" /></td><td><input type="number" step="0.01" id="ef3-p3-vp5" class="calc-inp" /></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="calc-grid" style="margin-bottom:0.8rem">
+            <label>TCO Total <input type="number" id="ef3-p3-tco" class="calc-inp" /></label>
+            <label>Beneficios Totales <input type="number" id="ef3-p3-ben" class="calc-inp" /></label>
+            <label>3.1 PRI (años) <input type="number" step="0.01" id="ef3-p3-pri" class="calc-inp" /></label>
+            <label>3.2 ROI (%) <input type="number" step="0.01" id="ef3-p3-roi" class="calc-inp" /></label>
+            <label>3.3 VAN 11% <input type="number" step="0.01" id="ef3-p3-van" class="calc-inp" /></label>
+            <label>3.3 TIR (%) <input type="number" step="0.01" id="ef3-p3-tir" class="calc-inp" placeholder="Ej. 9.28" /></label>
+          </div>
+          <div class="hero-cta">
+            <button class="btn primary" id="btn-check-ef3-p3">✅ Verificar Ejercicio 3</button>
+            <button class="btn secondary" data-hint="ef3-sol-3">📖 Ver Resolución Completa Paso a Paso</button>
+          </div>
+          <div id="fb-ef3-p3" style="display:none; margin-top:0.6rem"></div>
+          <div id="ef3-sol-3" style="display:none; margin-top:0.85rem"></div>
+        </article>
       </div>
 
       <!-- TAB 2: EXAMEN REAL 2026-I (2 COLUMNAS: FÓRMULAS FIJAS AL COSTADO + EJERCICIOS UNO POR UNO) -->
@@ -790,6 +1191,18 @@
           <div class="proto-item"><strong>3. Trampa #2 (Costos mensuales por tramo):</strong> Años 1–2 vs años 3–5 se multiplican por 12 meses cada año. "Desde el mes 9" en un año de 12 meses = solo 4 meses (9, 10, 11, 12).</div>
           <div class="proto-item"><strong>4. Trampa #3 (Costos adicionales debajo de Beneficios netos):</strong> En la P3, si debajo de "Beneficios netos proyectados" aparecen costos adicionales anuales, réstalos año por año antes de sacar PRI y VAN, y súmalos al TCO para el ROI.</div>
           <div class="proto-item"><strong>5. Trampa #4 (No todo sale positivo):</strong> En el examen real 2026-I, la P2 dio VAN negativo (−55,474) y la P3 dio ROI positivo (+22.30%) con VAN negativo (−3,538). No fuerces resultados positivos: interpreta lo que te da la matemática.</div>
+        </div>
+
+        <div class="case-card" style="margin-top:1.1rem">
+          <h3 class="case-section-title" style="margin-top:0">🎯 Cómo Hallar la TIR Fácil en 3 Pasos (Método "Frío / Caliente" + Interpolación)</h3>
+          <div class="callout meaning" style="margin-top:0.4rem">
+            <div class="callout-title">La idea en 1 frase</div>
+            <div>La TIR es simplemente la tasa (%) que hace <strong>VAN = 0</strong>. Usas la <strong>MISMA fórmula del VAN</strong> probando 2 tasas hasta conseguir un VAN <strong>positivo (+)</strong> y un VAN <strong>negativo (−)</strong>, y luego aplicas una regla de tres.</div>
+          </div>
+          <div class="proto-item"><strong>Paso 1 (Mira el VAN que ya sacaste):</strong> Si el VAN salió <strong>POSITIVO (+) → SUBE la tasa</strong> (para bajarlo a 0). Si salió <strong>NEGATIVO (−) → BAJA la tasa</strong> (para subirlo a 0).</div>
+          <div class="proto-item"><strong>Paso 2 (Consigue el signo contrario):</strong> Si el VAN era chiquito, salta de <strong>3% a 5%</strong>; si era enorme, salta de <strong>10% en 10%</strong> (20%, 30%, 40%) hasta cambiar de signo. Así atrapas la TIR entre <code>k₁</code> (VAN positivo) y <code>k₂</code> (VAN negativo).</div>
+          <div class="proto-item"><strong>Paso 3 (Fórmula de interpolación — abajo SIEMPRE se suman sin el menos):</strong><br><div class="formula-code" style="margin-top:0.35rem">TIR ≈ k₁ + (k₂ − k₁) × [ VAN₁ ÷ (VAN₁ + |VAN₂|) ]</div></div>
+          <div class="proto-item"><strong>Atajos rápidos:</strong> (a) Si solo hay <strong>1 año</strong>, NO interpolas: <code>TIR = (Flujo Año 1 ÷ I₀) − 1</code>. (b) En <strong>Excel</strong>: <code>=TIR(A1:A6)</code> con el Año 0 en negativo (<code>-I₀</code>).</div>
         </div>
       </div>
     </section>
@@ -1646,12 +2059,23 @@ Flujos netos de caja ya calculados: Año 1 = 68,000 | Año 2 = 88,000 | Año 3 =
   <aside id="theory-drawer" class="theory-drawer" aria-hidden="true">
     <div class="drawer-head">
       <div>
-        <div class="drawer-title">📖 Guía Teórica Rápida</div>
+        <div class="drawer-title" id="drawer-title-text">📖 Guía Teórica Rápida</div>
         <div class="drawer-sub">Consulta en cualquier momento sin perder tu avance</div>
       </div>
       <button class="icon-btn" id="theory-close" title="Cerrar panel (Esc)" aria-label="Cerrar">✕</button>
     </div>
-    <div class="drawer-body">
+    <div style="padding:0.55rem 0.9rem; border-bottom:1px solid var(--border); background:var(--surface);">
+      <div class="drawer-tabs-4" id="drawer-tabs">
+        <button class="sidebar-tab-btn active" data-drawer-tab="theory">📖 Teoría</button>
+        <button class="sidebar-tab-btn" data-drawer-tab="formulas">🧮 Fórmulas</button>
+        <button class="sidebar-tab-btn" data-drawer-tab="remember">📌 Recordar</button>
+        <button class="sidebar-tab-btn" data-drawer-tab="patron">🎯 Patrón</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="drawer-formulas-body" style="display:none"></div>
+    <div class="drawer-body" id="drawer-remember-body" style="display:none"></div>
+    <div class="drawer-body" id="drawer-patron-body" style="display:none"></div>
+    <div class="drawer-body" id="drawer-theory-body">
       <div class="callout meaning" style="margin-top:0">
         <div class="callout-title">🧭 ¿De qué trata todo esto y para qué sirve?</div>
         <p style="margin:0.3rem 0">

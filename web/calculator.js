@@ -95,6 +95,30 @@
     const priDesc = calcPRI(inv, pvs);
     const tir = calcIRR(inv, flows);
 
+    let tirStepsText = "   TIR = No definida (flujos insuficientes o sin cambio de signo)";
+    if (tir !== null) {
+      const k1 = Math.floor(tir);
+      const k2 = k1 + 1;
+      const evalVan = (pct) => {
+        const r = pct / 100;
+        const arr = flows.map((fc, i) => fc / Math.pow(1 + r, i + 1));
+        const s = arr.reduce((a, b) => a + b, 0);
+        return { sumPv: s, van: s - inv };
+      };
+      const e1 = evalVan(k1);
+      const e2 = evalVan(k2);
+      const denom = e1.van - e2.van;
+      const tirInterp = denom !== 0 ? k1 + (k2 - k1) * (e1.van / denom) : tir;
+      const excelArgs = [-inv, ...flows].map((x) => Math.round(x * 100) / 100).join("; ");
+      tirStepsText =
+        `   TIR (Paso a paso por Tanteo + Interpolación):\n` +
+        `   • Ecuación: 0 = −${fmt(inv, cur)} + Σ [FCₜ / (1 + TIR)ᵗ]\n` +
+        `   • Prueba k₁ = ${k1}% → Σ VP = ${fmt(e1.sumPv, cur)} → VAN₁ = ${e1.van >= 0 ? "+" : ""}${fmt(e1.van, cur)}\n` +
+        `   • Prueba k₂ = ${k2}% → Σ VP = ${fmt(e2.sumPv, cur)} → VAN₂ = ${fmt(e2.van, cur)}\n` +
+        `   • Interpolación: ${k1}% + (${k2}% − ${k1}%) × [${e1.van.toFixed(2)} / (${e1.van.toFixed(2)} − (${e2.van.toFixed(2)}))] = ${tirInterp.toFixed(2)}%\n` +
+        `   • Excel: =TIR(${excelArgs}) = ${tir.toFixed(2)}% (comparado con k = ${kPct}%)`;
+    }
+
     // Sensibilidad -15% beneficios
     const flowsSens = flows.map((_, i) => bens[i] * 0.85 + vrs[i] - ops[i] - exts[i]);
     const pvsSens = flowsSens.map((fc, i) => fc / Math.pow(1 + k, i + 1));
@@ -171,7 +195,7 @@
    PRI Descontado (${kPct}%): ${priDesc.pri !== null ? priDesc.detail : "No se recupera en valor presente"}
 
 4) VAN (${kPct}%) = −I₀ + Σ VP = −${fmt(inv, cur)} + ${fmt(sumPv, cur)} = ${fmt(van, cur)}
-   TIR = ${tir !== null ? tir.toFixed(2) + "%" : "No definida"} (comparado con k = ${kPct}%)
+${tirStepsText}
 
 5) Sensibilidad (−15% en beneficios operativos):
    • ROI: ${roiSens.toFixed(2)}% | VAN: ${fmt(vanSens, cur)} | PRI Simple: ${priSens.pri !== null ? priSens.pri.toFixed(2) + " años" : "No recupera"} | TIR: ${tirSens !== null ? tirSens.toFixed(2) + "%" : "N/A"}</div>

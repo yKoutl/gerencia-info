@@ -160,6 +160,26 @@ window.CASOS_1_8 = [
           "Al ser el VAN estrictamente positivo (+USD 11,337.38), el proyecto no solo recupera la inversión de USD 85,000 y cubre el costo de oportunidad del capital del 12% anual, sino que además crea USD 11,337.38 de valor económico neto en dinero de hoy."
       },
       {
+        title: "Cálculo paso a paso de la TIR (Tanteo + Interpolación)",
+        formula: "0 = −85,000 + 16,000/(1+r)¹ + 24,000/(1+r)² + 17,000/(1+r)³ + 38,000/(1+r)⁴ + 47,000/(1+r)⁵  |  TIR ≈ k₁ + (k₂ − k₁) × [VAN₁ / (VAN₁ − VAN₂)]",
+        calculation:
+          "Como hay 5 años, la TIR no se despeja directo: buscamos dos tasas consecutivas donde el VAN cambie de positivo a negativo (como al 12% dio +11,337.38, subimos la tasa):\n\n" +
+          "1) Prueba con k₁ = 16% (0.16):\n" +
+          "   • VP₁ = 16,000 / 1.16¹ = 13,793.10  |  VP₂ = 24,000 / 1.16² = 17,835.91\n" +
+          "   • VP₃ = 17,000 / 1.16³ = 10,891.18  |  VP₄ = 38,000 / 1.16⁴ = 20,987.06  |  VP₅ = 47,000 / 1.16⁵ = 22,377.31\n" +
+          "   • Σ VP(16%) = USD 85,884.57  →  VAN₁ = 85,884.57 − 85,000 = +USD 884.57 (> 0)\n\n" +
+          "2) Prueba con k₂ = 17% (0.17):\n" +
+          "   • VP₁ = 16,000 / 1.17¹ = 13,675.21  |  VP₂ = 24,000 / 1.17² = 17,532.33\n" +
+          "   • VP₃ = 17,000 / 1.17³ = 10,614.30  |  VP₄ = 38,000 / 1.17⁴ = 20,278.70  |  VP₅ = 47,000 / 1.17⁵ = 21,437.22\n" +
+          "   • Σ VP(17%) = USD 83,537.76  →  VAN₂ = 83,537.76 − 85,000 = −USD 1,462.24 (< 0)\n\n" +
+          "3) Interpolación lineal entre 16% y 17%:\n" +
+          "   TIR ≈ 16% + (17% − 16%) × [884.57 / (884.57 − (−1,462.24))]\n" +
+          "   TIR ≈ 16% + (884.57 / 2,346.81) = 16% + 0.38% = 16.38%\n\n" +
+          "4) Exacto en Excel: =TIR(-85000; 16000; 24000; 17000; 38000; 47000) = 16.37%",
+        result: "TIR = 16.37% anual (interpolado: 16.38%) > k = 12%",
+        meaning: "La rentabilidad anual real (16.37%) supera la tasa exigida (12%) con un margen de seguridad de +4.37 puntos porcentuales."
+      },
+      {
         title: "Pregunta 5: Viabilidad financiera y recomendación gerencial",
         formula: "Criterio de decisión: VAN > 0, TIR > k (12%), ROI > 0 y PRI dentro del horizonte (< 5 años)",
         calculation:
@@ -353,6 +373,26 @@ window.CASOS_1_8 = [
         result: "VAN (14%) = +USD 35,638.23 | TIR = 21.34%",
         meaning:
           "Incluso con una tasa de descuento exigente del 14% anual, la automatización crea USD 35,638.23 de valor neto hoy y rinde un 21.34% anual sobre el capital invertido."
+      },
+      {
+        title: "Cálculo paso a paso de la TIR (Tanteo + Interpolación)",
+        formula: "0 = −160,000 + 38,000/(1+r)¹ + 32,000/(1+r)² + 63,000/(1+r)³ + 73,000/(1+r)⁴ + 100,000/(1+r)⁵  |  TIR ≈ k₁ + (k₂ − k₁) × [VAN₁ / (VAN₁ − VAN₂)]",
+        calculation:
+          "Como al 14% el VAN fue muy positivo (+USD 35,638.23), subimos la tasa hasta hallar el cambio de signo:\n\n" +
+          "1) Prueba con k₁ = 21% (0.21):\n" +
+          "   • VP₁ = 38,000 / 1.21¹ = 31,404.96  |  VP₂ = 32,000 / 1.21² = 21,856.43\n" +
+          "   • VP₃ = 63,000 / 1.21³ = 35,561.86  |  VP₄ = 73,000 / 1.21⁴ = 34,055.04  |  VP₅ = 100,000 / 1.21⁵ = 38,554.33\n" +
+          "   • Σ VP(21%) = USD 161,432.61  →  VAN₁ = 161,432.61 − 160,000 = +USD 1,432.61 (> 0)\n\n" +
+          "2) Prueba con k₂ = 22% (0.22):\n" +
+          "   • VP₁ = 38,000 / 1.22¹ = 31,147.54  |  VP₂ = 32,000 / 1.22² = 21,499.60\n" +
+          "   • VP₃ = 63,000 / 1.22³ = 34,694.53  |  VP₄ = 73,000 / 1.22⁴ = 32,952.13  |  VP₅ = 100,000 / 1.22⁵ = 36,999.93\n" +
+          "   • Σ VP(22%) = USD 157,293.73  →  VAN₂ = 157,293.73 − 160,000 = −USD 2,706.27 (< 0)\n\n" +
+          "3) Interpolación lineal entre 21% y 22%:\n" +
+          "   TIR ≈ 21% + (22% − 21%) × [1,432.61 / (1,432.61 − (−2,706.27))]\n" +
+          "   TIR ≈ 21% + (1,432.61 / 4,138.88) = 21% + 0.35% = 21.35%\n\n" +
+          "4) Exacto en Excel: =TIR(-160000; 38000; 32000; 63000; 73000; 100000) = 21.34%",
+        result: "TIR = 21.34% anual (interpolado: 21.35%) > k = 14%",
+        meaning: "La TIR supera la tasa mínima del 14% en +7.34 puntos porcentuales, confirmando una rentabilidad robusta."
       },
       {
         title: "Pregunta 5: ¿El costo extraordinario del segundo año impide recuperar la inversión?",
@@ -632,6 +672,26 @@ window.CASOS_1_8 = [
         result: "VAN (11%) = +US$ 83,664.06 (TIR = 18.90%)",
         meaning:
           "El valor presente de los flujos futuros (US$ 443,664.06) supera la inversión inicial (US$ 360,000) en US$ 83,664.06."
+      },
+      {
+        title: "Cálculo paso a paso de la TIR (Tanteo + Interpolación)",
+        formula: "0 = −360,000 + 85,000/(1+r)¹ + 105,000/(1+r)² + 125,000/(1+r)³ + 145,000/(1+r)⁴ + 160,000/(1+r)⁵  |  TIR ≈ k₁ + (k₂ − k₁) × [VAN₁ / (VAN₁ − VAN₂)]",
+        calculation:
+          "Como al 11% el VAN salió positivo (+US$ 83,664.06), subimos la tasa hasta encerrar el cero:\n\n" +
+          "1) Prueba con k₁ = 18% (0.18):\n" +
+          "   • VP₁ = 85,000 / 1.18¹ = 72,033.90  |  VP₂ = 105,000 / 1.18² = 75,409.37\n" +
+          "   • VP₃ = 125,000 / 1.18³ = 76,078.86  |  VP₄ = 145,000 / 1.18⁴ = 74,789.39  |  VP₅ = 160,000 / 1.18⁵ = 69,937.47\n" +
+          "   • Σ VP(18%) = US$ 368,248.98  →  VAN₁ = 368,248.98 − 360,000 = +US$ 8,248.98 (> 0)\n\n" +
+          "2) Prueba con k₂ = 19% (0.19):\n" +
+          "   • VP₁ = 85,000 / 1.19¹ = 71,428.57  |  VP₂ = 105,000 / 1.19² = 74,147.31\n" +
+          "   • VP₃ = 125,000 / 1.19³ = 74,176.98  |  VP₄ = 145,000 / 1.19⁴ = 72,306.97  |  VP₅ = 160,000 / 1.19⁵ = 67,047.90\n" +
+          "   • Σ VP(19%) = US$ 359,107.72  →  VAN₂ = 359,107.72 − 360,000 = −US$ 892.28 (< 0)\n\n" +
+          "3) Interpolación lineal entre 18% y 19%:\n" +
+          "   TIR ≈ 18% + (19% − 18%) × [8,248.98 / (8,248.98 − (−892.28))]\n" +
+          "   TIR ≈ 18% + (8,248.98 / 9,141.26) = 18% + 0.90% = 18.90%\n\n" +
+          "4) Exacto en Excel: =TIR(-360000; 85000; 105000; 125000; 145000; 160000) = 18.90%",
+        result: "TIR = 18.90% anual > k = 11%",
+        meaning: "La rentabilidad anual efectiva (18.90%) supera en +7.90 pp el costo de capital del 11%, confirmando la solidez del proyecto."
       },
       {
         title: "Pregunta 2: Interpretación del VAN y decisión de aceptar o rechazar",
@@ -940,6 +1000,26 @@ window.CASOS_1_8 = [
         result: "VAN (12%) = +US$ 83,527.28 (TIR = 19.04%)",
         meaning:
           "El proyecto genera US$ 493,527.28 en valor presente frente a una inversión inicial de US$ 410,000."
+      },
+      {
+        title: "Cálculo paso a paso de la TIR (Tanteo + Interpolación)",
+        formula: "0 = −410,000 + 95,000/(1+r)¹ + 120,000/(1+r)² + 145,000/(1+r)³ + 165,000/(1+r)⁴ + 185,000/(1+r)⁵  |  TIR ≈ k₁ + (k₂ − k₁) × [VAN₁ / (VAN₁ − VAN₂)]",
+        calculation:
+          "Como al 12% el VAN fue positivo (+US$ 83,527.28), probamos tasas mayores hasta cambiar de signo:\n\n" +
+          "1) Prueba con k₁ = 19% (0.19):\n" +
+          "   • VP₁ = 95,000 / 1.19¹ = 79,831.93  |  VP₂ = 120,000 / 1.19² = 84,739.78\n" +
+          "   • VP₃ = 145,000 / 1.19³ = 86,045.29  |  VP₄ = 165,000 / 1.19⁴ = 82,280.34  |  VP₅ = 185,000 / 1.19⁵ = 77,524.13\n" +
+          "   • Σ VP(19%) = US$ 410,421.48  →  VAN₁ = 410,421.48 − 410,000 = +US$ 421.48 (> 0)\n\n" +
+          "2) Prueba con k₂ = 20% (0.20):\n" +
+          "   • VP₁ = 95,000 / 1.20¹ = 79,166.67  |  VP₂ = 120,000 / 1.20² = 83,333.33\n" +
+          "   • VP₃ = 145,000 / 1.20³ = 83,912.04  |  VP₄ = 165,000 / 1.20⁴ = 79,571.76  |  VP₅ = 185,000 / 1.20⁵ = 74,347.35\n" +
+          "   • Σ VP(20%) = US$ 400,331.15  →  VAN₂ = 400,331.15 − 410,000 = −US$ 9,668.85 (< 0)\n\n" +
+          "3) Interpolación lineal entre 19% y 20%:\n" +
+          "   TIR ≈ 19% + (20% − 19%) × [421.48 / (421.48 − (−9,668.85))]\n" +
+          "   TIR ≈ 19% + (421.48 / 10,090.33) = 19% + 0.04% = 19.04%\n\n" +
+          "4) Exacto en Excel: =TIR(-410000; 95000; 120000; 145000; 165000; 185000) = 19.04%",
+        result: "TIR = 19.04% anual > k = 12%",
+        meaning: "La rentabilidad efectiva de 19.04% excede el costo de capital (12%) en +7.04 puntos porcentuales."
       },
       {
         title: "Pregunta 2: Interpretación del VAN — ¿Crea o destruye valor?",
@@ -1253,6 +1333,26 @@ window.CASOS_1_8 = [
         result: "VAN (13%) = +US$ 89,716.57 (TIR = 19.67%)",
         meaning:
           "El valor presente de los flujos netos futuros (US$ 554,716.57) excede en US$ 89,716.57 la inversión inicial de US$ 465,000."
+      },
+      {
+        title: "Cálculo paso a paso de la TIR (Tanteo + Interpolación)",
+        formula: "0 = −465,000 + 105,000/(1+r)¹ + 135,000/(1+r)² + 165,000/(1+r)³ + 195,000/(1+r)⁴ + 225,000/(1+r)⁵  |  TIR ≈ k₁ + (k₂ − k₁) × [VAN₁ / (VAN₁ − VAN₂)]",
+        calculation:
+          "Como al 13% el VAN fue positivo (+US$ 89,716.57), probamos tasas mayores hasta que el VAN cruce por cero:\n\n" +
+          "1) Prueba con k₁ = 19% (0.19):\n" +
+          "   • VP₁ = 105,000 / 1.19¹ = 88,235.29  |  VP₂ = 135,000 / 1.19² = 95,332.25\n" +
+          "   • VP₃ = 165,000 / 1.19³ = 97,913.61  |  VP₄ = 195,000 / 1.19⁴ = 97,240.41  |  VP₅ = 225,000 / 1.19⁵ = 94,286.11\n" +
+          "   • Σ VP(19%) = US$ 473,007.67  →  VAN₁ = 473,007.67 − 465,000 = +US$ 8,007.67 (> 0)\n\n" +
+          "2) Prueba con k₂ = 20% (0.20):\n" +
+          "   • VP₁ = 105,000 / 1.20¹ = 87,500.00  |  VP₂ = 135,000 / 1.20² = 93,750.00\n" +
+          "   • VP₃ = 165,000 / 1.20³ = 95,486.11  |  VP₄ = 195,000 / 1.20⁴ = 94,039.35  |  VP₅ = 225,000 / 1.20⁵ = 90,422.45\n" +
+          "   • Σ VP(20%) = US$ 461,197.92  →  VAN₂ = 461,197.92 − 465,000 = −US$ 3,802.08 (< 0)\n\n" +
+          "3) Interpolación lineal entre 19% y 20%:\n" +
+          "   TIR ≈ 19% + (20% − 19%) × [8,007.67 / (8,007.67 − (−3,802.08))]\n" +
+          "   TIR ≈ 19% + (8,007.67 / 11,809.75) = 19% + 0.68% = 19.68%\n\n" +
+          "4) Exacto en Excel: =TIR(-465000; 105000; 135000; 165000; 195000; 225000) = 19.67%",
+        result: "TIR = 19.67% anual (interpolado: 19.68%) > k = 13%",
+        meaning: "La rentabilidad anual real (19.67%) supera el 13% exigido con un margen de seguridad de +6.67 puntos porcentuales."
       },
       {
         title: "Pregunta 2: Interpretación del VAN — ¿La solución de IA crea valor?",

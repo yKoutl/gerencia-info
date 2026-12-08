@@ -469,5 +469,52 @@
       );
       setFeedback("fb-ef1-p3", ok, "¡Perfecto! Caso real de ROI +22.30% pero VAN −3,537.67.", "Resta 3,000 (años 1–3) y 5,000 (años 4–5) antes de PRI y VAN.");
     });
+
+    // ==================== VERIFICADORES SIMULACRO B (3 NUEVOS EJERCICIOS) ====================
+    document.getElementById("btn-check-ef3-p1")?.addEventListener("click", () => {
+      const ok = checkMap(
+        {
+          "ef3-p1-v1": 200000, "ef3-p1-v2": 220000, "ef3-p1-v3": 246400, "ef3-p1-vtot": 666400,
+          "ef3-p1-acf": 13800, "ef3-p1-asemi": 2600, "ef3-p1-acv": 86632, "ef3-p1-atot": 103032,
+          "ef3-p1-bcf": 26200, "ef3-p1-bsemi": 1600, "ef3-p1-bcv": 46648, "ef3-p1-btot": 74448,
+          "ef3-p1-ing": 346528, "ef3-p1-ma": 70.27, "ef3-p1-mb": 78.52
+        },
+        { "ef3-p1-ma": 0.2, "ef3-p1-mb": 0.2 }
+      );
+      setFeedback("fb-ef3-p1", ok, "¡20/20! Aquí 61,600 > 60,000 en meses 9–12, así que SÍ aplica el fee de picos (USD 2,600) en A. Gana Opción B (ahorra USD 28,584).", "Revisa 50k → 55k (+10%) → 61.6k (+12% adicional), multiplica cada tramo × 4 y verifica que 61,600 > 60,000 activa el fee de 650 × 4 en A.");
+    });
+
+    document.getElementById("btn-check-ef3-p2")?.addEventListener("click", () => {
+      const ok = checkMap(
+        {
+          "ef3-p2-co1": 30000, "ef3-p2-co2": 30000, "ef3-p2-co3": 34800, "ef3-p2-co4": 34800, "ef3-p2-co5": 34800,
+          "ef3-p2-b1": 44000, "ef3-p2-b2": 48000, "ef3-p2-b3": 53000, "ef3-p2-b4": 57000, "ef3-p2-b5": 61000,
+          "ef3-p2-fc1": 14000, "ef3-p2-fc2": 18000, "ef3-p2-fc3": 18200, "ef3-p2-fc4": 22200, "ef3-p2-fc5": 26200,
+          "ef3-p2-vp1": 12612.61, "ef3-p2-vp2": 14609.2, "ef3-p2-vp3": 13307.68, "ef3-p2-vp4": 14623.83, "ef3-p2-vp5": 15548.42,
+          "ef3-p2-tco": 220400, "ef3-p2-ben": 263000, "ef3-p2-roi": 19.33, "ef3-p2-van": 14701.75, "ef3-p2-tir": 19.95, "ef3-p2-vans": -13963.08
+        },
+        {
+          "ef3-p2-vp1": 15, "ef3-p2-vp2": 15, "ef3-p2-vp3": 15, "ef3-p2-vp4": 15, "ef3-p2-vp5": 15,
+          "ef3-p2-roi": 0.2, "ef3-p2-van": 35, "ef3-p2-tir": 0.3, "ef3-p2-vans": 45
+        }
+      );
+      setFeedback("fb-ef3-p2", ok, "¡Brutal! Viable en base (VAN +14,701.75 y TIR 19.95%), pero con −15% el VAN se voltea a −13,963.08.", "Recuerda: 2,500×12=30,000 (años 1–2), 2,900×12=34,800 (años 3–5), ahorros fijos = 23,000/año. Para TIR prueba 19% (+1,325.38) y 20% (−65.72).");
+    });
+
+    document.getElementById("btn-check-ef3-p3")?.addEventListener("click", () => {
+      const ok = checkMap(
+        {
+          "ef3-p3-fc1": 8500, "ef3-p3-fc2": 13500, "ef3-p3-fc3": 18500, "ef3-p3-fc4": 20500, "ef3-p3-fc5": 25500,
+          "ef3-p3-cum1": 8500, "ef3-p3-cum2": 22000, "ef3-p3-cum3": 40500, "ef3-p3-cum4": 61000, "ef3-p3-cum5": 86500,
+          "ef3-p3-vp1": 7657.66, "ef3-p3-vp2": 10956.9, "ef3-p3-vp3": 13527.04, "ef3-p3-vp4": 13503.98, "ef3-p3-vp5": 15133.01,
+          "ef3-p3-tco": 85500, "ef3-p3-ben": 108000, "ef3-p3-pri": 4.12, "ef3-p3-roi": 26.32, "ef3-p3-van": -3221.41, "ef3-p3-tir": 9.28
+        },
+        {
+          "ef3-p3-vp1": 15, "ef3-p3-vp2": 15, "ef3-p3-vp3": 15, "ef3-p3-vp4": 15, "ef3-p3-vp5": 15,
+          "ef3-p3-pri": 0.05, "ef3-p3-roi": 0.2, "ef3-p3-van": 35, "ef3-p3-tir": 0.25
+        }
+      );
+      setFeedback("fb-ef3-p3", ok, "¡20/20! ROI +26.32% pero VAN −3,221.41 porque TIR (9.28%) < k (11%).", "Resta 3,500 (años 1–3) y 5,500 (años 4–5) antes de PRI y VAN. Para TIR baja la tasa: 9% (+542.21) y 10% (−1,381.11).");
+    });
   };
 })();

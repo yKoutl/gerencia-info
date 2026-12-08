@@ -134,14 +134,23 @@ window.CASOS_OTROS = [
         meaning: "Ambos indicadores cumplen el tope de 3 años. Incluso reconociendo el valor del dinero en el tiempo (12%), la inversión se recupera antes del tercer año."
       },
       {
-        title: "Pregunta 6: Cálculo e interpretación de la TIR",
-        formula: "0 = −260,000 + 90,000/(1+r)¹ + 120,000/(1+r)² + 140,000/(1+r)³ + 155,000/(1+r)⁴ + 165,000/(1+r)⁵",
+        title: "Pregunta 6: Cálculo paso a paso e interpretación de la TIR",
+        formula: "0 = −260,000 + 90,000/(1+r)¹ + 120,000/(1+r)² + 140,000/(1+r)³ + 155,000/(1+r)⁴ + 165,000/(1+r)⁵  |  TIR ≈ k₁ + (k₂ − k₁) × [VAN₁ / (VAN₁ − VAN₂)]",
         calculation:
-          "Evaluando tasas de prueba:\n" +
-          "• Con r = 37%: VAN ≈ +S/ 2,018\n" +
-          "• Con r = 38%: VAN ≈ −S/ 2,487\n" +
-          "Resolviendo numéricamente (Newton-Raphson / Excel TIR): r = 37.44%.",
-        result: "TIR = 37.44% anual",
+          "Como al 12% el VAN fue muy alto (+S/ 207,800.38), subimos la tasa de prueba hasta encerrar el cero:\n\n" +
+          "1) Prueba con k₁ = 37% (0.37):\n" +
+          "   • VP₁ = 90,000 / 1.37¹ = 65,693.43  |  VP₂ = 120,000 / 1.37² = 63,935.21\n" +
+          "   • VP₃ = 140,000 / 1.37³ = 54,446.04  |  VP₄ = 155,000 / 1.37⁴ = 43,999.67  |  VP₅ = 165,000 / 1.37⁵ = 34,188.58\n" +
+          "   • Σ VP(37%) = S/ 262,262.94  →  VAN₁ = 262,262.94 − 260,000 = +S/ 2,262.94 (> 0)\n\n" +
+          "2) Prueba con k₂ = 38% (0.38):\n" +
+          "   • VP₁ = 90,000 / 1.38¹ = 65,217.39  |  VP₂ = 120,000 / 1.38² = 63,011.97\n" +
+          "   • VP₃ = 140,000 / 1.38³ = 53,270.99  |  VP₄ = 155,000 / 1.38⁴ = 42,738.11  |  VP₅ = 165,000 / 1.38⁵ = 32,967.69\n" +
+          "   • Σ VP(38%) = S/ 257,206.16  →  VAN₂ = 257,206.16 − 260,000 = −S/ 2,793.84 (< 0)\n\n" +
+          "3) Interpolación lineal entre 37% y 38%:\n" +
+          "   TIR ≈ 37% + (38% − 37%) × [2,262.94 / (2,262.94 − (−2,793.84))]\n" +
+          "   TIR ≈ 37% + (2,262.94 / 5,056.78) = 37% + 0.45% = 37.45%\n\n" +
+          "4) Exacto en Excel: =TIR(-260000; 90000; 120000; 140000; 155000; 165000) = 37.44%",
+        result: "TIR = 37.44% anual (interpolado: 37.45%)",
         meaning: "La rentabilidad interna anual (37.44%) es más del triple de la tasa mínima requerida (12%), otorgando un margen de seguridad de 25.44 puntos porcentuales."
       },
       {
@@ -321,12 +330,23 @@ window.CASOS_OTROS = [
         meaning: "Se recupera en menos de la mitad del horizonte de 6 años y con más de 1 año de holgura respecto al límite máximo de 3.5 años."
       },
       {
-        title: "Pregunta 6: Cálculo de la TIR",
-        formula: "0 = −440,000 + Σ [FC_t / (1 + r)^t]   para t = 1..6",
+        title: "Pregunta 6: Cálculo paso a paso de la TIR",
+        formula: "0 = −440,000 + Σ [FC_t / (1 + r)^t]  (t = 1..6)  |  TIR ≈ k₁ + (k₂ − k₁) × [VAN₁ / (VAN₁ − VAN₂)]",
         calculation:
-          "Flujos: [−440,000; 155,000; 192,000; 233,000; 224,000; 295,000; 365,000].\n" +
-          "Resolviendo numéricamente: r = 41.61%.",
-        result: "TIR = 41.61% anual",
+          "Flujos: [−440,000; 155,000; 192,000; 233,000; 224,000; 295,000; 365,000]. Buscamos el cambio de signo:\n\n" +
+          "1) Prueba con k₁ = 41% (0.41):\n" +
+          "   • VP₁ = 155,000 / 1.41¹ = 109,929.08  |  VP₂ = 192,000 / 1.41² = 96,574.62  |  VP₃ = 233,000 / 1.41³ = 83,118.67\n" +
+          "   • VP₄ = 224,000 / 1.41⁴ = 56,672.40  |  VP₅ = 295,000 / 1.41⁵ = 52,932.99  |  VP₆ = 365,000 / 1.41⁶ = 46,449.19\n" +
+          "   • Σ VP(41%) = S/ 445,676.95  →  VAN₁ = 445,676.95 − 440,000 = +S/ 5,676.95 (> 0)\n\n" +
+          "2) Prueba con k₂ = 42% (0.42):\n" +
+          "   • VP₁ = 155,000 / 1.42¹ = 109,154.93  |  VP₂ = 192,000 / 1.42² = 95,219.20  |  VP₃ = 233,000 / 1.42³ = 81,374.98\n" +
+          "   • VP₄ = 224,000 / 1.42⁴ = 55,092.77  |  VP₅ = 295,000 / 1.42⁵ = 51,095.22  |  VP₆ = 365,000 / 1.42⁶ = 44,520.78\n" +
+          "   • Σ VP(42%) = S/ 436,457.89  →  VAN₂ = 436,457.89 − 440,000 = −S/ 3,542.11 (< 0)\n\n" +
+          "3) Interpolación lineal entre 41% y 42%:\n" +
+          "   TIR ≈ 41% + (42% − 41%) × [5,676.95 / (5,676.95 − (−3,542.11))]\n" +
+          "   TIR ≈ 41% + (5,676.95 / 9,219.06) = 41% + 0.62% = 41.62%\n\n" +
+          "4) Exacto en Excel: =TIR(-440000; 155000; 192000; 233000; 224000; 295000; 365000) = 41.61%",
+        result: "TIR = 41.61% anual (interpolado: 41.62%)",
         meaning: "La rentabilidad anual interna supera en más de 21 puntos porcentuales la TIR mínima corporativa (20%) y cuadruplica la tasa de descuento (10%)."
       },
       {
@@ -391,7 +411,7 @@ window.CASOS_OTROS = [
     sourceFile: "Caso práctico.docx",
     numberLabel: "Caso Práctico RPA",
     title: "AgroDistribuye S.A.C. — Proyecto RPA vs Proceso Manual",
-    indicators: ["Costos Fijos/Variables", "TCO", "ROI", "PRI", "VAN", "Análisis Incremental"],
+    indicators: ["Costos Fijos/Variables", "TCO", "ROI", "PRI", "VAN", "TIR", "Análisis Incremental"],
     verdict: "IMPLEMENTAR RPA — Ahorra USD 265,000 en TCO, genera VAN de USD 186,564.29 (incremental USD 239,635.30) y se recupera en ~1 año",
     verdictType: "success",
     enunciado:
@@ -498,6 +518,24 @@ window.CASOS_OTROS = [
         },
         result: "VAN Manual = −USD 53,071.01 | VAN RPA = +USD 186,564.29 | VAN Incremental = +USD 239,635.30",
         meaning: "Continuar manualmente destruye USD 53,071.01 en valor presente; migrar a RPA revierte la pérdida y crea USD 239,635.30 de valor neto incremental."
+      },
+      {
+        title: "f) Cálculo paso a paso de la TIR (RPA e Incremental)",
+        formula: "0 = −I₀ + Σ [FC / (1 + r)^t]  (t = 1..5)  |  TIR ≈ k₁ + (k₂ − k₁) × [VAN₁ / (VAN₁ − VAN₂)]",
+        calculation:
+          "• Enfoque Absoluto — Proyecto RPA (I₀ = USD 75,000, FC = +USD 69,000/año):\n" +
+          "  1) Prueba con k₁ = 88%: Σ VP(88%) = 36,702.13 + 19,522.41 + 10,384.26 + 5,523.54 + 2,938.05 = USD 75,070.39 → VAN₁ = +USD 70.39 (> 0)\n" +
+          "  2) Prueba con k₂ = 89%: Σ VP(89%) = 36,507.94 + 19,316.37 + 10,220.30 + 5,407.57 + 2,861.15 = USD 74,313.32 → VAN₂ = −USD 686.68 (< 0)\n" +
+          "  3) Interpolación: TIR_RPA ≈ 88% + (89% − 88%) × [70.39 / (70.39 − (−686.68))] = 88% + 0.09% = 88.09%\n" +
+          "  4) Excel: =TIR(-75000; 69000; 69000; 69000; 69000; 69000) = 88.09%\n\n" +
+          "• Enfoque Incremental — RPA vs Manual (I₀ = USD 75,000, FC_inc = +USD 83,000/año):\n" +
+          "  1) Prueba con k₁ = 107%: Σ VP(107%) = 40,096.62 + 19,370.35 + 9,357.66 + 4,520.61 + 2,183.87 = USD 75,529.10 → VAN₁ = +USD 529.10 (> 0)\n" +
+          "  2) Prueba con k₂ = 108%: Σ VP(108%) = 39,903.85 + 19,184.54 + 9,223.34 + 4,434.30 + 2,131.87 = USD 74,877.89 → VAN₂ = −USD 122.11 (< 0)\n" +
+          "  3) Interpolación: TIR_Inc ≈ 107% + (108% − 107%) × [529.10 / (529.10 − (−122.11))] = 107% + 0.81% = 107.81%\n" +
+          "  4) Excel: =TIR(-75000; 83000; 83000; 83000; 83000; 83000) = 107.81%\n\n" +
+          "• Proceso Manual: no tiene TIR porque I₀ = 0 y todos sus flujos son negativos (−14,000/año).",
+        result: "TIR RPA = 88.09% | TIR Incremental = 107.81% (vs k = 10%)",
+        meaning: "La rentabilidad anual del proyecto RPA multiplica por casi 9 veces el costo de capital exigido del 10%, confirmando una viabilidad excepcional."
       }
     ],
     meaningGlobal:
@@ -697,7 +735,7 @@ window.CASOS_OTROS = [
     sourceFile: "Ejemplo VAN, PRI.docx",
     numberLabel: "Ejemplo VAN y PRI",
     title: "Sistema de Control de Inventario IoT — VAN y PRI",
-    indicators: ["VAN", "PRI"],
+    indicators: ["VAN", "PRI", "TIR"],
     verdict: "FINANCIERAMENTE VIABLE — VAN USD 7,188.10 (Word redondeado: USD 7,187) y PRI 3.27 años",
     verdictType: "success",
     enunciado:
@@ -768,6 +806,26 @@ window.CASOS_OTROS = [
         },
         result: "PRI = 3.27 años (~3 años y 3 meses)",
         meaning: "La empresa recupera los USD 30,000 en 3.27 años, antes de finalizar el horizonte de 5 años, dejando 1.73 años de flujos excedentes."
+      },
+      {
+        title: "Paso 2b (Complementario): Cálculo paso a paso de la TIR",
+        formula: "0 = −30,000 + 8,000/(1+r)¹ + 9,000/(1+r)² + 10,000/(1+r)³ + 11,000/(1+r)⁴ + 12,000/(1+r)⁵  |  TIR ≈ k₁ + (k₂ − k₁) × [VAN₁ / (VAN₁ − VAN₂)]",
+        calculation:
+          "Como al 10% el VAN fue positivo (+USD 7,188.10), subimos la tasa hasta hallar el cambio de signo:\n\n" +
+          "1) Prueba con k₁ = 18% (0.18):\n" +
+          "   • VP₁ = 8,000 / 1.18¹ = 6,779.66  |  VP₂ = 9,000 / 1.18² = 6,463.66\n" +
+          "   • VP₃ = 10,000 / 1.18³ = 6,086.31  |  VP₄ = 11,000 / 1.18⁴ = 5,673.68  |  VP₅ = 12,000 / 1.18⁵ = 5,245.31\n" +
+          "   • Σ VP(18%) = USD 30,248.62  →  VAN₁ = 30,248.62 − 30,000 = +USD 248.62 (> 0)\n\n" +
+          "2) Prueba con k₂ = 19% (0.19):\n" +
+          "   • VP₁ = 8,000 / 1.19¹ = 6,722.69  |  VP₂ = 9,000 / 1.19² = 6,355.48\n" +
+          "   • VP₃ = 10,000 / 1.19³ = 5,934.16  |  VP₄ = 11,000 / 1.19⁴ = 5,485.36  |  VP₅ = 12,000 / 1.19⁵ = 5,028.59\n" +
+          "   • Σ VP(19%) = USD 29,526.28  →  VAN₂ = 29,526.28 − 30,000 = −USD 473.72 (< 0)\n\n" +
+          "3) Interpolación lineal entre 18% y 19%:\n" +
+          "   TIR ≈ 18% + (19% − 18%) × [248.62 / (248.62 − (−473.72))]\n" +
+          "   TIR ≈ 18% + (248.62 / 722.34) = 18% + 0.34% = 18.34%\n\n" +
+          "4) Exacto en Excel: =TIR(-30000; 8000; 9000; 10000; 11000; 12000) = 18.34%",
+        result: "TIR = 18.34% anual > k = 10%",
+        meaning: "La rentabilidad anual real (18.34%) supera en +8.34 pp la tasa exigida del 10%, respaldando el VAN positivo."
       },
       {
         title: "Paso 3: Recomendación financiera",
@@ -1072,11 +1130,15 @@ window.CASOS_OTROS = [
         meaning: "El proyecto crea USD 14,989.34 de valor presente neto, equivalente al 62.5% de la inversión inicial de USD 24,000."
       },
       {
-        title: "Paso 4 (Pregunta 2.4): Indicadores complementarios (PRI, TIR) y viabilidad integral",
-        formula: "PRI = I₀ / FC_anual   |   TIR: VAN(r) = 0",
+        title: "Paso 4 (Pregunta 2.4): Indicadores complementarios (PRI, TIR paso a paso) y viabilidad integral",
+        formula: "PRI = I₀ / FC_anual  |  TIR: 0 = −24,000 + Σ [12,300 / (1 + r)^t] (t = 1..4)  |  TIR ≈ k₁ + (k₂ − k₁) × [VAN₁ / (VAN₁ − VAN₂)]",
         calculation:
-          "• PRI simple = 24,000 / 12,300 = 1.9512 ≈ 1.95 años (menos de 2 años).\n" +
-          "• TIR = 36.48% anual (más del triple de la tasa de descuento del 10%).\n" +
+          "• PRI simple = 24,000 / 12,300 = 1.9512 ≈ 1.95 años (menos de 2 años).\n\n" +
+          "• Cálculo paso a paso de la TIR (tanteo + interpolación):\n" +
+          "  1) Prueba con k₁ = 36%: Σ VP(36%) = 9,044.12 + 6,650.09 + 4,889.77 + 3,595.42 = USD 24,179.39 → VAN₁ = +USD 179.39 (> 0)\n" +
+          "  2) Prueba con k₂ = 37%: Σ VP(37%) = 8,978.10 + 6,553.36 + 4,783.47 + 3,491.59 = USD 23,806.52 → VAN₂ = −USD 193.48 (< 0)\n" +
+          "  3) Interpolación: TIR ≈ 36% + (37% − 36%) × [179.39 / (179.39 − (−193.48))] = 36% + (179.39 / 372.87) = 36.48%\n" +
+          "  4) Excel: =TIR(-24000; 12300; 12300; 12300; 12300) = 36.48% anual (más del triple del 10%).\n\n" +
           "• Viabilidad financiera: VAN positivo (+USD 14,989.34), ROI 25%, PRI < 2 años, TIR 36.48%.\n" +
           "• Viabilidad estratégica: moderniza la arquitectura hacia Cloud, habilita analítica avanzada para mejores decisiones comerciales, reduce dependencia de hardware obsoleto y aporta elasticidad para crecer.",
         result: "PRI = 1.95 años | TIR = 36.48% → ALTAMENTE VIABLE",
@@ -1169,10 +1231,14 @@ window.CASOS_OTROS = [
         meaning: "El VAN es fuertemente positivo: aporta USD 22,922.84 de valor presente neto por encima de la rentabilidad mínima del 9%."
       },
       {
-        title: "Paso 4 (Pregunta 3.4): TIR complementaria y recomendación estratégica",
-        formula: "TIR: 0 = −50,000 + Σ [FC_t / (1 + r)^t]   para t = 1..5",
+        title: "Paso 4 (Pregunta 3.4): TIR paso a paso y recomendación estratégica",
+        formula: "0 = −50,000 + Σ [FC_t / (1 + r)^t] (t = 1..5)  |  TIR ≈ k₁ + (k₂ − k₁) × [VAN₁ / (VAN₁ − VAN₂)]",
         calculation:
-          "• TIR calculada numéricamente = 23.06% anual (más de 2.5 veces la tasa de descuento del 9%, margen de 14.06 pp).\n" +
+          "• Cálculo paso a paso de la TIR (tanteo + interpolación):\n" +
+          "  1) Prueba con k₁ = 23%: Σ VP(23%) = 9,756.10 + 10,245.22 + 10,210.29 + 10,267.09 + 9,590.43 = USD 50,069.14 → VAN₁ = +USD 69.14 (> 0)\n" +
+          "  2) Prueba con k₂ = 24%: Σ VP(24%) = 9,677.42 + 10,080.65 + 9,965.26 + 9,939.88 + 9,209.91 = USD 48,873.11 → VAN₂ = −USD 1,126.89 (< 0)\n" +
+          "  3) Interpolación: TIR ≈ 23% + (24% − 23%) × [69.14 / (69.14 − (−1,126.89))] = 23% + (69.14 / 1,196.03) = 23.06%\n" +
+          "  4) Excel: =TIR(-50000; 12000; 15500; 19000; 23500; 27000) = 23.06% anual (más de 2.5 veces el 9%, margen de +14.06 pp).\n\n" +
           "• Curva de aprendizaje IA: los beneficios crecen 125% del Año 1 (USD 12,000) al Año 5 (USD 27,000) a medida que los modelos de ruteo aprenden y escalan.\n" +
           "• Decisión: SÍ se recomienda continuar invirtiendo en soluciones de IA logística.",
         result: "TIR = 23.06% → RECOMENDACIÓN: SÍ CONTINUAR INVIRTIENDO EN IA LOGÍSTICA",
@@ -1288,10 +1354,13 @@ window.CASOS_OTROS = [
         meaning: "Los beneficios totales no llegan ni a cubrir los costos totales; por cada dólar invertido en TCO, se pierden USD 0.26."
       },
       {
-        title: "2.3 VAN al 11%",
+        title: "2.3 VAN al 11% (y por qué no tiene TIR real positiva)",
         formula: "VAN = −I₀ + Σ [FCₜ / (1.11)ᵗ]",
-        calculation: "• Σ VP = −7,117.12 − 3,165.33 − 3,436.60 − 1,119.84 + 1,364.94 = −USD 13,473.95\n• VAN = −42,000 + (−13,473.95) = −USD 55,473.95",
-        result: "VAN = −USD 55,473.95",
+        calculation:
+          "• Σ VP = −7,117.12 − 3,165.33 − 3,436.60 − 1,119.84 + 1,364.94 = −USD 13,473.95\n" +
+          "• VAN = −42,000 + (−13,473.95) = −USD 55,473.95\n" +
+          "• Nota sobre la TIR: No existe TIR positiva (ni al 0% se recupera I₀, porque la suma nominal de flujos de los 5 años es −7,900 − 3,900 − 4,700 − 1,700 + 2,300 = −USD 15,900).",
+        result: "VAN = −USD 55,473.95 (sin TIR viable)",
         meaning: "Destruye valor económico en todos los años salvo un ligero flujo positivo en el Año 5."
       },
       {
@@ -1317,7 +1386,7 @@ window.CASOS_OTROS = [
     sourceFile: "gerencia examenes/gerencia-examen-parte2.jpeg",
     numberLabel: "Examen Final P3",
     title: "IA Adaptativa Logística (5 pts) — Trampa Costos Adicionales y ROI+ / VAN−",
-    indicators: ["ROI", "PRI", "VAN"],
+    indicators: ["ROI", "PRI", "VAN", "TIR"],
     verdict: "ROI +22.30% pero VAN −USD 3,537.67 (Rechazar o replantear)",
     verdictType: "warning",
     enunciado: "Una empresa de distribución implementa una solución de optimización logística basada en IA.\n\nDatos:\n• Inversión inicial: USD 55,000\n• Horizonte: 5 años\n• Tasa de descuento: 10%\n• Beneficios netos proyectados: Año 1: 9,000 | Año 2: 14,000 | Año 3: 18,500 | Año 4: 22,000 | Año 5: 27,000\n• Costos adicionales de operación: USD 3,000 anuales (años 1–3) y USD 5,000 anuales (años 4–5)\n\nPreguntas:\n3.1 Calcule el PRI considerando flujos netos.\n3.2 Calcule el ROI total del proyecto.\n3.3 Calcule el VAN del proyecto.\n3.4 Determine desde una perspectiva estratégica si debe continuar invirtiendo.",
@@ -1357,6 +1426,26 @@ window.CASOS_OTROS = [
         meaning: "¡Caso real de ROI positivo (+22.30%) y VAN negativo (−USD 3,537.67)! Los flujos grandes llegan demasiado tarde (Años 4 y 5) y no superan el 10% anual exigido."
       },
       {
+        title: "3.3b Resolución paso a paso de la TIR (Demostración de ROI+ con VAN−)",
+        formula: "0 = −55,000 + 6,000/(1+r)¹ + 11,000/(1+r)² + 15,500/(1+r)³ + 17,000/(1+r)⁴ + 22,000/(1+r)⁵  |  TIR ≈ k₁ + (k₂ − k₁) × [VAN₁ / (VAN₁ − VAN₂)]",
+        calculation:
+          "Como al 10% el VAN salió negativo (−USD 3,537.67), BAJAMOS la tasa para encontrar dónde el VAN se vuelve positivo:\n\n" +
+          "1) Prueba con k₁ = 7% (0.07):\n" +
+          "   • VP₁ = 6,000 / 1.07¹ = 5,607.48  |  VP₂ = 11,000 / 1.07² = 9,607.83\n" +
+          "   • VP₃ = 15,500 / 1.07³ = 12,652.62  |  VP₄ = 17,000 / 1.07⁴ = 12,969.22  |  VP₅ = 22,000 / 1.07⁵ = 15,685.70\n" +
+          "   • Σ VP(7%) = USD 56,522.83  →  VAN₁ = 56,522.83 − 55,000 = +USD 1,522.83 (> 0)\n\n" +
+          "2) Prueba con k₂ = 8% (0.08):\n" +
+          "   • VP₁ = 6,000 / 1.08¹ = 5,555.56  |  VP₂ = 11,000 / 1.08² = 9,430.73\n" +
+          "   • VP₃ = 15,500 / 1.08³ = 12,304.40  |  VP₄ = 17,000 / 1.08⁴ = 12,495.51  |  VP₅ = 22,000 / 1.08⁵ = 14,972.83\n" +
+          "   • Σ VP(8%) = USD 54,759.02  →  VAN₂ = 54,759.02 − 55,000 = −USD 240.98 (< 0)\n\n" +
+          "3) Interpolación lineal entre 7% y 8%:\n" +
+          "   TIR ≈ 7% + (8% − 7%) × [1,522.83 / (1,522.83 − (−240.98))]\n" +
+          "   TIR ≈ 7% + (1,522.83 / 1,763.81) = 7% + 0.86% = 7.86%\n\n" +
+          "4) Exacto en Excel: =TIR(-55000; 6000; 11000; 15500; 17000; 22000) = 7.86%",
+        result: "TIR = 7.86% anual (< k = 10%)",
+        meaning: "Aquí se demuestra exactamente la regla 0% < TIR (7.86%) < k (10%): el proyecto rinde 7.86% al año (por eso su ROI nominal es positivo), pero rinde menos que el 10% exigido (por eso su VAN es negativo)."
+      },
+      {
         title: "3.4 Decisión Estratégica",
         formula: "Análisis Financiero (VAN < 0) + Visión Estratégica (competitividad, eficiencia y escalabilidad)",
         calculation: "Financieramente a 5 años destruye un poco de valor (−USD 3,537.67) y tarda 4.25 años en recuperarse. Sin embargo, si los costos operativos se estabilizan o el horizonte operativo real es de 6+ años, la IA logística habilita escalabilidad y ventaja competitiva.",
@@ -1371,6 +1460,331 @@ window.CASOS_OTROS = [
     importantParts: [
       "Trampa clave: aunque diga 'Beneficios netos proyectados', si debajo aparecen 'Costos adicionales de operación', DEBES restarlos.",
       "Es el ejemplo real perfecto de 'ROI positivo con VAN negativo' porque los flujos altos están al final (años 4 y 5)."
+    ]
+  },
+
+  // =========================================================================
+  // SIMULACRO B — 3 NUEVOS EJERCICIOS (FORMATO EXAMEN FINAL PROF. VELARDE)
+  // =========================================================================
+  {
+    id: "ef-sim2-p1-andespay",
+    group: "Simulacro B — 3 Nuevos (Formato Final)",
+    sourceFile: "Simulacro B · Formato Examen Final",
+    numberLabel: "Simulacro B · P1",
+    title: "AndesPay Digital S.A.C. — Costos Fijos, Variables, Semivariables, Escalamiento y Margen (7 pts)",
+    indicators: ["Costos", "Escalamiento", "Margen"],
+    verdict: "Opción B (Cloud-Native) — Margen 78.52% (Ahorra USD 28,584)",
+    verdictType: "positive",
+    enunciado:
+      "La empresa fintech AndesPay Digital S.A.C. planea modernizar su ecosistema de pagos omnicanal (web, app móvil, billeteras QR y comercios afiliados) para soportar su expansión comercial durante el próximo año. La gerencia de TI evalúa dos alternativas tecnológicas:\n\n" +
+      "Opción A (Pasarela SaaS Omnicanal — OmniPay):\n" +
+      "• Suscripción base anual: USD 9,200\n" +
+      "• Implementación e integración inicial: USD 2,800\n" +
+      "• Módulo antifraude y analítica en tiempo real: USD 1,800 anual\n" +
+      "• Costo variable por transacción: USD 0.13\n" +
+      "• Volumen inicial: 50,000 transacciones mensuales\n" +
+      "• Crecimiento escalonado del volumen: +10% desde el mes 5 y +12% adicional desde el mes 9\n" +
+      "• Fee adicional por picos (>60,000 trans/mes): USD 650 mensual (aplica desde el mes 9 si supera el umbral)\n\n" +
+      "Opción B (Plataforma Propia Cloud-Native en Microservicios):\n" +
+      "• Infraestructura cloud base anual: USD 4,800\n" +
+      "• Desarrollo inicial de arquitectura: USD 14,200\n" +
+      "• Soporte, DevSecOps y monitoreo mensual: USD 600\n" +
+      "• Costo variable por transacción: USD 0.07\n" +
+      "• Mismo volumen inicial (50,000/mes) y mismo crecimiento escalonado (+10% mes 5, +12% adicional mes 9)\n" +
+      "• Costo adicional de escalabilidad (auto-scaling): USD 400 mensual desde el mes 9\n\n" +
+      "La empresa obtiene una utilidad promedio de USD 0.52 por transacción procesada.\n\n" +
+      "Preguntas:\n" +
+      "1.1 Determine y calcule los costos fijos, variables y semivariables anuales de cada alternativa considerando el crecimiento escalonado. (3 puntos)\n" +
+      "1.2 Calcule el costo total anual de cada alternativa. (2 puntos)\n" +
+      "1.3 Calcule el ingreso anual total, el margen operativo (%) de cada alternativa y emita una recomendación gerencial. (2 puntos)",
+    dataTables: [
+      {
+        title: "Escalamiento Mensual del Volumen de Transacciones — AndesPay Digital",
+        headers: ["Tramo", "Meses", "Volumen / mes", "Subtotal tramo"],
+        rows: [
+          ["Meses 1–4 (Base)", "4", "50,000", "200,000"],
+          ["Meses 5–8 (+10%)", "4", "50,000 × 1.10 = 55,000", "220,000"],
+          ["Meses 9–12 (+12% adicional)", "4", "55,000 × 1.12 = 61,600", "246,400"],
+          ["TOTAL ANUAL", "12", "Máximo: 61,600 (> 60,000 → ¡SÍ picos!)", "666,400 transacciones"]
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: "1.1 Costos Fijos, Semivariables y Variables Anuales",
+        formula: "CF = Fijos anuales + (Mensual × 12)  |  Semivariable = Tramo activo (× 4)  |  CV = Costo unit. × Volumen anual",
+        calculation:
+          "Verificación de la trampa (>60,000 trans/mes): en meses 9–12 el volumen mensual alcanza 61,600 trans/mes (> 60,000), por lo tanto SÍ se activa el fee por picos de USD 650/mes en la Opción A durante los 4 meses finales.\n\n" +
+          "Opción A (Pasarela SaaS — OmniPay):\n" +
+          "• Costos Fijos (CF) = 9,200 + 2,800 + 1,800 = USD 13,800\n" +
+          "• Costos Semivariables (fee picos meses 9–12) = 650 × 4 = USD 2,600\n" +
+          "• Costos Variables (CV) = 666,400 × USD 0.13 = USD 86,632.00\n\n" +
+          "Opción B (Plataforma Propia Cloud-Native):\n" +
+          "• Costos Fijos (CF) = 4,800 + 14,200 + (600 × 12) = 19,000 + 7,200 = USD 26,200\n" +
+          "• Costos Semivariables (auto-scaling meses 9–12) = 400 × 4 = USD 1,600\n" +
+          "• Costos Variables (CV) = 666,400 × USD 0.07 = USD 46,648.00",
+        result: "Opción A: CF 13,800 | Semi 2,600 | CV 86,632  —  Opción B: CF 26,200 | Semi 1,600 | CV 46,648",
+        meaning: "Aquí la trampa del umbral SÍ se activa (61,600 > 60,000), penalizando aún más a SaaS; mientras tanto, la diferencia de USD 0.06 por transacción ahorra casi USD 40,000 en costos variables a favor de la Opción B."
+      },
+      {
+        title: "1.2 Costo Total Anual de Cada Alternativa",
+        formula: "Costo Total = Costos Fijos + Costos Semivariables + Costos Variables",
+        calculation:
+          "• Opción A (SaaS): 13,800 + 2,600 + 86,632 = USD 103,032.00\n" +
+          "• Opción B (Cloud-Native): 26,200 + 1,600 + 46,648 = USD 74,448.00\n" +
+          "• Ahorro anual eligiendo Opción B = 103,032 − 74,448 = USD 28,584.00",
+        result: "Opción A: USD 103,032.00  |  Opción B: USD 74,448.00 (ahorra USD 28,584)",
+        meaning: "Pese a exigir USD 12,400 más en costos fijos iniciales, la plataforma propia Cloud-Native resulta USD 28,584 más barata ya desde el Año 1."
+      },
+      {
+        title: "1.3 Ingreso Anual Total y Margen Operativo (%)",
+        formula: "Ingreso = Volumen × 0.52  |  Margen Operativo (%) = [(Ingreso − Costo Total) ÷ Ingreso] × 100",
+        calculation:
+          "• Ingreso Anual Total = 666,400 × USD 0.52 = USD 346,528.00\n" +
+          "• Utilidad Operativa A = 346,528 − 103,032 = USD 243,496.00\n" +
+          "  Margen A = (243,496 ÷ 346,528) × 100 = 70.27%\n" +
+          "• Utilidad Operativa B = 346,528 − 74,448 = USD 272,080.00\n" +
+          "  Margen B = (272,080 ÷ 346,528) × 100 = 78.52%\n" +
+          "• Diferencia de margen a favor de Opción B: +8.25 puntos porcentuales.",
+        result: "Ingreso: USD 346,528 | Margen A: 70.27% | Margen B: 78.52%",
+        meaning: "La Opción B retiene 78.52% de los ingresos después de cubrir sus costos totales (USD 272,080 de utilidad operativa frente a USD 243,496 en SaaS)."
+      }
+    ],
+    meaningGlobal:
+      "1. Decisión financiera: Se recomienda seleccionar la Opción B (Plataforma Propia Cloud-Native), ya que su costo total anual es de USD 74,448.00 frente a USD 103,032.00 de la Opción A (SaaS), generando un ahorro directo de USD 28,584.00 en el primer año.\n\n" +
+      "2. Rentabilidad operativa: Con ingresos anuales de USD 346,528.00 (666,400 transacciones × USD 0.52), la Opción B alcanza un margen operativo de 78.52% frente a 70.27% de la Opción A (+8.25 puntos porcentuales más de margen).\n\n" +
+      "3. Lectura estratégica y gobierno TI: El alto volumen transaccional y la activación del fee por picos en SaaS (>60,000 trans/mes) hacen que el menor costo variable de la Opción B (USD 0.07 vs USD 0.13) domine ampliamente. Además, desde el Año 2 no se repite el desarrollo inicial de USD 14,200, ampliando la brecha a favor de la plataforma propia. Conviene acompañar con control FinOps del auto-scaling, cumplimiento PCI-DSS y ciberseguridad antifraude.",
+    importantParts: [
+      "A diferencia de NexaRetail (donde no se activó el fee), aquí 61,600 > 60,000 en meses 9–12, así que SÍ debes sumar USD 650 × 4 = USD 2,600 en la Opción A.",
+      "Recuerda multiplicar el soporte mensual (USD 600 × 12 = 7,200) y el auto-scaling desde mes 9 (USD 400 × 4 = 1,600).",
+      "El crecimiento compuesto (+10% y luego +12% sobre lo ya subido) da 50,000 → 55,000 → 61,600/mes."
+    ]
+  },
+
+  {
+    id: "ef-sim2-p2-pacifico-norte",
+    group: "Simulacro B — 3 Nuevos (Formato Final)",
+    sourceFile: "Simulacro B · Formato Examen Final",
+    numberLabel: "Simulacro B · P2",
+    title: "Industrias Pacífico Norte S.A.C. — Analítica Cloud: Viable en Base pero Sensible a −15% (8 pts)",
+    indicators: ["TCO", "ROI", "VAN", "TIR", "Sensibilidad"],
+    verdict: "VIABLE EN BASE (VAN +USD 14,701.75 · TIR 19.95%) — VULNERABLE A −15% (VAN −USD 13,963.08)",
+    verdictType: "compare",
+    enunciado:
+      "Industrias Pacífico Norte S.A.C., empresa agroindustrial exportadora, evalúa migrar su plataforma de analítica productiva y mantenimiento predictivo hacia una arquitectura Cloud con automatización e IA predictiva durante un horizonte de 5 años.\n\n" +
+      "Datos proyectados:\n" +
+      "• Inversión inicial (Año 0): USD 56,000\n" +
+      "• Costo operativo mensual (años 1–2): USD 2,500\n" +
+      "• Costo operativo mensual (años 3–5): USD 2,900\n" +
+      "• Ahorro anual en infraestructura y licencias: USD 14,000\n" +
+      "• Ahorro anual en personal TI: USD 9,000\n" +
+      "• Beneficio anual por analítica avanzada y mantenimiento predictivo:\n" +
+      "  Año 1: USD 21,000 | Año 2: USD 25,000 | Año 3: USD 30,000 | Año 4: USD 34,000 | Año 5: USD 38,000\n" +
+      "• Tasa de descuento mínima exigida (k): 11% anual\n\n" +
+      "Preguntas:\n" +
+      "2.1 Calcule el TCO total del proyecto a 5 años considerando todos los flujos. (2 puntos)\n" +
+      "2.2 Calcule el ROI total del proyecto. (2.5 puntos)\n" +
+      "2.3 Calcule el VAN y la TIR (paso a paso) del proyecto al 11%. (2.5 puntos)\n" +
+      "2.4 Si los beneficios totales se reducen en 15%, ¿el VAN sigue siendo positivo? Justifique gerencialmente. (1 punto)",
+    dataTables: [
+      {
+        title: "Flujos Anuales, Valor Presente (11%) y Escenario Estrés (−15%) — Pacífico Norte",
+        headers: ["Año", "Costo Op. Anual", "Ahorros Fijos", "Analítica", "Beneficio Total", "Flujo Neto (FCₜ)", "VP (11%)"],
+        rows: [
+          ["0", "—", "—", "—", "—", "-56,000", "-56,000.00"],
+          ["1", "30,000 (2,500×12)", "23,000", "21,000", "44,000", "+14,000", "+12,612.61"],
+          ["2", "30,000 (2,500×12)", "23,000", "25,000", "48,000", "+18,000", "+14,609.20"],
+          ["3", "34,800 (2,900×12)", "23,000", "30,000", "53,000", "+18,200", "+13,307.68"],
+          ["4", "34,800 (2,900×12)", "23,000", "34,000", "57,000", "+22,200", "+14,623.83"],
+          ["5", "34,800 (2,900×12)", "23,000", "38,000", "61,000", "+26,200", "+15,548.42"]
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: "2.1 TCO Total a 5 años",
+        formula: "TCO = I₀ + (2 × CO₁₋₂) + (3 × CO₃₋₅)",
+        calculation:
+          "• Costo operativo anual años 1–2 = 2,500 × 12 = USD 30,000/año → 2 × 30,000 = USD 60,000\n" +
+          "• Costo operativo anual años 3–5 = 2,900 × 12 = USD 34,800/año → 3 × 34,800 = USD 104,400\n" +
+          "• TCO (5 años) = 56,000 + 60,000 + 104,400 = USD 220,400",
+        result: "TCO = USD 220,400",
+        meaning: "Los costos operativos mensuales (USD 164,400) representan casi el 75% del costo total del ciclo de vida."
+      },
+      {
+        title: "2.2 Beneficios Totales y ROI",
+        formula: "ROI = [(Beneficios Totales − TCO) ÷ TCO] × 100",
+        calculation:
+          "• Ahorros fijos anuales = 14,000 + 9,000 = USD 23,000/año → en 5 años = USD 115,000\n" +
+          "• Beneficios por analítica = 21,000 + 25,000 + 30,000 + 34,000 + 38,000 = USD 148,000\n" +
+          "• Beneficios Totales (5 años) = 115,000 + 148,000 = USD 263,000\n" +
+          "• ROI = [(263,000 − 220,400) ÷ 220,400] × 100 = (42,600 ÷ 220,400) × 100 = +19.33%",
+        result: "Beneficios = USD 263,000 | ROI = +19.33%",
+        meaning: "En términos nominales, por cada dólar gastado en TCO el proyecto recupera el dólar y deja USD 0.1933 de ganancia neta acumulada."
+      },
+      {
+        title: "2.3a VAN al 11%",
+        formula: "VAN = −I₀ + Σ [FCₜ ÷ (1.11)ᵗ]",
+        calculation:
+          "Flujos netos anuales (Beneficioₜ − COₜ): [14,000; 18,000; 18,200; 22,200; 26,200]\n" +
+          "• VP₁ = 14,000 / 1.11¹ = USD 12,612.61\n" +
+          "• VP₂ = 18,000 / 1.11² = USD 14,609.20\n" +
+          "• VP₃ = 18,200 / 1.11³ = USD 13,307.68\n" +
+          "• VP₄ = 22,200 / 1.11⁴ = USD 14,623.83\n" +
+          "• VP₅ = 26,200 / 1.11⁵ = USD 15,548.42\n" +
+          "• Σ VP = USD 70,701.75\n" +
+          "• VAN (11%) = 70,701.75 − 56,000 = +USD 14,701.75 (> 0)",
+        result: "VAN (11%) = +USD 14,701.75 (VIABLE en escenario base)",
+        meaning: "En escenario base el proyecto sí crea valor económico real: genera USD 14,701.75 adicionales en dinero de hoy por encima del 11% exigido."
+      },
+      {
+        title: "2.3b Cálculo paso a paso de la TIR (Tanteo + Interpolación)",
+        formula: "0 = −56,000 + Σ [FCₜ / (1 + TIR)ᵗ]  |  TIR ≈ k₁ + (k₂ − k₁) × [VAN₁ / (VAN₁ + |VAN₂|)]",
+        calculation:
+          "Como al 11% el VAN salió positivo (+14,701.75), SUBIMOS la tasa hasta encontrar cambio de signo:\n\n" +
+          "1) Prueba con k₁ = 19% (0.19):\n" +
+          "   • VP(19%) = 11,764.71 + 12,710.97 + 10,800.17 + 11,070.45 + 10,979.09 = USD 57,325.38\n" +
+          "   • VAN₁ = 57,325.38 − 56,000 = +USD 1,325.38 (> 0)\n\n" +
+          "2) Prueba con k₂ = 20% (0.20):\n" +
+          "   • VP(20%) = 11,666.67 + 12,500.00 + 10,532.41 + 10,706.02 + 10,529.19 = USD 55,934.28\n" +
+          "   • VAN₂ = 55,934.28 − 56,000 = −USD 65.72 (< 0)\n\n" +
+          "3) Interpolación lineal entre 19% y 20%:\n" +
+          "   TIR ≈ 19% + (20% − 19%) × [1,325.38 / (1,325.38 + 65.72)]\n" +
+          "   TIR ≈ 19% + (1,325.38 / 1,391.10) = 19% + 0.95% = 19.95%\n\n" +
+          "4) Excel: =TIR(-56000; 14000; 18000; 18200; 22200; 26200) = 19.95%",
+        result: "TIR = 19.95% anual (> k = 11%, margen +8.95 pp)",
+        meaning: "La rentabilidad anual real (19.95%) supera holgadamente la tasa exigida del 11% en el escenario base."
+      },
+      {
+        title: "2.4 Sensibilidad (−15% en beneficios): ¿El VAN sigue siendo positivo?",
+        formula: "Beneficio nuevoₜ = Beneficioₜ × 0.85  |  FC nuevoₜ = Beneficio nuevoₜ − COₜ",
+        calculation:
+          "• Nuevos beneficios (−15%): [37,400; 40,800; 45,050; 48,450; 51,850] (costos operativos NO cambian)\n" +
+          "• Nuevos flujos netos: [7,400; 10,800; 10,250; 13,650; 17,050]\n" +
+          "• Descontando al 11%: Σ VP nuevo = 6,666.67 + 8,765.52 + 7,494.71 + 8,991.68 + 10,118.35 = USD 42,036.92\n" +
+          "• VAN nuevo (11%) = 42,036.92 − 56,000 = −USD 13,963.08 (< 0)",
+        result: "NO sigue siendo positivo: el VAN cae de +USD 14,701.75 a −USD 13,963.08",
+        meaning: "¡Alerta crítica de sensibilidad! Como los costos operativos mensuales son altos y fijos, una caída de solo 15% en beneficios borra todo el margen y vuelve negativo el VAN."
+      }
+    ],
+    meaningGlobal:
+      "1. Decisión financiera: En el escenario base el proyecto es VIABLE (TCO USD 220,400, ROI +19.33%, VAN +USD 14,701.75 al 11% y TIR de 19.95% > 11%). Sin embargo, NO debe aprobarse a ciegas.\n\n" +
+      "2. Alerta de sensibilidad (−15%): Si los beneficios proyectados caen un 15% (por menor adopción o retraso en analítica predictiva), el VAN pasa de +USD 14,701.75 a −USD 13,963.08 (destruye valor). Esto demuestra que la rentabilidad depende fuertemente del cumplimiento de los beneficios de analítica avanzada frente a costos mensuales fijos crecientes.\n\n" +
+      "3. Recomendación ejecutiva: Aprobar de forma CONDICIONADA: ejecutar primero un piloto/PoC en una planta prioritaria para validar los ahorros reales, establecer gobernanza FinOps para controlar el gasto mensual Cloud (USD 2,500 → 2,900/mes) y asegurar controles de ciberseguridad industrial (OT/IT) y cláusulas de salida sin vendor lock-in.",
+    importantParts: [
+      "Este caso muestra por qué VAN > 0 en base NO basta: ante una caída de solo 15% en beneficios el proyecto se vuelve no viable (−USD 13,963.08).",
+      "En sensibilidad −15%, reduce el beneficio total (× 0.85) y mantén intactos los costos operativos mensuales (30,000 y 34,800).",
+      "Practica aquí la TIR subiendo tasa desde 11% hasta encerrar el 0 entre 19% (+1,325.38) y 20% (−65.72)."
+    ]
+  },
+
+  {
+    id: "ef-sim2-p3-transandina",
+    group: "Simulacro B — 3 Nuevos (Formato Final)",
+    sourceFile: "Simulacro B · Formato Examen Final",
+    numberLabel: "Simulacro B · P3",
+    title: "TransAndina Express S.A.C. — IA Logística: Costos Adicionales, ROI+ / VAN− y TIR < k (5 pts)",
+    indicators: ["ROI", "PRI", "VAN", "TIR"],
+    verdict: "ROI +26.32% pero VAN −USD 3,221.41 (TIR 9.28% < 11% — Replantear por fases)",
+    verdictType: "warning",
+    enunciado:
+      "TransAndina Express S.A.C., operador logístico con cobertura nacional, evalúa implementar una plataforma de optimización de rutas y despacho basada en IA adaptativa para reducir combustible, tiempos de entrega y fallas de programación.\n\n" +
+      "Datos:\n" +
+      "• Inversión inicial (Año 0): USD 64,000\n" +
+      "• Horizonte de evaluación: 5 años\n" +
+      "• Tasa de descuento exigida (k): 11% anual\n" +
+      "• Beneficios netos proyectados:\n" +
+      "  Año 1: USD 12,000 | Año 2: USD 17,000 | Año 3: USD 22,000 | Año 4: USD 26,000 | Año 5: USD 31,000\n" +
+      "• Costos adicionales de operación y reentrenamiento IA: USD 3,500 anuales (años 1–3) y USD 5,500 anuales (años 4–5)\n\n" +
+      "Preguntas:\n" +
+      "3.1 Calcule el PRI (Periodo de Recuperación de la Inversión) considerando flujos netos reales. (1.5 puntos)\n" +
+      "3.2 Calcule el ROI total del proyecto. (1.5 puntos)\n" +
+      "3.3 Calcule el VAN al 11% y la TIR paso a paso del proyecto. (1.5 puntos)\n" +
+      "3.4 Desde una perspectiva estratégica (competitividad, eficiencia operativa y escalabilidad), determine si debe continuar invirtiendo. (0.5 puntos)",
+    dataTables: [
+      {
+        title: "Flujos Netos Reales Descontando Costos Adicionales — TransAndina Express",
+        headers: ["Año", "Beneficio Proy.", "Costo Adicional", "Flujo Neto Real (FCₜ)", "Acumulado", "VP (11%)"],
+        rows: [
+          ["1", "12,000", "3,500", "8,500", "8,500", "7,657.66"],
+          ["2", "17,000", "3,500", "13,500", "22,000", "10,956.90"],
+          ["3", "22,000", "3,500", "18,500", "40,500", "13,527.04"],
+          ["4", "26,000", "5,500", "20,500", "61,000", "13,503.98"],
+          ["5", "31,000", "5,500", "25,500", "86,500", "15,133.01"]
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: "3.1 PRI Simple (sobre flujos netos reales)",
+        formula: "FCₜ = Beneficioₜ − Costo adicionalₜ  |  PRI = Año anterior + [(I₀ − Acum. anterior) ÷ FC año recuperación]",
+        calculation:
+          "• Flujos netos reales: Año 1 = 8,500 | Año 2 = 13,500 | Año 3 = 18,500 | Año 4 = 20,500 | Año 5 = 25,500\n" +
+          "• Acumulados: Año 1 = 8,500 | Año 2 = 22,000 | Año 3 = 40,500 | Año 4 = 61,000 (aún faltan 64,000 − 61,000 = USD 3,000)\n" +
+          "• Recupera al inicio del Año 5 (FC₅ = 25,500):\n" +
+          "  PRI = 4 + (3,000 ÷ 25,500) = 4 + 0.1176 = 4.12 años (~4 años y 1.4 meses)",
+        result: "PRI = 4.12 años",
+        meaning: "La inversión inicial tarda más de 4 años en recuperarse (recién en el último año del horizonte), lo cual muestra baja liquidez."
+      },
+      {
+        title: "3.2 ROI Total del Proyecto",
+        formula: "TCO = I₀ + Σ Costos adicionales  |  ROI = [(Beneficios Totales − TCO) ÷ TCO] × 100",
+        calculation:
+          "• Costos adicionales 5 años = (3 × 3,500) + (2 × 5,500) = 10,500 + 11,000 = USD 21,500\n" +
+          "• TCO Total = 64,000 + 21,500 = USD 85,500\n" +
+          "• Beneficios Totales = 12,000 + 17,000 + 22,000 + 26,000 + 31,000 = USD 108,000\n" +
+          "• ROI = [(108,000 − 85,500) ÷ 85,500] × 100 = (22,500 ÷ 85,500) × 100 = +26.32%",
+        result: "TCO = USD 85,500 | ROI = +26.32%",
+        meaning: "Sin descontar el tiempo, el proyecto aparenta ser atractivo con un retorno nominal acumulado de +26.32%."
+      },
+      {
+        title: "3.3a VAN al 11%",
+        formula: "VAN = −I₀ + Σ [FCₜ ÷ (1.11)ᵗ]",
+        calculation:
+          "• VP₁ = 8,500 / 1.11¹ = USD 7,657.66\n" +
+          "• VP₂ = 13,500 / 1.11² = USD 10,956.90\n" +
+          "• VP₃ = 18,500 / 1.11³ = USD 13,527.04\n" +
+          "• VP₄ = 20,500 / 1.11⁴ = USD 13,503.98\n" +
+          "• VP₅ = 25,500 / 1.11⁵ = USD 15,133.01\n" +
+          "• Σ VP = USD 60,778.59\n" +
+          "• VAN (11%) = 60,778.59 − 64,000 = −USD 3,221.41 (< 0)",
+        result: "VAN (11%) = −USD 3,221.41 (Destruye valor al 11%)",
+        meaning: "Clásico conflicto ROI positivo (+26.32%) con VAN negativo (−USD 3,221.41): los flujos altos llegan al final y el descuento del 11% reduce su valor presente por debajo de USD 64,000."
+      },
+      {
+        title: "3.3b Cálculo paso a paso de la TIR (Bajando tasa + Interpolación)",
+        formula: "0 = −64,000 + Σ [FCₜ / (1 + TIR)ᵗ]  |  TIR ≈ k₁ + (k₂ − k₁) × [VAN₁ / (VAN₁ + |VAN₂|)]",
+        calculation:
+          "Como al 11% el VAN salió NEGATIVO (−3,221.41), BAJAMOS la tasa hasta encontrar un VAN positivo:\n\n" +
+          "1) Prueba con k₁ = 9% (0.09):\n" +
+          "   • VP(9%) = 7,798.17 + 11,362.68 + 14,285.39 + 14,522.72 + 16,573.25 = USD 64,542.21\n" +
+          "   • VAN₁ = 64,542.21 − 64,000 = +USD 542.21 (> 0)\n\n" +
+          "2) Prueba con k₂ = 10% (0.10):\n" +
+          "   • VP(10%) = 7,727.27 + 11,157.02 + 13,899.32 + 14,001.78 + 15,833.49 = USD 62,618.89\n" +
+          "   • VAN₂ = 62,618.89 − 64,000 = −USD 1,381.11 (< 0)\n\n" +
+          "3) Interpolación lineal entre 9% y 10%:\n" +
+          "   TIR ≈ 9% + (10% − 9%) × [542.21 / (542.21 + 1,381.11)]\n" +
+          "   TIR ≈ 9% + (542.21 / 1,923.32) = 9% + 0.28% = 9.28%\n\n" +
+          "4) Excel: =TIR(-64000; 8500; 13500; 18500; 20500; 25500) = 9.28%",
+        result: "TIR = 9.28% anual (< k = 11%)",
+        meaning: "Confirma exactamente 0% < TIR (9.28%) < k (11%): el proyecto rinde 9.28% anual (por eso ROI > 0), pero no alcanza el 11% exigido (por eso VAN < 0)."
+      },
+      {
+        title: "3.4 Decisión Estratégica",
+        formula: "Criterio Financiero (VAN < 0, TIR < k, PRI 4.12) + Visión Estratégica IA",
+        calculation:
+          "En su planteamiento actual a 5 años, el proyecto destruye USD 3,221.41 en valor presente (TIR 9.28% < 11%) y recupera recién en 4.12 años. Sin embargo, los beneficios de IA crecen rápidamente hacia el Año 5 (USD 25,500 netos) y mejoran competitividad y nivel de servicio.",
+        result: "NO aprobar en versión actual; replantear por fases (MVP/piloto), reducir inversión inicial o evaluar horizonte 6+ años",
+        meaning: "Combina rigor financiero (no aprobar con VAN < 0) con propuesta constructiva de Gerencia TI (fases, control de costos operativos y gobierno de datos)."
+      }
+    ],
+    meaningGlobal:
+      "1. Decisión financiera: Aunque el proyecto muestra un ROI acumulado positivo (+26.32%) y recupera la inversión en 4.12 años, NO debe aprobarse en su versión actual porque genera un VAN negativo de −USD 3,221.41 al 11% anual y una TIR de 9.28%, por debajo de la tasa mínima exigida.\n\n" +
+      "2. Explicación del conflicto (ROI+ con VAN−): Al restar los costos adicionales de operación (USD 3,500 en años 1–3 y USD 5,500 en años 4–5), los flujos netos de los primeros años quedan reducidos (USD 8,500 y 13,500) mientras los flujos fuertes llegan recién en los años 4 y 5, cuando el descuento al 11% castiga más su valor presente.\n\n" +
+      "3. Decisión estratégica (3.4): Desde una visión estratégica de competitividad y escalabilidad, se recomienda NO descartar definitivamente la IA logística, sino rediseñar el proyecto mediante un piloto/MVP de menor inversión inicial (o esquema SaaS), negociar el costo de operación de los años 4–5 y validar si en un horizonte operativo de 6 años el VAN pasa a positivo, con controles de calidad de datos GPS y privacidad.",
+    importantParts: [
+      "Nunca olvides restar los costos adicionales (3,500 años 1–3 y 5,500 años 4–5) antes de calcular PRI y VAN, y sumarlos al TCO para el ROI.",
+      "Aquí practicas hallar la TIR BAJANDO la tasa (porque al 11% el VAN salió negativo): pruebas 9% (+542.21) y 10% (−1,381.11) e interpolas → 9.28%."
     ]
   }
 ];
