@@ -89,7 +89,9 @@
     }
   }
   function saveProgress() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch {}
     updateProgressUI();
   }
   function toggleDone(key) {
@@ -108,13 +110,18 @@
 
   // Theme
   function initTheme() {
-    const saved = localStorage.getItem(THEME_KEY) || "light";
+    let saved = "light";
+    try {
+      saved = localStorage.getItem(THEME_KEY) || "light";
+    } catch {}
     document.documentElement.setAttribute("data-theme", saved);
     document.getElementById("theme-toggle").addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme");
       const next = cur === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem(THEME_KEY, next);
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {}
     });
   }
 
